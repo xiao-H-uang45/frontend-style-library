@@ -55,7 +55,7 @@ const stages = [
   ['05–06', '组件与素材工程化', '9 类组件、授权字体及原创场景已用于业务；全平台检查仍有缺口', 'partial'],
   ['07', '完整番茄钟验证', '自动测试、桌面 / 移动检查及用户验收通过', 'confirmed'],
   ['08', 'Agent Skill 封装', '建设 / 使用规范已有项目内独立调用证据', 'confirmed'],
-  ['09–10', '跨项目复用与回流', '学习任务页已实现；日期能力进入候选，页面待人工验收', 'active']
+  ['09–10', '跨项目复用与回流', '两业务页面已获人工验收；日期能力进入候选，发行检查待补', 'active']
 ]
 </script>
 
@@ -75,7 +75,7 @@ const stages = [
       </nav>
       <div class="side-rule"></div><div class="side-label">FIRST COLLECTION</div>
       <div class="collection"><span class="collection-square"></span><div>Pixel Art<small>像素复古风 · V1</small></div><span class="draft-tag">Candidate</span></div>
-      <div class="side-note"><span class="tiny-sprout">✦</span><strong>番茄业务已验收</strong><p>治愈田园为基础，番茄主题可独立替换。</p><span>当前：跨项目复用验证</span></div>
+      <div class="side-note"><span class="tiny-sprout">✦</span><strong>两个业务均已验收</strong><p>治愈田园为基础，番茄主题可独立替换。</p><span>当前：可复用候选包</span></div>
       <footer class="side-footer">FRONTEND STYLE LIBRARY <span>v0.4</span></footer>
     </aside>
     <div class="workspace">

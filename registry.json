@@ -110,7 +110,8 @@
           "cross-project consumer validation not yet complete"
         ],
         "report": "reports/2026-12-03-POMODORO.md",
-        "crossProject": "learning task manager implemented; scoped verification passed; human acceptance pending"
+        "crossProject": "two different business pages rendered and human accepted; unrun release checks remain",
+        "humanTaskManagerAccepted": true
       },
       "candidates": [
         {
@@ -118,6 +119,29 @@
           "path": "styles/pixel-art/candidates/date-input.json",
           "status": "Candidate",
           "productionRegistered": false
+        }
+      ],
+      "humanTaskManagerAcceptance": {
+        "date": "2026-12-03",
+        "source": "current-conversation",
+        "quote": "验收通过",
+        "artifact": "task-manager.html",
+        "artifactSha256": "27b2a3b69d4cb7664e902726ea21847aaa37851d7e4ff363b7926d037e898184",
+        "styleVersion": "0.1.0-candidate.4",
+        "scope": "human acceptance of the corrected learning-task page and select alignment after delivery; unrun release checks remain unverified"
+      },
+      "templates": [
+        {
+          "id": "pomodoro",
+          "path": "styles/pixel-art/templates/pomodoro.json",
+          "state": "Implemented",
+          "humanAccepted": true
+        },
+        {
+          "id": "task-manager",
+          "path": "styles/pixel-art/templates/task-manager.json",
+          "state": "Implemented",
+          "humanAccepted": true
         }
       ]
     }

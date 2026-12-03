@@ -528,10 +528,19 @@
       "reports/select-alignment/after-desktop.jpg",
       "reports/select-alignment/after-mobile-errors.jpg"
     ],
-    "humanAcceptance": "pending",
+    "humanAcceptance": "passed",
     "evidence": "reports/2026-12-03-SELECT-ALIGNMENT.md",
     "historicalBusinessChecks": "reports/browser-review.initial.json",
-    "scope": "six geometry checks only; historical business checks retain original artifact scope"
+    "scope": "six geometry checks only; historical business checks retain original artifact scope",
+    "acceptanceEvidence": {
+      "date": "2026-12-03",
+      "source": "current-conversation",
+      "quote": "验收通过",
+      "artifact": "task-manager.html",
+      "artifactSha256": "27b2a3b69d4cb7664e902726ea21847aaa37851d7e4ff363b7926d037e898184",
+      "styleVersion": "0.1.0-candidate.4",
+      "scope": "human acceptance of the corrected learning-task page and select alignment after delivery; unrun release checks remain unverified"
+    }
   },
   "businessOnly": [
     "任务模型、验证、CRUD、本地保存",

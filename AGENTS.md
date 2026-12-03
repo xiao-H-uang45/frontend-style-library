@@ -5,7 +5,7 @@
 - 建设新风格或扩展通用能力：读取 skills/style-builder/SKILL.md。
 - 在新业务项目中消费现有风格：读取 skills/style-consumer/SKILL.md。
 
-先读 registry.json 和 reports/status.json 判断版本、人工验收及实际验证范围。用户已验收 Meadow 的主视觉、像素破口按钮、蓝灰倒计时、青绿进度及完整番茄闹钟；该确认不能自动替代第二业务的视觉验收。
+先读 registry.json 和 reports/status.json 判断版本、人工验收及实际验证范围。用户已验收 Meadow 的主视觉、像素破口按钮、蓝灰倒计时、青绿进度及完整番茄闹钟；修正后的学习任务管理器也已获单独验收，证据见 registry.json。既有确认无需重复索取；未执行的发行检查继续保留。
 
 优先复用索引中的组件，不把业务状态、时钟、存储或奖励写进视觉组件。不要为单页直接改已验收 Tokens 或 vendor；缺失能力写候选回流单。不要将研究图片作为生产贴图，保留字体许可。
 

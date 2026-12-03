@@ -51,11 +51,11 @@ const stages = [
   ['01', '设计资源采集', '首轮索引已建立；部分原图待取得', 'partial'],
   ['02', '组件与素材调研', '7 个源码候选；第三方组件尚未实跑', 'partial'],
   ['03', '审美方向确认', '用户已明确确认：按这版继续', 'confirmed'],
-  ['04', 'Design System', '规范与 Tokens 已实现，渲染验收待补', 'active'],
-  ['05–06', '组件与素材工程化', '首批候选组件与工作台已实现；仍待浏览器验收', 'partial'],
-  ['07', '完整番茄钟验证', '桌面 / 移动业务与视觉验收', 'pending'],
-  ['08', 'Agent Skill 封装', '建设与使用两个独立 Skill', 'pending'],
-  ['09–10', '跨项目复用与回流', '独立会话复用，审计后入库', 'pending']
+  ['04', 'Design System', '规范、Tokens 和主视觉已获用户确认', 'confirmed'],
+  ['05–06', '组件与素材工程化', '9 类组件、授权字体及原创场景已用于业务；全平台检查仍有缺口', 'partial'],
+  ['07', '完整番茄钟验证', '自动测试、桌面 / 移动检查及用户验收通过', 'confirmed'],
+  ['08', 'Agent Skill 封装', '建设 / 使用规范已写入项目，独立调用验证中', 'active'],
+  ['09–10', '跨项目复用与回流', '独立会话开发学习任务管理器，候选审计规则已实现', 'active']
 ]
 </script>
 
@@ -74,9 +74,9 @@ const stages = [
         <button :class="{ active: tab === 'progress' }" @click="tab = 'progress'"><span>◷</span>进度与证据</button>
       </nav>
       <div class="side-rule"></div><div class="side-label">FIRST COLLECTION</div>
-      <div class="collection"><span class="collection-square"></span><div>Pixel Art<small>像素复古风 · V1</small></div><span class="draft-tag">Draft</span></div>
-      <div class="side-note"><span class="tiny-sprout">✦</span><strong>主视觉已经确认</strong><p>治愈田园为基础，番茄元素主导业务主题。</p><span>当前：规范与组件试行</span></div>
-      <footer class="side-footer">FRONTEND STYLE LIBRARY <span>v0.2</span></footer>
+      <div class="collection"><span class="collection-square"></span><div>Pixel Art<small>像素复古风 · V1</small></div><span class="draft-tag">Candidate</span></div>
+      <div class="side-note"><span class="tiny-sprout">✦</span><strong>番茄业务已验收</strong><p>治愈田园为基础，番茄主题可独立替换。</p><span>当前：跨项目复用验证</span></div>
+      <footer class="side-footer">FRONTEND STYLE LIBRARY <span>v0.3</span></footer>
     </aside>
     <div class="workspace">
       <header class="topbar"><div>我的风格库 <span>/</span> <strong>Pixel Art</strong></div><div class="topbar-status">规范与组件试行 <span class="avatar">L</span></div></header>
@@ -84,7 +84,7 @@ const stages = [
         <ComponentWorkbench v-if="tab === 'components'"/>
         <TomatoStudy v-else-if="tab === 'tomato'"/>
         <template v-else-if="tab === 'styles'">
-          <div class="research-banner"><strong>已确认：A 治愈田园 + 番茄主题</strong><p>下方保留原始候选与追加偏好记录。进入“组件与规范”可查看当前工程化成果，无需重新选择方向。</p></div>
+          <div class="research-banner"><strong>已确认：A 治愈田园；完整番茄钟已验收</strong><p>下方保留原始候选与偏好记录，无需重新选择。进入“组件与规范”查看可复用资产。</p><a class="hero-link" href="./pomodoro.html" target="_blank" rel="noopener">打开完整番茄钟</a></div>
           <section class="hero">
             <div class="hero-copy"><span class="eyebrow">PIXEL ART COLLECTION</span><h1>让每一次专注，<br>都有喜欢的样子<span>。</span></h1><p>六种像素风格，同一个番茄钟。<br>先选感觉，再把它变成可复用的设计语言。</p><a class="hero-link" href="#style-grid">浏览风格样板</a></div>
             <div class="hero-art"><div class="art-window"><div class="window-bar"><span></span><span></span><span></span><small>your next focus space</small></div><PixelScene scene="meadow"/><div class="art-caption"><span>GROW AT YOUR OWN PACE</span><span>✦</span></div></div><span class="art-sticker">小小像素，慢慢生长</span></div>
@@ -98,7 +98,7 @@ const stages = [
             </div>
           </section>
           <section class="preference-section"><div><span class="eyebrow">YOUR TASTE, YOUR RULES</span><h2>选一种，也可以混搭喜欢的元素。</h2><p>例如：“喜欢 A 的小屋，B 的清晰布局，游戏元素少一点。”</p></div><div class="preference-fields"><label for="favorite">更倾向的方向</label><select id="favorite" v-model="favorite"><option value="">先看看，还没决定</option><option v-for="c in candidates" :key="c.id" :value="c.id">{{ c.code }} · {{ c.name }}</option></select><label for="notes">喜欢 / 想调整的部分（选填）</label><textarea id="notes" v-model="notes" rows="2" placeholder="比如：田园配色 + 更简洁的任务区"></textarea><button class="primary-button" @click="download">导出我的选择</button><p class="export-note">导出或打分不会自动批准正式风格；在对话中确认后继续。</p></div></section>
-          <p class="page-footnote">全部样板为本轮原创视觉原型。示例数据用于审美比较，完整业务及正式组件尚未建设。</p>
+          <p class="page-footnote">上方六种比较样板为原创审美原型，示例数据只用于风格比较；完整番茄钟使用真实业务状态与独立组件。</p>
         </template>
 
         <template v-else-if="tab === 'references'">
@@ -118,7 +118,7 @@ const stages = [
         </template>
 
         <template v-else>
-          <div class="page-heading"><span class="eyebrow">FROM REFERENCE TO REUSE</span><h1>每一步，都有实际证据。</h1><p>主视觉已确认。规范、Tokens 和首批候选组件已实现，浏览器视觉验收仍待补齐。</p></div>
+          <div class="page-heading"><span class="eyebrow">FROM REFERENCE TO REUSE</span><h1>每一步，都有实际证据。</h1><p>主视觉及完整番茄钟已获用户验收。规范、组件、业务与独立复用分开记录验证范围。</p></div>
           <div class="stage-list"><article v-for="s in stages" :key="s[0]" :class="s[3]"><span class="stage-number">{{ s[0] }}</span><div><h3>{{ s[1] }}</h3><p>{{ s[2] }}</p></div><span class="stage-state">{{ s[3] === 'confirmed' ? '方向已确认' : s[3] === 'partial' ? '已实现 · 有缺口' : s[3] === 'active' ? '进行中 · 待渲染验收' : '待前序验收' }}</span></article></div>
           <div class="decision-grid"><article><span>已确认</span><h3>方向、来源与规范有记录</h3><p>田园方向已确认，规范和候选组件已实现，授权与来源分别记录。</p></article><article><span>已运行</span><h3>构建与 DOM 契约测试</h3><p>独立库构建、状态与键盘事件测试已执行；DOM 环境不替代真实浏览器。</p></article><article><span>下一步</span><h3>补齐浏览器渲染验收</h3><p>验证字体、悬停、窄屏布局和原生 Dialog 后，再推进完整业务模板和跨项目复用。</p></article></div>
         </template>

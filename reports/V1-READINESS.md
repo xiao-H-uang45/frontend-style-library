@@ -43,3 +43,7 @@
 让 Coding Agent 从本项目的 AGENTS.md 或明确路径读取 style-consumer，并提供风格库根目录、业务需求及目标项目路径。风格 id 为 pixel-art，variant 为 meadow。先冻结需求到组件映射，再实施页面、输出消费报告；不要复制业务时钟或奖励到新的无关业务。
 
 项目内规范已经实际使用；这段调用方式不依赖个人技能目录已安装。
+
+## 工程补测更新
+
+见 reports/2026-12-03-ENGINEERING-FOLLOWUP.md：两个业务弹窗的全部控件正向可达、反向边界及 Escape 返回已实测；首尾均出现 BODY 边界，严格闭环不记通过。官方 npm 依赖获取仍以 ECONNRESET 失败，离线无 vue-tsc 缓存；类型检查与干净安装保持阻塞。未修改已验收页面。

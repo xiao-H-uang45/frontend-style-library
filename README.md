@@ -40,7 +40,7 @@ npm run check:pomodoro
 - styles/pixel-art：规范、Tokens、候选组件、用法、许可与索引。当前无 Verified / Stable 资产。
 - examples/pomodoro：独立番茄业务页面、纯函数模型、存储及原创场景；不注册业务逻辑为通用组件。
 - reports：任务状态、技术决策、阶段证据、风险与问题。
-- skills：Phase 08 预留，尚未封装或安装 Skill。
+- skills：两份项目内开发规范已封装并独立调用；个人目录安装仍未完成。
 
 来源状态分为公开资料、源码、实际运行、AI 推断、待验证。GitHub 最后 push 时间仅是维护线索，不代表发布质量。
 
@@ -58,3 +58,5 @@ npm run check:pomodoro
 ## 当前验收结论
 
 番茄钟与修正后的学习任务页均已由用户验收。当前可用范围、调用入口和未完成的发行条件见 reports/V1-READINESS.md；保持 Candidate，不自动标记整个 V1 完成。
+
+工程补测与当前阻塞见 reports/2026-12-03-ENGINEERING-FOLLOWUP.md；两个业务弹窗的完整控件序列已观察，严格焦点闭环仍未通过，类型检查/干净安装受官方 npm 连接失败限制。

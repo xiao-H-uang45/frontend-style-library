@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-03",
+  "method": "real CUA browser; native Tab/Shift+Tab; read-only DOM focus observations",
+  "browser": "ChatGPT in-app browser on macOS; no second engine tested",
+  "sourceCommit": "30c5fd0",
+  "cases": [
+    {
+      "app": "task-manager",
+      "artifactSha256": "27b2a3b69d4cb7664e902726ea21847aaa37851d7e4ff363b7926d037e898184",
+      "initialFocus": "关闭",
+      "modalSelectorMatched": true,
+      "forwardTabs": [
+        "task-title",
+        "task-course",
+        "sf-select-study-tasks-13",
+        "task-due-date",
+        "取消",
+        "添加任务",
+        "BODY",
+        "关闭",
+        "task-title"
+      ],
+      "reverseBoundary": [
+        "BODY",
+        "添加任务"
+      ],
+      "escapeClosed": true,
+      "escapeReturnFocus": "新建学习任务",
+      "backgroundControlReachedInSample": false
+    },
+    {
+      "app": "pomodoro",
+      "artifactSha256": "67cdd46b8b4e24bf3e74a00698a21accee12a524a164dabea9e71f5d4d9e1a4f",
+      "initialFocus": "关闭",
+      "modalSelectorMatched": true,
+      "forwardTabs": [
+        "sf-select-v-8",
+        "sf-select-v-9",
+        "sf-select-v-10",
+        "sf-select-v-11",
+        "取消",
+        "保存设置",
+        "BODY",
+        "关闭",
+        "sf-select-v-8"
+      ],
+      "reverseBoundary": [
+        "BODY",
+        "保存设置"
+      ],
+      "escapeClosed": true,
+      "escapeReturnFocus": "计时设置",
+      "backgroundControlReachedInSample": false
+    }
+  ],
+  "strictCycle": "not-passed",
+  "crossBrowser": "not-run",
+  "reducedMotionActivation": "not-run",
+  "backgroundInert": "partial-observation-only",
+  "backgroundClickObservation": {
+    "app": "task-manager",
+    "requested": "background 搜索任务",
+    "driverReturned": "success",
+    "actualFocus": "task-course, inside modal",
+    "modalRemainedOpen": true,
+    "conclusion": "requested background input did not acquire focus; not an assertion that driver click was blocked"
+  }
+}

@@ -153,6 +153,14 @@
       "frozenCriticalCases": "14/15 fully evidenced; reduced-motion portion remains",
       "humanAcceptance": "passed",
       "report": "reports/2026-12-03-CROSS-PROJECT.md"
+    },
+    "engineeringFollowup": {
+      "report": "reports/2026-12-03-ENGINEERING-FOLLOWUP.md",
+      "keyboardScope": "both primary dialogs; all seven controls reachable; BODY boundary unresolved; Escape returns focus",
+      "strictKeyboardCycle": "not-passed",
+      "dependencyFetch": "blocked: ECONNRESET; offline ENOTCACHED",
+      "typecheck": "not-run",
+      "sourceArtifactsChanged": false
     }
   },
   "userFeedback": {

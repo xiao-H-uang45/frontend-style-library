@@ -14,7 +14,7 @@ it('starts empty, adds/selects a Chinese task and restores it after remount',asy
   const w=render();expect(w.get('[role="timer"]').text()).toBe('25:00')
   expect(w.findAll('.pom-task-list li')).toHaveLength(0);expect(w.findAll('.pom-record-list li')).toHaveLength(0)
   await w.get('.pom-task-form input').setValue('练习吉他');await w.get('.pom-task-form').trigger('submit')
-  expect(w.get('.pom-current strong').text()).toBe('练习吉他');expect(w.get('.pom-task-form input').element.value).toBe('')
+  expect(w.get('.pom-current strong').text()).toBe('练习吉他');expect(w.get<HTMLInputElement>('.pom-task-form input').element.value).toBe('')
   w.unmount();const restored=render();expect(restored.get('.pom-current strong').text()).toBe('练习吉他')
   expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).tasks[0].title).toBe('练习吉他')
 })

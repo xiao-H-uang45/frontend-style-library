@@ -3,6 +3,7 @@ import { createTimer, startTimer, tickTimer, pauseTimer } from './timer.mjs'
 export const STORAGE_KEY = 'style-factory-pomodoro:v1'
 export const MAX_RECORDS = 2000
 export const MAX_TASKS = 100
+/** @type {Readonly<import('./types').Settings>} */
 export const DEFAULT_SETTINGS = Object.freeze({ focusMinutes:25, shortMinutes:5, longMinutes:15, dailyGoal:4 })
 const modes = { focus:'focusMinutes', short:'shortMinutes', long:'longMinutes' }
 const dateFormat = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit' })
@@ -19,6 +20,7 @@ function settingsOf(value) {
   if (!value || !['focusMinutes','shortMinutes','longMinutes'].every(key => integer(value[key],1,180)) || !integer(value.dailyGoal,1,16)) fail('时长须为 1–180 分钟，目标须为 1–16 次。')
   return Object.fromEntries(Object.keys(DEFAULT_SETTINGS).map(key => [key,value[key]]))
 }
+/** @returns {import('./types').PomodoroState} */
 export function createState() {
   return { schemaVersion:1, settings:{...DEFAULT_SETTINGS}, mode:'focus', timer:createTimer(1500), tasks:[], records:[], activeTaskId:null, session:null, totals:{ completed:0, focusSeconds:0 } }
 }
@@ -34,6 +36,8 @@ function advance(state,now) {
   if (state.tasks.find(x => x.id === next.activeTaskId)?.done) next.activeTaskId = null
   return next
 }
+/** @param {import('./types').PomodoroState} previous
+ * @returns {import('./types').PomodoroState} */
 export function transition(previous,action) {
   if (!timestamp(action.now)) fail('无效的时间。')
   const state = advance(previous,action.now)
@@ -91,6 +95,7 @@ export function transition(previous,action) {
 }
 
 // Reject unknown/corrupt snapshots rather than silently overwriting their bytes.
+/** @returns {import('./types').PomodoroState} */
 export function readSnapshot(raw) {
   if (raw === null || raw === '') return createState()
   if (typeof raw !== 'string' || raw.length > 3_000_000) fail('存档无法读取。')

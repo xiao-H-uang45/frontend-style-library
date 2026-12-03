@@ -1,6 +1,6 @@
 {
   "name": "frontend-style-factory",
-  "version": "0.4.0-implementation.1",
+  "version": "0.4.1-engineering.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,18 +20,24 @@
     "dev:task-manager": "npm --prefix examples/task-manager run dev -- --port 4176 --strictPort",
     "build:task-manager": "npm --prefix examples/task-manager run build",
     "test:task-manager": "npm --prefix examples/task-manager test",
-    "audit:task-manager": "npm --prefix examples/task-manager run audit"
+    "audit:task-manager": "npm --prefix examples/task-manager run audit",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "check:lockfile": "node scripts/audit-lockfile.mjs"
   },
   "dependencies": {
     "vue": "3.5.33"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.8",
-    "vite": "8.1.5",
     "@vue/test-utils": "2.4.11",
     "jsdom": "29.1.1",
-    "vitest": "4.1.10",
     "postcss": "8.5.24",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vite": "8.1.5",
+    "vitest": "4.1.10",
+    "vue-tsc": "3.3.14"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
   }
 }

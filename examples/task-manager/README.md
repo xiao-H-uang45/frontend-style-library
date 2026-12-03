@@ -29,3 +29,7 @@ npm run audit
 直接导入 `style-library/styles/pixel-art/index.ts`、Tokens、基础样式与字体。风格 `pixel-art`、变体 `meadow`、版本 `0.1.0-candidate.3`；7 类适用基础组件均复用。不修改库的组件、Token 或注册表，不引入番茄主题/奖励经济。功能性书本标记为原创 SVG，颜色来自 art tokens。
 
 实现前计划在 `consumption-plan.json`，哈希、复用、Tokens、测试边界和能力回流建议在 `consumption-report.json`。真实浏览器检查与用户最终视觉验收待主会话完成。
+
+## 可复现安装更新
+
+已加入独立 package-lock.json。复制本目录至无父工程依赖的目录后执行 `npm ci`、`npm test` 和 `npm run build`，在 macOS / Node 26.6.0 已实测通过。vendor 仍固定 candidate.4；JS 业务尚未严格类型迁移。

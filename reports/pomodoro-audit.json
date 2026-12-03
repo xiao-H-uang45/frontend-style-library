@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "result": "passed",
-  "styleVersion": "0.1.0-candidate.4",
+  "styleVersion": "0.1.0-candidate.5",
   "scope": [
     "styles/pixel-art/components.css",
     "examples/pomodoro/pomodoro.css",
@@ -14,8 +14,8 @@
   "components": [
     {
       "id": "SfButton",
-      "version": "0.1.0-candidate.2",
-      "sha256": "dd9ec1324b81e27555d0268bc66126b8c0c6183690018ee86a295361a3f72d2e"
+      "version": "0.1.0-candidate.5",
+      "sha256": "8112cd4a96e2363927ded0f85df597d35cc20026e8a831a60515a6b0584e4d29"
     },
     {
       "id": "SfPanel",

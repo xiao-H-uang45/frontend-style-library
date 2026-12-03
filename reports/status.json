@@ -118,12 +118,26 @@
     "standaloneExport": "passed",
     "dataIntegrity": "passed",
     "unitTests": {
-      "nodePassed": 36,
+      "nodePassed": 39,
       "domPassed": 24,
       "failed": 0,
       "browserCasesPassed": 0
     },
-    "typecheck": "SFC-transpilation-only; vue-tsc-not-run",
+    "typecheck": {
+      "status": "passed",
+      "vueTsc": "3.3.14",
+      "typescript": "5.9.3",
+      "strict": true,
+      "strictTemplates": true,
+      "scope": [
+        "styles/pixel-art TS and SFCs",
+        "apps/gallery TS and SFCs",
+        "examples/pomodoro TS and SFCs",
+        "tests/*.ts"
+      ],
+      "checkJs": false,
+      "excluded": "second business JS and frozen vendor; JS module internals are not strictly checked"
+    },
     "browserInteractions": "scoped Pomodoro checks passed; native focus-cycle follow-up pending",
     "responsiveScreenshots": "Pomodoro desktop1280 and mobile390 captured",
     "humanVisualAcceptance": "Pomodoro and corrected task manager accepted in their recorded versions/scopes",
@@ -135,7 +149,16 @@
     },
     "independentLibraryBuild": "passed",
     "ssrComposition": "passed",
-    "portableInstall": "pending; offline registry metadata missing",
+    "portableInstall": {
+      "status": "passed-same-platform-clean-dependencies",
+      "root": "npm ci; external package links moved aside before install",
+      "independentTaskManager": "npm ci in a directory without parent node_modules",
+      "rootLockedPackages": 213,
+      "taskLockedPackages": 132,
+      "runtime": "macOS arm64, Node 26.6.0, npm 11.18.0",
+      "otherPlatforms": "not-run",
+      "report": "reports/2026-12-03-TYPECHECK-INSTALL.md"
+    },
     "pomodoro": {
       "report": "reports/2026-12-03-POMODORO.md",
       "build": "passed",
@@ -143,7 +166,7 @@
       "humanFinalAcceptance": "passed",
       "tokenAudit": "218/218 eligible design declarations and SVG fills",
       "applicableComponentKindsReused": "9/9",
-      "fullTypecheck": "not-run"
+      "fullTypecheck": "passed for TS/SFC scope; JS internals not checked"
     },
     "independentTaskManager": {
       "businessTestsPassed": 18,
@@ -160,7 +183,8 @@
       "strictKeyboardCycle": "not-passed",
       "dependencyFetch": "blocked: ECONNRESET; offline ENOTCACHED",
       "typecheck": "not-run",
-      "sourceArtifactsChanged": false
+      "sourceArtifactsChanged": false,
+      "historicalRecord": true
     }
   },
   "userFeedback": {
@@ -194,11 +218,19 @@
     "remaining": [
       "reduced-motion activation",
       "complete keyboard cycle and cross-browser checks",
-      "full Vue TypeScript check",
-      "fresh-machine dependency install",
       "personal Skill installation",
-      "remaining source/third-party runtime research gaps"
+      "remaining source/third-party runtime research gaps",
+      "strict type migration of second business JavaScript",
+      "other-platform/Node-version installation checks"
     ],
     "requiresAnotherVisualChoice": false
+  },
+  "latestEngineering": {
+    "version": "0.4.1-engineering.1",
+    "canonicalStyleVersion": "0.1.0-candidate.5",
+    "secondBusinessStyleVersion": "0.1.0-candidate.4",
+    "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
+    "testsPassed": 81,
+    "componentLibraryRuntimeBytesIdentical": true
   }
 }

@@ -8,8 +8,11 @@ import '../../styles/pixel-art/fonts.css'
 import { createTimer, startTimer, pauseTimer, resetTimer, tickTimer } from '../../examples/pomodoro/core/timer.mjs'
 const accent = ref('tomato')
 const state = ref('normal')
-const variant = ref<'primary' | 'secondary' | 'quiet' | 'danger'>('primary')
-const size = ref<'small' | 'medium' | 'large'>('medium')
+// SfSelect emits strings; narrow the values before sending them to Button.
+const variant = ref('primary')
+const size = ref('medium')
+const buttonVariant = computed(() => variant.value === 'secondary' || variant.value === 'quiet' || variant.value === 'danger' ? variant.value : 'primary')
+const buttonSize = computed(() => size.value === 'small' || size.value === 'large' ? size.value : 'medium')
 const input = ref('完成一个小目标')
 const checked = ref(false)
 const selection = ref('focus')
@@ -40,7 +43,7 @@ onUnmounted(() => clearInterval(interval))
     <header class="sf-workbench__intro"><p class="sf-help">MEADOW DESIGN SYSTEM · 0.1.0-candidate.2</p><h1>田园风格组件工作台</h1><p>主视觉已确认。这里展示首批候选组件、实际参数和交互；浏览器视觉验收仍待补齐。</p></header>
     <SfPanel title="预览参数"><div class="sf-workbench__controls"><SfSelect v-model="accent" label="主题强调" :options="[{value:'tomato',label:'番茄主题'},{value:'meadow',label:'通用田园'}]"/><SfSelect v-model="state" label="状态" :options="[{value:'normal',label:'正常'},{value:'disabled',label:'禁用'},{value:'loading',label:'加载'},{value:'error',label:'错误'}]"/><SfSelect v-model="variant" label="按钮类型" :options="[{value:'primary',label:'主要'},{value:'secondary',label:'次要'},{value:'quiet',label:'轻量'},{value:'danger',label:'危险操作'}]"/><SfSelect v-model="size" label="按钮大小" :options="[{value:'small',label:'小'},{value:'medium',label:'中'},{value:'large',label:'大'}]"/></div></SfPanel>
     <div class="sf-workbench__grid">
-      <SfPanel title="Button / Panel"><div class="sf-workbench__stack"><div class="sf-workbench__row"><SfButton :variant="variant" :size="size" :disabled="disabled" :loading="loading" @click="clicks++">开始专注</SfButton><SfButton variant="secondary" :disabled="disabled" @click="clicks = 0">清空计数</SfButton></div><p class="sf-help" role="status">已响应 {{ clicks }} 次点击。禁用及加载时不会响应正常点击。</p><pre class="sf-workbench__code"><code>{{ cssSnippet }}</code></pre></div><template #footer><span class="sf-help">使用面板标题、正文与 footer 插槽。</span></template></SfPanel>
+      <SfPanel title="Button / Panel"><div class="sf-workbench__stack"><div class="sf-workbench__row"><SfButton :variant="buttonVariant" :size="buttonSize" :disabled="disabled" :loading="loading" @click="clicks++">开始专注</SfButton><SfButton variant="secondary" :disabled="disabled" @click="clicks = 0">清空计数</SfButton></div><p class="sf-help" role="status">已响应 {{ clicks }} 次点击。禁用及加载时不会响应正常点击。</p><pre class="sf-workbench__code"><code>{{ cssSnippet }}</code></pre></div><template #footer><span class="sf-help">使用面板标题、正文与 footer 插槽。</span></template></SfPanel>
       <SfPanel title="Input / Checkbox / Select"><div class="sf-workbench__stack"><SfInput v-model="input" label="当前目标" help="支持中文输入，标签与错误信息关联。" :disabled="disabled" :error="error"/><SfCheckbox v-model="checked" label="标记目标已完成" :disabled="disabled"/><SfSelect v-model="selection" label="计时模式" :options="modes" :disabled="disabled" :error="error"/><p class="sf-help">输入值：{{ input || '（空）' }}；完成：{{ checked ? '是' : '否' }}。</p></div></SfPanel>
       <SfPanel title="Tabs / Progress"><div class="sf-workbench__stack"><SfTabs v-model="selectedTab" label="计时信息" :items="tabs"><template #focus>专注内容面板。左右方向键切换，Home / End 跳到首尾，自动跳过禁用项。</template><template #rest>休息内容面板。焦点与选择一起移动。</template></SfTabs><SfProgress label="今日目标进度" :value="progress"/><label class="sf-label" for="sf-progress-control">调整进度（{{ progress }}）<input id="sf-progress-control" v-model.number="progress" class="sf-workbench__range" type="range" min="0" max="100"></label><SfProgress label="未知进度" :show-value="true"/></div></SfPanel>
       <SfPanel title="Dialog"><div class="sf-workbench__stack"><p>原生 HTML dialog 提供模态基础；组件管理标题、取消事件和关闭后的焦点恢复。</p><SfButton :disabled="disabled" @click="open = true">打开设置示例</SfButton><p class="sf-help">DOM 测试能检查组件契约；真实浏览器的焦点陷阱、背景不可交互和视觉需另验收。</p></div><SfDialog v-model:open="open" title="专注设置" description="这是组件交互样例，不会更改业务数据。"><SfCheckbox v-model="checked" label="启用完成提醒（示例）"/><template #footer><SfButton variant="secondary" @click="open = false">取消</SfButton><SfButton @click="open = false">完成</SfButton></template></SfDialog></SfPanel>

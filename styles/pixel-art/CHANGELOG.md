@@ -1,5 +1,9 @@
 # 变更记录
 
+## 0.1.0-candidate.5 · 2026-12-03
+
+SfButton 补齐原生 ButtonHTMLAttributes 的公开类型，使用 @vue-ignore 维持原生属性透传的运行语义；未新增运行时 props。Tokens 数值、CSS、交互与视觉不变。严格 Vue/TypeScript 检查及同依赖构建比较见 TYPECHECK-INSTALL 报告。第二业务仍冻结使用 candidate.4，不自动改 vendor 或覆盖历史消费证据。
+
 ## 0.1.0-candidate.4 · 2026-12-03
 
 修复表单字段被外层 Grid 拉伸后，下拉箭头按变高的 wrapper 居中而偏移的问题。字段内部按起点排布；原生 select 使用 block 消除行内基线空隙。Input/Select 的共享布局版本升到 candidate.4，API、Tokens 数值和配色不变。记录真实浏览器修前/修后几何及回归证据；不自动晋升 Stable。

@@ -1,6 +1,6 @@
 # Frontend Style Factory
 
-个人前端风格资产流水线。工程版本 0.4.0-implementation.1；首个风格 Meadow Pixel Art 为 0.1.0-candidate.4。
+个人前端风格资产流水线。工程版本 0.4.1-engineering.1；当前源码 Meadow Pixel Art 为 0.1.0-candidate.5（类型补丁），已验收 HTML 保留原版本。
 
 2026-12-03 用户已确认田园番茄方向及按钮/配色基线。完整番茄业务模板已实现，复用九类组件；22 项 Node、24 项 DOM 测试及独立构建通过。已用真实浏览器验证计时、刷新、一次完成记账、原生弹窗与桌面/移动布局。完整番茄业务已获人工验收。两份项目内规范已独立调用；第二个学习任务管理器已完成，18 项业务测试与桌面/移动检查通过，修正版也已获人工验收。个人技能目录安装及部分完整验证仍未完成。
 
@@ -18,7 +18,9 @@
 ## 运行
 
 ```sh
-npm install
+npm ci
+npm run typecheck
+npm run check:lockfile
 npm run dev
 npm run build
 npm run export
@@ -31,7 +33,9 @@ npm run export:pomodoro
 npm run check:pomodoro
 ```
 
-当前环境无法访问 npm。可执行 `node scripts/use-workspace-deps.mjs` 校验并链接同一工作区已有的确切依赖版本，不修改来源项目，也不把链接放进交付包。缓存模式未能产生可迁移 lockfile；新机器首次联网后仍需安装验证，不使用 npm ci。
+主工程和独立任务示例已提交 package-lock.json，使用官方 registry 的精确版本及完整性校验。同平台干净依赖安装、测试和构建已验证。Node 声明范围为 ^22.13.0 或 >=24.0.0，本轮实际运行 Node 26.6.0、npm 11.18.0，其他系统和版本尚未实测。历史缓存链接脚本仅作离线应急。
+
+`npm run typecheck` 严格检查主库、工作台、番茄钟及 TS 测试；checkJs=false，不代表 JS 模块内部或第二业务全量严格类型检查通过。详见 reports/2026-12-03-TYPECHECK-INSTALL.md。
 
 ## 资产边界
 
@@ -59,4 +63,6 @@ npm run check:pomodoro
 
 番茄钟与修正后的学习任务页均已由用户验收。当前可用范围、调用入口和未完成的发行条件见 reports/V1-READINESS.md；保持 Candidate，不自动标记整个 V1 完成。
 
-工程补测与当前阻塞见 reports/2026-12-03-ENGINEERING-FOLLOWUP.md；两个业务弹窗的完整控件序列已观察，严格焦点闭环仍未通过，类型检查/干净安装受官方 npm 连接失败限制。
+早期焦点补测见 reports/2026-12-03-ENGINEERING-FOLLOWUP.md；严格焦点闭环仍待验证。该报告中的 npm 连接阻塞已在本轮解除，最新安装与类型检查结论见 reports/2026-12-03-TYPECHECK-INSTALL.md。
+
+本轮：主工程 39 项 Node、24 项 DOM 和独立任务示例 18 项，共 81 项通过。主源码为 candidate.5，第二业务 vendor 仍固定 candidate.4。

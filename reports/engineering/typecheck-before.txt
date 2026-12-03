@@ -1,0 +1,54 @@
+apps/gallery/App.vue(94,96): error TS2353: Object literal may only specify known properties, and ''data-candidate'' does not exist in type 'HTMLAttributes & ReservedProps'.
+apps/gallery/App.vue(96,606): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ gameboy: string; arcade: string; cyber: string; rpg: string; meadow: string; minimal: string; }'.
+  No index signature with a parameter of type 'string' was found on type '{ gameboy: string; arcade: string; cyber: string; rpg: string; meadow: string; minimal: string; }'.
+apps/gallery/App.vue(96,657): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ gameboy: string; arcade: string; cyber: string; rpg: string; meadow: string; minimal: string; }'.
+  No index signature with a parameter of type 'string' was found on type '{ gameboy: string; arcade: string; cyber: string; rpg: string; meadow: string; minimal: string; }'.
+apps/gallery/App.vue(131,665): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ gameboy: string; arcade: string; cyber: string; rpg: string; meadow: string; minimal: string; }'.
+  No index signature with a parameter of type 'string' was found on type '{ gameboy: string; arcade: string; cyber: string; rpg: string; meadow: string; minimal: string; }'.
+apps/gallery/App.vue(131,715): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ gameboy: string; arcade: string; cyber: string; rpg: string; meadow: string; minimal: string; }'.
+  No index signature with a parameter of type 'string' was found on type '{ gameboy: string; arcade: string; cyber: string; rpg: string; meadow: string; minimal: string; }'.
+apps/gallery/ComponentWorkbench.vue(39,46): error TS2353: Object literal may only specify known properties, and ''data-sf-accent'' does not exist in type 'HTMLAttributes & ReservedProps'.
+apps/gallery/ComponentWorkbench.vue(41,361): error TS2322: Type 'string' is not assignable to type '"primary" | "secondary" | "quiet" | "danger"'.
+apps/gallery/ComponentWorkbench.vue(41,533): error TS2322: Type 'string' is not assignable to type '"small" | "medium" | "large"'.
+apps/gallery/TimerPreview.vue(30,117): error TS2353: Object literal may only specify known properties, and ''data-sf-accent'' does not exist in type 'HTMLAttributes & ReservedProps'.
+examples/pomodoro/App.vue(10,52): error TS2339: Property 'taskTitle' does not exist on type 'never'.
+examples/pomodoro/App.vue(10,93): error TS2339: Property 'id' does not exist on type 'never'.
+examples/pomodoro/App.vue(10,127): error TS2339: Property 'title' does not exist on type 'never'.
+examples/pomodoro/App.vue(42,41): error TS2353: Object literal may only specify known properties, and ''data-sf-accent'' does not exist in type 'HTMLAttributes & ReservedProps'.
+examples/pomodoro/App.vue(66,107): error TS2339: Property 'id' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,112): error TS2353: Object literal may only specify known properties, and ''data-done'' does not exist in type 'LiHTMLAttributes & ReservedProps'.
+examples/pomodoro/App.vue(66,128): error TS2339: Property 'done' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,177): error TS2339: Property 'id' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,212): error TS2339: Property 'done' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,231): error TS2339: Property 'title' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,289): error TS2339: Property 'id' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,394): error TS2339: Property 'done' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,401): error TS2353: Object literal may only specify known properties, and ''aria-pressed'' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+examples/pomodoro/App.vue(66,443): error TS2339: Property 'id' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,473): error TS2339: Property 'title' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,520): error TS2339: Property 'id' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,557): error TS2339: Property 'id' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,640): error TS2339: Property 'taskId' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,656): error TS2339: Property 'id' does not exist on type 'never'.
+examples/pomodoro/App.vue(66,661): error TS2353: Object literal may only specify known properties, and ''aria-label'' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+examples/pomodoro/App.vue(66,686): error TS2339: Property 'title' does not exist on type 'never'.
+examples/pomodoro/App.vue(74,349): error TS2339: Property 'id' does not exist on type 'never'.
+examples/pomodoro/App.vue(74,376): error TS2339: Property 'taskTitle' does not exist on type 'never'.
+examples/pomodoro/App.vue(74,430): error TS2339: Property 'completedAt' does not exist on type 'never'.
+examples/pomodoro/App.vue(74,486): error TS2339: Property 'completedAt' does not exist on type 'never'.
+examples/pomodoro/App.vue(74,538): error TS2339: Property 'durationSeconds' does not exist on type 'never'.
+examples/pomodoro/App.vue(79,385): error TS2322: Type 'number' is not assignable to type '25'.
+examples/pomodoro/App.vue(79,628): error TS2322: Type 'number' is not assignable to type '5'.
+examples/pomodoro/App.vue(79,874): error TS2322: Type 'number' is not assignable to type '15'.
+examples/pomodoro/App.vue(79,1158): error TS2322: Type 'number' is not assignable to type '4'.
+examples/pomodoro/App.vue(79,1437): error TS2353: Object literal may only specify known properties, and 'form' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+examples/pomodoro/usePomodoro.ts(7,40): error TS2322: Type '{ schemaVersion: number; settings: { focusMinutes: 25; shortMinutes: 5; longMinutes: 15; dailyGoal: 4; }; mode: string; timer: { duration: number; remaining: number; status: string; deadline: null; }; ... 4 more ...; totals: { ...; }; } | { ...; }' is not assignable to type '{ schemaVersion: number; settings: { focusMinutes: 25; shortMinutes: 5; longMinutes: 15; dailyGoal: 4; }; mode: string; timer: { duration: number; remaining: number; status: string; deadline: null; }; ... 4 more ...; totals: { ...; }; }'.
+  Type '{ schemaVersion: number; settings: { [k: string]: any; }; mode: any; timer: { duration: any; remaining: any; status: any; deadline: any; }; tasks: any; records: any; session: { id: any; startedAt: any; taskId: any; taskTitle: any; } | null; activeTaskId: any; totals: { ...; }; }' is not assignable to type '{ schemaVersion: number; settings: { focusMinutes: 25; shortMinutes: 5; longMinutes: 15; dailyGoal: 4; }; mode: string; timer: { duration: number; remaining: number; status: string; deadline: null; }; ... 4 more ...; totals: { ...; }; }'.
+    Types of property 'settings' are incompatible.
+      Type '{ [k: string]: any; }' is missing the following properties from type '{ focusMinutes: 25; shortMinutes: 5; longMinutes: 15; dailyGoal: 4; }': focusMinutes, shortMinutes, longMinutes, dailyGoal
+styles/pixel-art/components/SfButton.vue(12,30): error TS2353: Object literal may only specify known properties, and ''data-variant'' does not exist in type 'ButtonHTMLAttributes & ReservedProps'.
+styles/pixel-art/components/SfCheckbox.vue(10,49): error TS2353: Object literal may only specify known properties, and ''data-disabled'' does not exist in type 'LabelHTMLAttributes & ReservedProps'.
+styles/pixel-art/components/SfDialog.vue(27,406): error TS2353: Object literal may only specify known properties, and ''aria-label'' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+styles/pixel-art/components/SfTabs.vue(18,235): error TS2353: Object literal may only specify known properties, and 'role' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+styles/pixel-art/components/SfTabs.vue(18,454): error TS2353: Object literal may only specify known properties, and 'onKeydown' does not exist in type 'Partial<NonNullable<{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: (...'.
+tests/pomodoro.spec.ts(17,105): error TS2339: Property 'value' does not exist on type 'VueNode<Element>'.

@@ -1,0 +1,17 @@
+{
+  "scope": "same registry-installed dependency tree; baseline commit 7ab74c6 versus type-only component patch; library JS/CSS only",
+  "files": [
+    {
+      "file": "meadow.js",
+      "beforeSha256": "44fc04149253bbb314dff2f683bdde501d4329230409d952d6fc17419bce616b",
+      "afterSha256": "44fc04149253bbb314dff2f683bdde501d4329230409d952d6fc17419bce616b",
+      "identical": true
+    },
+    {
+      "file": "meadow.css",
+      "beforeSha256": "206c4ef3e4da4b1767191c4600a68f4616dba97d28c47db82b1e82af00636607",
+      "afterSha256": "206c4ef3e4da4b1767191c4600a68f4616dba97d28c47db82b1e82af00636607",
+      "identical": true
+    }
+  ]
+}

@@ -1,11 +1,14 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
+import type { ButtonHTMLAttributes } from 'vue'
+// Preserve native fallthrough at runtime while exposing its type contract.
+interface Props extends /* @vue-ignore */ ButtonHTMLAttributes {
   variant?: 'primary' | 'secondary' | 'quiet' | 'danger'
   size?: 'small' | 'medium' | 'large'
   type?: 'button' | 'submit' | 'reset'
   disabled?: boolean
   loading?: boolean
-}>(), { variant: 'primary', size: 'medium', type: 'button' })
+}
+withDefaults(defineProps<Props>(), { variant: 'primary', size: 'medium', type: 'button' })
 const emit = defineEmits<{ click: [event: MouseEvent] }>()
 </script>
 <template>

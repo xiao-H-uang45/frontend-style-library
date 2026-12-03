@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-03",
+  "runtime": {
+    "node": "26.6.0",
+    "npm": "11.18.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "rootInstall": {
+    "status": "passed",
+    "packagesInstalled": 183,
+    "externalWorkspaceLinks": false
+  },
+  "taskStandaloneInstall": {
+    "status": "passed",
+    "directory": "/tmp/style-factory-task-standalone",
+    "packagesInstalled": 102,
+    "testsPassed": 18,
+    "build": "passed",
+    "parentDependencies": false
+  },
+  "typecheck": {
+    "status": "passed",
+    "command": "npm run typecheck",
+    "vueTsc": "3.3.14",
+    "typescript": "5.9.3",
+    "scope": [
+      "canonical style TS/SFCs",
+      "gallery TS/SFCs",
+      "pomodoro TS/SFCs",
+      "TS tests"
+    ],
+    "checkJs": false,
+    "secondBusinessStrictCheck": "not-run"
+  },
+  "tests": {
+    "node": 39,
+    "dom": 24,
+    "taskStandalone": 18,
+    "total": 81
+  },
+  "lockfiles": {
+    "package-lock.json": {
+      "sha256": "e698d9a7b543a41bcbaec0caad2cb4ca33e50df26bd0391dc6b3f738b7fb69ed",
+      "packages": 213,
+      "portablePathAudit": "passed"
+    },
+    "examples/task-manager/package-lock.json": {
+      "sha256": "f05adfc491560436aaef3b76d453e619cadead09d66becc6518b04d4c26a8961",
+      "packages": 132,
+      "portablePathAudit": "passed"
+    }
+  },
+  "acceptedArtifacts": {
+    "pomodoro.html": {
+      "sha256": "67cdd46b8b4e24bf3e74a00698a21accee12a524a164dabea9e71f5d4d9e1a4f",
+      "modified": false
+    },
+    "task-manager.html": {
+      "sha256": "27b2a3b69d4cb7664e902726ea21847aaa37851d7e4ff363b7926d037e898184",
+      "modified": false
+    }
+  }
+}

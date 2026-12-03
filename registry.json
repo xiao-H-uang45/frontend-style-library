@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.0-implementation.1",
+  "version": "0.4.1-engineering.1",
   "updatedAt": "2026-12-03",
   "styles": [
     {
       "id": "pixel-art",
       "status": "Candidate",
-      "version": "0.1.0-candidate.4",
+      "version": "0.1.0-candidate.5",
       "directionConfirmed": true,
       "productionReady": false,
       "path": "styles/pixel-art",
@@ -14,7 +14,7 @@
         {
           "id": "SfButton",
           "path": "styles/pixel-art/components/SfButton.vue",
-          "version": "0.1.0-candidate.2",
+          "version": "0.1.0-candidate.5",
           "status": "Implemented"
         },
         {
@@ -143,7 +143,13 @@
           "state": "Implemented",
           "humanAccepted": true
         }
-      ]
+      ],
+      "typeContractPatch": {
+        "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
+        "previousStyleVersion": "0.1.0-candidate.4",
+        "runtimeChange": false,
+        "independentTaskManagerRemainsPinnedTo": "0.1.0-candidate.4"
+      }
     }
   ],
   "lifecycle": [

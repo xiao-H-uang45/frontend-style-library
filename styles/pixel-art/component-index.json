@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "styleId": "pixel-art",
   "variant": "meadow",
-  "version": "0.1.0-candidate.4",
+  "version": "0.1.0-candidate.5",
   "productionReady": false,
   "components": [
     {
       "id": "SfButton",
       "name": "Button",
       "layer": "components",
-      "version": "0.1.0-candidate.2",
+      "version": "0.1.0-candidate.5",
       "status": "Implemented",
       "path": "styles/pixel-art/components/SfButton.vue",
       "source": "workspace-authored; no third-party pixel component code copied",

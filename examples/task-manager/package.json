@@ -1,0 +1,14 @@
+{
+  "name": "meadow-study-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/export-single.mjs",
+    "test": "vitest run",
+    "audit": "node scripts/consumption-audit.mjs"
+  },
+  "dependencies": {"vue":"3.5.33"},
+  "devDependencies": {"@vitejs/plugin-vue":"6.0.8","vite":"8.1.5","vitest":"4.1.10","jsdom":"29.1.1","postcss":"8.5.24"}
+}

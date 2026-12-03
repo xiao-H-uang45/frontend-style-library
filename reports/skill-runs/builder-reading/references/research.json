@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "method": "公开网页搜索与正文读取；未启动浏览器或服务；没有下载第三方图像/源码",
+  "evidenceRule": "搜索摘要、正文、源码文件、图像可达、实际运行分开记录。媒体 URL 可达不等于已取得本地截图或人工视觉验收。",
+  "references": [
+    {
+      "id": "R01",
+      "name": "Reading App | UI/UX Design",
+      "url": "https://www.behance.net/gallery/232990879/Reading-App-UIUX-Design",
+      "author": "Yana Myakinnik",
+      "style": "现代阅读习惯应用（反例基线）",
+      "types": [
+        "页面",
+        "布局",
+        "反例"
+      ],
+      "features": "搜索摘要描述进度追踪与极简阅读习惯；不据此断言视觉细节",
+      "borrow": "仅用于提醒阅读记录应支持持续习惯，不能只做掌机外壳",
+      "license": "未核对作品复用许可；不复制图片或布局",
+      "evidence": {
+        "search": "turn785922354search6",
+        "page": "failed: turn567843314view3",
+        "image": "not acquired",
+        "runtime": "not run"
+      },
+      "localPaths": [],
+      "decision": "正文访问失败；使用 R08 官方说明替代业务依据"
+    },
+    {
+      "id": "R02",
+      "name": "Nintendo Gameboy Emulator UI/UX",
+      "url": "https://dribbble.com/shots/24581118-Nintendo-Gameboy-Emulator-UI-UX",
+      "author": "Waseem Height",
+      "style": "掌机拟物",
+      "types": [
+        "页面",
+        "组件",
+        "导航",
+        "反馈",
+        "反例"
+      ],
+      "features": "作者说明强调按钮可见反馈与对比；包含多步开机流程",
+      "borrow": "A 使用机身轮廓，B 使用卡带隐喻；阅读应用保持直接记录入口",
+      "license": "无图片再分发许可证据；仅研究作者说明，不复制美术",
+      "evidence": {
+        "search": "turn785922354search0",
+        "page": "read: turn567843314view2",
+        "image": "点击 Image 实际到达广告图 turn693814687view6，不算作品图",
+        "runtime": "not run"
+      },
+      "localPaths": [],
+      "decision": "参考重写；不移植开机/插卡阻塞流程"
+    },
+    {
+      "id": "R03",
+      "name": "Game UI Database",
+      "url": "https://www.gameuidatabase.com/",
+      "author": "Game UI Database（本次未核实具体作者）",
+      "style": "游戏 UI 样本数据库",
+      "types": [
+        "游戏 UI",
+        "导航"
+      ],
+      "features": "本次不可观察",
+      "borrow": "无；不作为任何已观察视觉结论的依据",
+      "license": "未核对；无复制",
+      "evidence": {
+        "search": "system2/system1 检索未取得可用站内样本",
+        "page": "failed: turn567843314view0",
+        "image": "not acquired",
+        "runtime": "not run"
+      },
+      "localPaths": [],
+      "decision": "记录失败；R05 的作者资产页作局部游戏框体研究替代，不等同数据库覆盖"
+    },
+    {
+      "id": "R04",
+      "name": "Figma Community / gameboy search",
+      "url": "https://www.figma.com/community/search?query=gameboy",
+      "author": "Figma Community（未取得具体文件作者）",
+      "style": "待查社区组件",
+      "types": [
+        "组件",
+        "布局"
+      ],
+      "features": "未取得可核实的原始社区文件",
+      "borrow": "无",
+      "license": "未核对，不采信第三方搬运站的免费许可宣称",
+      "evidence": {
+        "search": "system2/system1 检索主要返回第三方和 Dribbble 介绍，未核实社区原文件",
+        "page": "failed: turn567843314view1",
+        "image": "not acquired",
+        "runtime": "not run"
+      },
+      "localPaths": [],
+      "decision": "暂不采用；不安装、不复制，明确缺口"
+    },
+    {
+      "id": "R05",
+      "name": "Gameboy UI asset pack",
+      "url": "https://aerialdash.itch.io/gameboy-ui-asset-pack",
+      "author": "ash",
+      "style": "Game Boy 像素对话 UI",
+      "types": [
+        "游戏 UI",
+        "组件",
+        "素材",
+        "反馈"
+      ],
+      "features": "正文列出对话框、光标、表情与 PNG/Aseprite；没有下载文件",
+      "borrow": "C 的框体分区与 A 的硬边节奏为原创 CSS，不移植图形",
+      "license": "搜索快照称免费 CC-BY-SA 4.0；打开作者页显示付费、可商用修改但禁止原样再分发/转售。冲突未解决，不引入。",
+      "evidence": {
+        "search": "turn141849452search6",
+        "page": "read: turn693814687view4",
+        "image": "作者预览图片 URL 可达: turn756402347view1；未保存、未完成视觉精读",
+        "runtime": "not run"
+      },
+      "localPaths": [],
+      "decision": "暂不采用；许可冲突和分发边界阻止打包"
+    },
+    {
+      "id": "R06",
+      "name": "Lospec GB Palette",
+      "url": "https://lospec.com/palette-list/lospec-gb",
+      "author": "skeddles；示例图署名 Sam Keddy",
+      "style": "四阶灰紫 Game Boy 变体",
+      "types": [
+        "配色",
+        "素材"
+      ],
+      "features": "作者页说明为四种颜色且适于少阴影卡通；颜色并非所有 Game Boy 风格都必须绿色",
+      "borrow": "四阶约束可用于 A，灰紫变体启发 C 的方向差异；候选颜色自主选定",
+      "license": "页面未取得明确素材复用许可；不复制示例图，不将页面图片进入生产目录",
+      "evidence": {
+        "search": "turn141849452search18",
+        "page": "read: turn693814687view5",
+        "image": "示例图 URL 可达: turn756402347view2；未保存、未完成视觉精读",
+        "runtime": "not run"
+      },
+      "localPaths": [],
+      "decision": "仅研究色阶方法，不下载图片"
+    },
+    {
+      "id": "R07",
+      "name": "Pixel UI Pack",
+      "url": "https://kenney.nl/assets/pixel-ui-pack",
+      "author": "Kenney",
+      "style": "通用像素面板",
+      "types": [
+        "组件",
+        "素材"
+      ],
+      "features": "作者页列出像素面板和按钮资产、CC0；发布记录为 2015 年 1.0",
+      "borrow": "可在确认后评估细小图标；本次不引入文件",
+      "license": "作者页明确 CC0；包内许可、文件哈希及兼容性尚未核对",
+      "evidence": {
+        "search": "turn141849452search1",
+        "page": "read: turn693814687view3",
+        "image": "not acquired",
+        "runtime": "not run"
+      },
+      "localPaths": [],
+      "decision": "暂不采用；原创 CSS 已够轻量候选，避免无需求的资产导入"
+    },
+    {
+      "id": "R08",
+      "name": "Getting Started with StoryGraph",
+      "url": "https://thestorygraph.freshdesk.com/support/solutions/articles/79000142013-getting-started-with-storygraph",
+      "author": "Abbie / The StoryGraph",
+      "style": "实际阅读追踪产品（业务依据）",
+      "types": [
+        "实际产品",
+        "导航",
+        "进度",
+        "图表"
+      ],
+      "features": "官方帮助说明在读/已读分类、记录读到页码和统计入口；图表本体未观察",
+      "borrow": "三候选均展示同一在读书、当前页码、页数更新和摘要指标",
+      "license": "官方文档仅作为功能研究；不复制截图或界面",
+      "evidence": {
+        "search": "turn667047934search8",
+        "page": "read: turn117450387view0；主站 turn756402347view0 访问失败后使用官方帮助页",
+        "image": "not acquired",
+        "runtime": "未登录或运行产品"
+      },
+      "localPaths": [],
+      "decision": "参考业务语义；候选数据与书封完全虚构"
+    },
+    {
+      "id": "R09",
+      "name": "NES.css",
+      "url": "https://github.com/nostalgic-css/NES.css",
+      "author": "nostalgic-css / B.C.Rikko",
+      "style": "NES 8bit CSS 组件",
+      "types": [
+        "现有组件",
+        "技术",
+        "反例"
+      ],
+      "features": "README 为 CSS-only，无 JS 依赖；布局需自行实现；默认推荐英文字体不覆盖中文",
+      "borrow": "只研究技术取舍；原生语义组件加自主 CSS 更适合本阶段",
+      "license": "LICENSE 原文确认 MIT，需保留版权与许可；本次未复制源码或安装",
+      "evidence": {
+        "search": "turn141849452search35",
+        "page": "read: turn693814687view0 / turn950788202view0",
+        "source": "LICENSE: turn950788202view1；package.json: turn693814687view2 / turn950788202view2",
+        "image": "not acquired",
+        "runtime": "not installed or run"
+      },
+      "localPaths": [],
+      "decision": "自主实现；不采用其框架以免把 NES 误当 Game Boy 或添加不必要组件"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Style Consumer"
+  short_description: "在新业务项目中复用已验收风格、现有组件与授权素材，并审计新增能力"
+  default_prompt: "使用 $style-consumer 读取风格库，为新业务项目复用已验收的设计规范和组件。"

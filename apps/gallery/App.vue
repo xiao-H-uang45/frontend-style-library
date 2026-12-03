@@ -54,8 +54,8 @@ const stages = [
   ['04', 'Design System', '规范、Tokens 和主视觉已获用户确认', 'confirmed'],
   ['05–06', '组件与素材工程化', '9 类组件、授权字体及原创场景已用于业务；全平台检查仍有缺口', 'partial'],
   ['07', '完整番茄钟验证', '自动测试、桌面 / 移动检查及用户验收通过', 'confirmed'],
-  ['08', 'Agent Skill 封装', '建设 / 使用规范已写入项目，独立调用验证中', 'active'],
-  ['09–10', '跨项目复用与回流', '独立会话开发学习任务管理器，候选审计规则已实现', 'active']
+  ['08', 'Agent Skill 封装', '建设 / 使用规范已有项目内独立调用证据', 'confirmed'],
+  ['09–10', '跨项目复用与回流', '学习任务页已实现；日期能力进入候选，页面待人工验收', 'active']
 ]
 </script>
 
@@ -76,7 +76,7 @@ const stages = [
       <div class="side-rule"></div><div class="side-label">FIRST COLLECTION</div>
       <div class="collection"><span class="collection-square"></span><div>Pixel Art<small>像素复古风 · V1</small></div><span class="draft-tag">Candidate</span></div>
       <div class="side-note"><span class="tiny-sprout">✦</span><strong>番茄业务已验收</strong><p>治愈田园为基础，番茄主题可独立替换。</p><span>当前：跨项目复用验证</span></div>
-      <footer class="side-footer">FRONTEND STYLE LIBRARY <span>v0.3</span></footer>
+      <footer class="side-footer">FRONTEND STYLE LIBRARY <span>v0.4</span></footer>
     </aside>
     <div class="workspace">
       <header class="topbar"><div>我的风格库 <span>/</span> <strong>Pixel Art</strong></div><div class="topbar-status">规范与组件试行 <span class="avatar">L</span></div></header>
@@ -84,7 +84,7 @@ const stages = [
         <ComponentWorkbench v-if="tab === 'components'"/>
         <TomatoStudy v-else-if="tab === 'tomato'"/>
         <template v-else-if="tab === 'styles'">
-          <div class="research-banner"><strong>已确认：A 治愈田园；完整番茄钟已验收</strong><p>下方保留原始候选与偏好记录，无需重新选择。进入“组件与规范”查看可复用资产。</p><a class="hero-link" href="./pomodoro.html" target="_blank" rel="noopener">打开完整番茄钟</a></div>
+          <div class="research-banner"><strong>已确认：A 治愈田园；完整番茄钟已验收</strong><p>下方保留原始候选与偏好记录，无需重新选择。进入“组件与规范”查看可复用资产。</p><a class="hero-link" href="./pomodoro.html" target="_blank" rel="noopener">打开完整番茄钟</a><a class="hero-link" href="./task-manager.html" target="_blank" rel="noopener">查看学习任务管理器</a></div>
           <section class="hero">
             <div class="hero-copy"><span class="eyebrow">PIXEL ART COLLECTION</span><h1>让每一次专注，<br>都有喜欢的样子<span>。</span></h1><p>六种像素风格，同一个番茄钟。<br>先选感觉，再把它变成可复用的设计语言。</p><a class="hero-link" href="#style-grid">浏览风格样板</a></div>
             <div class="hero-art"><div class="art-window"><div class="window-bar"><span></span><span></span><span></span><small>your next focus space</small></div><PixelScene scene="meadow"/><div class="art-caption"><span>GROW AT YOUR OWN PACE</span><span>✦</span></div></div><span class="art-sticker">小小像素，慢慢生长</span></div>

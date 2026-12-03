@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-03",
+  "javascriptSyntax": "passed",
+  "pageValidationPureFunction": {
+    "passed": 10,
+    "total": 10,
+    "see": "PHASE-REPORT.md"
+  },
+  "staticStructure": {
+    "jsonParsed": 6,
+    "directions": 3,
+    "uniqueIds": 7,
+    "localLinks": "passed",
+    "externalRuntimeAssets": 0
+  },
+  "browserStarted": false,
+  "serviceStarted": false,
+  "realInteractionPassed": 0,
+  "realInteractionFrozenTotal": 8,
+  "desktopRender": "not-run",
+  "mobileRender": "not-run",
+  "visualConfirmation": false,
+  "textContrastCalculation": {
+    "method": "sRGB 静态色值计算，非渲染验收",
+    "pairs": [
+      {
+        "scope": "A 液晶正文",
+        "ratio": 6.85
+      },
+      {
+        "scope": "B 次要正文",
+        "ratio": 5.23
+      },
+      {
+        "scope": "C 次要正文",
+        "ratio": 6.58
+      },
+      {
+        "scope": "对比板说明正文",
+        "ratio": 4.69
+      }
+    ],
+    "notChecked": "未穷举全部状态、叠加色或真实渲染"
+  }
+}

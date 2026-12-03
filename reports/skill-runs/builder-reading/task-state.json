@@ -1,0 +1,116 @@
+{
+  "id": "gameboy-reading-exploration",
+  "version": "0.1.0",
+  "updated": "2026-12-03",
+  "status": "Draft",
+  "phase": "research-and-candidates",
+  "goal": "以同一阅读记录业务比较明显不同的 Game Boy 复古方向",
+  "inputs": {
+    "request": "request.json",
+    "userReferences": [],
+    "mainVisualConfirmed": false,
+    "stack": "buildless HTML/CSS/JavaScript",
+    "writeScope": "."
+  },
+  "constraints": [
+    "不发布",
+    "不修改其他风格包",
+    "不安装个人技能",
+    "不启动浏览器或服务"
+  ],
+  "stages": [
+    {
+      "id": "research",
+      "goal": "代表性来源与组件取舍",
+      "status": "completed-with-evidence-gaps",
+      "tasks": [
+        "检索规定来源",
+        "核对许可与公开组件",
+        "区分页面、图像和运行证据"
+      ],
+      "deliverables": [
+        "references/research.json",
+        "references/RESEARCH.md"
+      ],
+      "passCondition": "有可追溯来源，访问失败和证据缺口明确",
+      "evidence": [
+        "references/research.json: R01–R09",
+        "references/RESEARCH.md: 来源与访问缺口、组件取舍、许可冲突"
+      ],
+      "unresolved": [
+        "Behance 正文、Game UI Database、Figma Community 不可达",
+        "图像链接可达但未本地保存或视觉精读",
+        "第三方素材包内许可与运行均未取得"
+      ]
+    },
+    {
+      "id": "candidates",
+      "goal": "同业务三方向可浏览比较",
+      "status": "delivered-unverified",
+      "tasks": [
+        "自主实现三种候选",
+        "提供轻交互与偏好导出",
+        "进行静态和纯函数检查"
+      ],
+      "deliverables": [
+        "examples/reading-candidates/index.html"
+      ],
+      "passCondition": "候选区别涉及布局、组件形态及游戏化；离线可打开；无外部依赖",
+      "evidence": [
+        "examples/reading-candidates/index.html: A/B/C 同业务对比",
+        "board.js: 页码与偏好导出演示",
+        "reports/PHASE-REPORT.md: 语法、静态检查、纯函数 10/10"
+      ],
+      "unresolved": [
+        "真实浏览器关键交互 0/8 获得通过证据",
+        "桌面/移动实际渲染未运行",
+        "用户主视觉与中文可读性未验收"
+      ]
+    },
+    {
+      "id": "visual-gate",
+      "goal": "用户明确主视觉及边界",
+      "status": "blocked",
+      "tasks": [
+        "收集喜欢/一般/不喜欢",
+        "明确密度、游戏化和中文正文偏好"
+      ],
+      "deliverables": [],
+      "passCondition": "用户明确确认目标方向与适用范围",
+      "evidence": [],
+      "unresolved": [
+        "暂无确认；投票或导出不等于确认"
+      ]
+    },
+    {
+      "id": "engineering",
+      "goal": "确认后建设正式风格资产",
+      "status": "blocked",
+      "tasks": [
+        "canonical Tokens 与规范",
+        "正式组件与状态",
+        "第二业务独立验证"
+      ],
+      "deliverables": [],
+      "passCondition": "依赖主视觉确认及执行授权",
+      "evidence": [],
+      "unresolved": [
+        "本次范围止于候选，不提前工程化"
+      ]
+    }
+  ],
+  "currentDeliverables": [
+    "README.md",
+    "registry.json",
+    "references/research.json",
+    "references/RESEARCH.md",
+    "styles/gameboy-reading-exploration/DIRECTION-BRIEF.md",
+    "styles/gameboy-reading-exploration/component-index.json",
+    "styles/gameboy-reading-exploration/assets-manifest.json",
+    "examples/reading-candidates/index.html",
+    "examples/reading-candidates/board.css",
+    "examples/reading-candidates/board.js",
+    "reports/PHASE-REPORT.md",
+    "reports/verification.json"
+  ]
+}

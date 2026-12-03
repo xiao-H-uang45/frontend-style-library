@@ -1,0 +1,49 @@
+{
+  "id": "SfDateInput",
+  "version": "0.1.0-candidate.1",
+  "status": "Candidate",
+  "originBusiness": "independent learning task manager",
+  "implementation": null,
+  "proposal": "复用现有输入框规范与 label/error 接口，为可选到期日期提供类型化原生日期输入；当前业务以 SfInput 文本日期和严格日历校验完成需求。",
+  "scope": "candidate proposal only; no production component registered",
+  "evidence": {
+    "origin": {
+      "status": "passed",
+      "reference": "examples/task-manager/consumption-plan.json: missingCapabilities/date-input"
+    },
+    "reuseRationale": {
+      "status": "passed",
+      "reference": "reports/2026-12-03-CROSS-PROJECT.md: actual deadline input need; future planning use is a reuse hypothesis"
+    },
+    "duplicateAudit": {
+      "status": "passed",
+      "reference": "styles/pixel-art/components/SfInput.vue: supported type union excludes date; component-index.json contains no date picker"
+    }
+  },
+  "openIssues": [
+    {
+      "blocking": true,
+      "reason": "no independent implementation, calendar semantics, keyboard/mobile tests or human visual acceptance"
+    },
+    {
+      "blocking": true,
+      "reason": "must define timezone/date-only semantics and min/max validation before implementation"
+    }
+  ],
+  "requirementsBeforeImplementation": [
+    "retain existing input tokens and associations",
+    "separate date-only validation from visual rendering",
+    "define empty value, validation errors and disabled/required states",
+    "do not mutate existing SfInput during consumer work"
+  ],
+  "license": "not applicable to unimplemented proposal; implementation provenance must be audited separately",
+  "history": [
+    {
+      "from": "Draft",
+      "to": "Candidate",
+      "date": "2026-12-03",
+      "assessment": "reports/date-input-candidate-assessment.json",
+      "audit": "origin need, existing SfInput type union and full component index inspected; future reuse is a hypothesis"
+    }
+  ]
+}

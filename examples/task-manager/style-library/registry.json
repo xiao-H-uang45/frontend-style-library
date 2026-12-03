@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "version": "0.3.0-implementation.1",
+  "updatedAt": "2026-12-03",
+  "styles": [
+    {
+      "id": "pixel-art",
+      "status": "Candidate",
+      "version": "0.1.0-candidate.3",
+      "directionConfirmed": true,
+      "productionReady": false,
+      "path": "styles/pixel-art",
+      "components": [
+        {
+          "id": "SfButton",
+          "path": "styles/pixel-art/components/SfButton.vue",
+          "version": "0.1.0-candidate.2",
+          "status": "Implemented"
+        },
+        {
+          "id": "SfPanel",
+          "path": "styles/pixel-art/components/SfPanel.vue",
+          "version": "0.1.0-candidate.2",
+          "status": "Implemented"
+        },
+        {
+          "id": "SfInput",
+          "path": "styles/pixel-art/components/SfInput.vue",
+          "version": "0.1.0-candidate.2",
+          "status": "Implemented"
+        },
+        {
+          "id": "SfCheckbox",
+          "path": "styles/pixel-art/components/SfCheckbox.vue",
+          "version": "0.1.0-candidate.2",
+          "status": "Implemented"
+        },
+        {
+          "id": "SfSelect",
+          "path": "styles/pixel-art/components/SfSelect.vue",
+          "version": "0.1.0-candidate.2",
+          "status": "Implemented"
+        },
+        {
+          "id": "SfProgress",
+          "path": "styles/pixel-art/components/SfProgress.vue",
+          "version": "0.1.0-candidate.2",
+          "status": "Implemented"
+        },
+        {
+          "id": "SfTabs",
+          "path": "styles/pixel-art/components/SfTabs.vue",
+          "version": "0.1.0-candidate.2",
+          "status": "Implemented"
+        },
+        {
+          "id": "SfDialog",
+          "path": "styles/pixel-art/components/SfDialog.vue",
+          "version": "0.1.0-candidate.2",
+          "status": "Implemented"
+        },
+        {
+          "id": "SfTimerDisplay",
+          "path": "styles/pixel-art/blocks/SfTimerDisplay.vue",
+          "version": "0.1.0-candidate.3",
+          "status": "Implemented"
+        }
+      ],
+      "assets": [
+        {
+          "id": "fusion-pixel-12-zh-hans",
+          "path": "styles/pixel-art/assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+          "manifest": "styles/pixel-art/assets-manifest.json",
+          "status": "Implemented",
+          "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce",
+          "browserVerified": false,
+          "productionReady": false
+        }
+      ],
+      "confirmedDirection": "meadow",
+      "businessTheme": "tomato",
+      "design": "styles/pixel-art/DESIGN.md",
+      "tokens": "styles/pixel-art/tokens.json",
+      "humanVisualAcceptance": {
+        "date": "2026-12-03",
+        "source": "current-conversation",
+        "quote": "验收通过",
+        "styleVersion": "0.1.0-candidate.2",
+        "artifacts": [
+          "component-workbench.html",
+          "tomato-meadow-preview.html"
+        ],
+        "scope": "user visual acceptance of pixel-corner buttons and independent timer/progress colors; does not assert automated browser, viewport, or native dialog verification"
+      },
+      "humanPomodoroAcceptance": {
+        "date": "2026-12-03",
+        "quote": "验收通过",
+        "styleVersion": "0.1.0-candidate.3",
+        "artifact": "pomodoro.html",
+        "scope": "complete Pomodoro business-page visual acceptance; no Stable promotion"
+      },
+      "validation": {
+        "componentDomTests": "passed",
+        "pomodoroBusinessTests": "passed",
+        "humanPomodoroAccepted": true,
+        "browser": "scoped Pomodoro desktop/mobile checks passed",
+        "limitations": [
+          "full TypeScript check not run",
+          "complete keyboard focus cycle pending",
+          "cross-project consumer validation not yet complete"
+        ],
+        "report": "reports/2026-12-03-POMODORO.md"
+      }
+    }
+  ],
+  "lifecycle": [
+    "Draft",
+    "Candidate",
+    "Implemented",
+    "Verified",
+    "Stable",
+    "Deprecated"
+  ]
+}

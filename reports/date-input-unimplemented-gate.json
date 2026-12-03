@@ -1,0 +1,14 @@
+{
+  "asset": "SfDateInput",
+  "version": "0.1.0-candidate.1",
+  "from": "Candidate",
+  "to": "Implemented",
+  "allowed": false,
+  "problems": [
+    "missing passed evidence: source",
+    "missing passed evidence: api",
+    "missing passed evidence: independentPreview",
+    "missing passed evidence: licenseAudit"
+  ],
+  "scope": "policy assessment only; callers must inspect actual evidence files before changing a production index"
+}

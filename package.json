@@ -1,6 +1,6 @@
 {
   "name": "frontend-style-factory",
-  "version": "0.3.0-implementation.1",
+  "version": "0.4.0-implementation.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,7 +16,11 @@
     "dev:pomodoro": "vite --config vite.pomodoro.config.mjs --host 127.0.0.1 --port 4174 --strictPort",
     "build:pomodoro": "vite build --config vite.pomodoro.config.mjs",
     "export:pomodoro": "npm run tokens && npm run build:pomodoro && node scripts/export-pomodoro.mjs",
-    "check:pomodoro": "node scripts/audit-pomodoro.mjs"
+    "check:pomodoro": "node scripts/audit-pomodoro.mjs",
+    "dev:task-manager": "npm --prefix examples/task-manager run dev -- --port 4176 --strictPort",
+    "build:task-manager": "npm --prefix examples/task-manager run build",
+    "test:task-manager": "npm --prefix examples/task-manager test",
+    "audit:task-manager": "npm --prefix examples/task-manager run audit"
   },
   "dependencies": {
     "vue": "3.5.33"

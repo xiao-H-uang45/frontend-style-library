@@ -15,6 +15,8 @@ description: 在新业务项目中使用现有前端风格库，加载设计规�
 node <本 Skill 目录>/scripts/inspect-style.mjs <风格库根目录> <style-id>
 ```
 
+style-id 使用 registry.styles[].id；例如 pixel-art，meadow 是细分 variant，不要将 pixel-art/meadow 直接作为 id 传入脚本。
+
 读取返回的 DESIGN.md、tokens.json、component-index.json、USAGE.md、assets-manifest.json 与验收范围。脚本只验证路径、版本和文件，不证明视觉/业务适配。Vue SFC 需要 Vue 3；React 项目不能直接导入，先说明技术差距。
 
 优先 Stable 或用户已明确验收的资产。Candidate 仅在用户已确认的风格与适用范围使用，记录局限；要求稳定发行时加 --require-stable 检查，不擅改状态。已有确认继续有效，无须重复询问。不适配时说明依据，不未经确认切换核心视觉。

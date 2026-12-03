@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-03",
-  "milestone": "skills-and-independent-reuse",
+  "milestone": "independent-task-manager-human-review",
   "overall": "in-progress",
   "phases": [
     {
@@ -79,17 +79,18 @@
     },
     {
       "phase": "08",
-      "status": "in-progress",
-      "passed": false
+      "status": "project-scoped workflows independently exercised; personal installation not completed",
+      "passed": true,
+      "scope": "project-file invocation and behavior; not global personal skill installation"
     },
     {
       "phase": "09",
-      "status": "preparing-isolated-consumer-validation",
+      "status": "implemented; tests and scoped browser checked; reduced-motion and final human acceptance pending",
       "passed": false
     },
     {
       "phase": "10",
-      "status": "blocked-by-predecessor",
+      "status": "candidate intake and promotion refusal demonstrated; no unverified production registration",
       "passed": false
     }
   ],
@@ -107,7 +108,7 @@
     "standaloneExport": "passed",
     "dataIntegrity": "passed",
     "unitTests": {
-      "nodePassed": 22,
+      "nodePassed": 36,
       "domPassed": 24,
       "failed": 0,
       "browserCasesPassed": 0
@@ -133,6 +134,15 @@
       "tokenAudit": "218/218 eligible design declarations and SVG fills",
       "applicableComponentKindsReused": "9/9",
       "fullTypecheck": "not-run"
+    },
+    "independentTaskManager": {
+      "businessTestsPassed": 18,
+      "providedAssetsUnchanged": 33,
+      "applicableKindsReused": "7/7",
+      "tokenAudit": "238/238 eligible app+shared CSS and SVG statements",
+      "frozenCriticalCases": "14/15 fully evidenced; reduced-motion portion remains",
+      "humanAcceptance": "pending",
+      "report": "reports/2026-12-03-CROSS-PROJECT.md"
     }
   },
   "userFeedback": {

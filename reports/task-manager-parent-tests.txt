@@ -1,0 +1,19 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.3.0-implementation.1 test:task-manager
+> npm --prefix examples/task-manager test
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> meadow-study-tasks@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.10 /Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/examples/task-manager
+
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  16:02:55
+   Duration  922ms (transform 90ms, setup 18ms, import 110ms, tests 124ms, environment 535ms)
+

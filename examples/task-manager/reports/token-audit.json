@@ -1,0 +1,166 @@
+{
+  "files": [
+    "src/app.css",
+    "src/App.vue (SVG presentation attributes)"
+  ],
+  "scope": "Application-owned color, typography, spacing, border, shadow, motion, control dimensions and SVG fill declarations. Imported immutable library files recorded by hash, excluded from application denominator.",
+  "eligible": 142,
+  "tokenized": 142,
+  "coverage": 1,
+  "violations": [],
+  "exemptions": [
+    {
+      "file": "src/app.css",
+      "line": 1,
+      "property": "margin",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 1,
+      "property": "min-height",
+      "value": "100%",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 2,
+      "property": "min-height",
+      "value": "100vh",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 3,
+      "property": "margin",
+      "value": "0 auto",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 4,
+      "property": "margin",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 32,
+      "property": "outline",
+      "value": "none",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 34,
+      "property": "margin",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 34,
+      "property": "padding",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 36,
+      "property": "border-bottom",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 36,
+      "property": "padding-bottom",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 38,
+      "property": "min-width",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 43,
+      "property": "min-width",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 43,
+      "property": "max-width",
+      "value": "100%",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 52,
+      "property": "min-width",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 56,
+      "property": "font-size",
+      "value": "inherit",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 56,
+      "property": "min-width",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 58,
+      "property": "width",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 58,
+      "property": "height",
+      "value": "0",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 73,
+      "property": "width",
+      "value": "100%",
+      "reason": "Zero/reset/inheritance or container-relative geometry"
+    },
+    {
+      "file": "src/app.css",
+      "line": 72,
+      "value": "(max-width:64rem)",
+      "reason": "App-specific intermediate 64rem overview rearrangement; CSS query syntax limitation. Candidate responsive token suggestion."
+    },
+    {
+      "file": "src/app.css",
+      "line": 73,
+      "value": "(max-width:48rem)",
+      "reason": "Documented compact breakpoint; CSS queries cannot resolve custom properties"
+    },
+    {
+      "file": "src/App.vue",
+      "reason": "Original functional book mark: SVG viewBox/path integer coordinates are drawing geometry, colors use art tokens."
+    },
+    {
+      "file": "src/app.css",
+      "reason": "Grid column ratios, minmax(0,1fr), 1/-1 spans, flex factors, z-index, clip-path/translate percentages, structural display/position/overflow declarations are layout geometry or behavior, outside design-value denominator."
+    }
+  ]
+}

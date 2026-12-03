@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "result": "passed",
+  "date": "2026-12-03",
+  "styleVersion": "0.1.0-candidate.3",
+  "providedStyleFiles": [
+    {
+      "path": "style-library/registry.json",
+      "expected": "35432fe255b6ac1d120ff072aa133497d3f9c693d1b4684e82ddb2d3eb0313f7",
+      "actual": "35432fe255b6ac1d120ff072aa133497d3f9c693d1b4684e82ddb2d3eb0313f7"
+    },
+    {
+      "path": "style-library/styles/pixel-art/CHANGELOG.md",
+      "expected": "83b1ae98aa0cdefb8138f0b5fb1a75f0078dc12b51897566d9d89f7b027fe251",
+      "actual": "83b1ae98aa0cdefb8138f0b5fb1a75f0078dc12b51897566d9d89f7b027fe251"
+    },
+    {
+      "path": "style-library/styles/pixel-art/DESIGN.md",
+      "expected": "723144d5c6f3fb097a9b7f5c8694c7cf758fb49bc0177101712eb26b9a6e66ce",
+      "actual": "723144d5c6f3fb097a9b7f5c8694c7cf758fb49bc0177101712eb26b9a6e66ce"
+    },
+    {
+      "path": "style-library/styles/pixel-art/README.md",
+      "expected": "be0453e2d5eb415998428937926f8d74593431219ec25c3d17e7281bb4a1b120",
+      "actual": "be0453e2d5eb415998428937926f8d74593431219ec25c3d17e7281bb4a1b120"
+    },
+    {
+      "path": "style-library/styles/pixel-art/USAGE.md",
+      "expected": "b8f84fe15ffd2451a9fc119de9652a409e2cf3b1a6779be0c0cfba15cf73012a",
+      "actual": "b8f84fe15ffd2451a9fc119de9652a409e2cf3b1a6779be0c0cfba15cf73012a"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/.gitkeep",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+      "expected": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee",
+      "actual": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+      "expected": "2b6e5938e5cffa0b9e183bd05f8c363e174e7ebed1a0556e2855fd1707fa2188",
+      "actual": "2b6e5938e5cffa0b9e183bd05f8c363e174e7ebed1a0556e2855fd1707fa2188"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt",
+      "expected": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1",
+      "actual": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/OFL.txt",
+      "expected": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63",
+      "actual": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "expected": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce",
+      "actual": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets-manifest.json",
+      "expected": "ad425124a2f95b87f5277c845afb8d9707b267f649ec773b9425bf8f8acc23d0",
+      "actual": "ad425124a2f95b87f5277c845afb8d9707b267f649ec773b9425bf8f8acc23d0"
+    },
+    {
+      "path": "style-library/styles/pixel-art/blocks/.gitkeep",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/blocks/SfTimerDisplay.vue",
+      "expected": "f860ed104332399f11a217e95c62c26ab5936af1df6ce0dc37ad12660bd0958f",
+      "actual": "f860ed104332399f11a217e95c62c26ab5936af1df6ce0dc37ad12660bd0958f"
+    },
+    {
+      "path": "style-library/styles/pixel-art/component-index.json",
+      "expected": "1f48a28475c901f85b857408b8250dd9bf9138873c96f71f8ba551466c0050a3",
+      "actual": "1f48a28475c901f85b857408b8250dd9bf9138873c96f71f8ba551466c0050a3"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/.gitkeep",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfButton.vue",
+      "expected": "dd9ec1324b81e27555d0268bc66126b8c0c6183690018ee86a295361a3f72d2e",
+      "actual": "dd9ec1324b81e27555d0268bc66126b8c0c6183690018ee86a295361a3f72d2e"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfCheckbox.vue",
+      "expected": "f4a29fc233ce9afae608e994914674bb0a767a19cc5113fcab2475c992c4b2d1",
+      "actual": "f4a29fc233ce9afae608e994914674bb0a767a19cc5113fcab2475c992c4b2d1"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfDialog.vue",
+      "expected": "235281eae1f6f1a6d787778cdb6a64b585e2b1214ab4931e4b85a9d412efc9fb",
+      "actual": "235281eae1f6f1a6d787778cdb6a64b585e2b1214ab4931e4b85a9d412efc9fb"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfInput.vue",
+      "expected": "0826b8af680b5ad6b0a5caf31b738e7a1834869252fb215a831fd873889f08a7",
+      "actual": "0826b8af680b5ad6b0a5caf31b738e7a1834869252fb215a831fd873889f08a7"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfPanel.vue",
+      "expected": "8c331c7cb094b7415e1a2d912a24f3baec7b63f420eff25115633275fd6914c6",
+      "actual": "8c331c7cb094b7415e1a2d912a24f3baec7b63f420eff25115633275fd6914c6"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfProgress.vue",
+      "expected": "20c87968b1687ef8b3f3c7adc48b4fa07da0098256b4f1da9d27d383a25d036c",
+      "actual": "20c87968b1687ef8b3f3c7adc48b4fa07da0098256b4f1da9d27d383a25d036c"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfSelect.vue",
+      "expected": "6c6d7aa028d8f84416b0ea5ee09926121ef7139fa2308ae1bdbfc40dc2a3211b",
+      "actual": "6c6d7aa028d8f84416b0ea5ee09926121ef7139fa2308ae1bdbfc40dc2a3211b"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfTabs.vue",
+      "expected": "91bb473263f7e5c60bd7a8ad9fa0a0d44f5adc511b0feca6002b33818b5514c0",
+      "actual": "91bb473263f7e5c60bd7a8ad9fa0a0d44f5adc511b0feca6002b33818b5514c0"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components.css",
+      "expected": "f45b8e86027c9ff6c4a552877a085562c2954193f3960c2f90f47cd48244def3",
+      "actual": "f45b8e86027c9ff6c4a552877a085562c2954193f3960c2f90f47cd48244def3"
+    },
+    {
+      "path": "style-library/styles/pixel-art/entry.ts",
+      "expected": "aec8620cfcc124a79e8269b5657dd78360c6e4f40b107c702cf2eed4dadc8e79",
+      "actual": "aec8620cfcc124a79e8269b5657dd78360c6e4f40b107c702cf2eed4dadc8e79"
+    },
+    {
+      "path": "style-library/styles/pixel-art/fonts.css",
+      "expected": "d7873bc96637de148eb1ce03fdb588a51d0e6c115f83669ab64e38aec66ce6df",
+      "actual": "d7873bc96637de148eb1ce03fdb588a51d0e6c115f83669ab64e38aec66ce6df"
+    },
+    {
+      "path": "style-library/styles/pixel-art/index.ts",
+      "expected": "e5d39a47c2956974d579641abb7857f6d28556b18e4413ed04530447c5f12486",
+      "actual": "e5d39a47c2956974d579641abb7857f6d28556b18e4413ed04530447c5f12486"
+    },
+    {
+      "path": "style-library/styles/pixel-art/templates/.gitkeep",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/templates/pomodoro.json",
+      "expected": "4e9cb36774cef7d281aa3b6c1096b9704083e30c4b20bb503b9dd7b3762c22fe",
+      "actual": "4e9cb36774cef7d281aa3b6c1096b9704083e30c4b20bb503b9dd7b3762c22fe"
+    },
+    {
+      "path": "style-library/styles/pixel-art/tests/.gitkeep",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/tokens.css",
+      "expected": "10b867ebecf947f919f8f5edeb56f3afc45c82a45f3e83d30fd8df3c78ee0ee8",
+      "actual": "10b867ebecf947f919f8f5edeb56f3afc45c82a45f3e83d30fd8df3c78ee0ee8"
+    },
+    {
+      "path": "style-library/styles/pixel-art/tokens.json",
+      "expected": "516255124f3c4de27ed37eed32a2743d04a72384700a5aa2d099968395638905",
+      "actual": "516255124f3c4de27ed37eed32a2743d04a72384700a5aa2d099968395638905"
+    }
+  ],
+  "allProvidedStyleFilesUnchanged": true,
+  "plan": {
+    "schemaVersion": 1,
+    "business": "学习任务管理器：学习小径",
+    "requirements": [
+      "默认空数据；新增、编辑、完成/恢复和删除任务",
+      "任务包含标题、课程、优先级、可选到期日期",
+      "关键词、课程、状态、到期范围组合筛选与清除",
+      "全量完成进度、待完成/今日到期/逾期统计和课程进度",
+      "本地保存与异常提示",
+      "长中文、空列表、输入错误、桌面与移动布局"
+    ],
+    "criticalInteractions": [
+      {
+        "id": "empty",
+        "description": "默认空列表与新增入口"
+      },
+      {
+        "id": "create",
+        "description": "新增有效任务并保存"
+      },
+      {
+        "id": "validate",
+        "description": "空白/过长标题、课程、无效日期错误；不提交"
+      },
+      {
+        "id": "edit",
+        "description": "编辑任务；取消不修改"
+      },
+      {
+        "id": "complete",
+        "description": "完成与恢复更新进度"
+      },
+      {
+        "id": "delete",
+        "description": "删除确认/取消"
+      },
+      {
+        "id": "keyword",
+        "description": "按标题或课程关键词筛选"
+      },
+      {
+        "id": "course",
+        "description": "课程筛选"
+      },
+      {
+        "id": "status",
+        "description": "待完成/已完成筛选"
+      },
+      {
+        "id": "due",
+        "description": "今日、逾期、未来7天、无日期筛选"
+      },
+      {
+        "id": "combine",
+        "description": "组合筛选、重置、无结果"
+      },
+      {
+        "id": "persist",
+        "description": "刷新恢复；损坏或不可用存储提示"
+      },
+      {
+        "id": "long",
+        "description": "长中文数据安全显示"
+      },
+      {
+        "id": "keyboard",
+        "description": "原生对话框 Escape、焦点与键盘操作"
+      },
+      {
+        "id": "responsive",
+        "description": "桌面/移动、减少动效"
+      }
+    ],
+    "style": {
+      "id": "pixel-art",
+      "variant": "meadow",
+      "version": "0.1.0-candidate.3",
+      "path": "style-library/styles/pixel-art",
+      "status": "Candidate",
+      "acceptanceScope": "沿用用户已确认 meadow；本任务页面最终视觉验收待完成；不提升 Stable"
+    },
+    "componentNeeds": [
+      {
+        "need": "操作",
+        "componentId": "SfButton",
+        "componentVersion": "0.1.0-candidate.2",
+        "reason": "新增、保存、编辑、删除、重置"
+      },
+      {
+        "need": "内容分区",
+        "componentId": "SfPanel",
+        "componentVersion": "0.1.0-candidate.2",
+        "reason": "任务、总体进度、课程统计"
+      },
+      {
+        "need": "文本及日期字符串输入",
+        "componentId": "SfInput",
+        "componentVersion": "0.1.0-candidate.2",
+        "reason": "标题、课程、搜索、ISO日期；复用错误接口"
+      },
+      {
+        "need": "任务完成状态",
+        "componentId": "SfCheckbox",
+        "componentVersion": "0.1.0-candidate.2",
+        "reason": "完成/恢复"
+      },
+      {
+        "need": "枚举选择",
+        "componentId": "SfSelect",
+        "componentVersion": "0.1.0-candidate.2",
+        "reason": "课程、状态、到期和优先级"
+      },
+      {
+        "need": "完成进度",
+        "componentId": "SfProgress",
+        "componentVersion": "0.1.0-candidate.2",
+        "reason": "全量与课程进度"
+      },
+      {
+        "need": "任务编辑及删除确认",
+        "componentId": "SfDialog",
+        "componentVersion": "0.1.0-candidate.2",
+        "reason": "原生 dialog 和关闭/焦点接口"
+      }
+    ],
+    "applicableExistingKinds": [
+      "SfButton",
+      "SfPanel",
+      "SfInput",
+      "SfCheckbox",
+      "SfSelect",
+      "SfProgress",
+      "SfDialog"
+    ],
+    "businessOnly": [
+      "任务模型、验证、CRUD、本地保存",
+      "组合筛选/排序/日期语义",
+      "统计、课程汇总与任务条目布局",
+      "操作结果播报"
+    ],
+    "missingCapabilities": [
+      {
+        "id": "date-input",
+        "reason": "SfInput type 仅支持 text/email/password/search；本次复用文本输入验证 YYYY-MM-DD；原生日期选择器需另行 Candidate"
+      },
+      {
+        "id": "status-tag",
+        "reason": "无通用状态标签；业务元数据用文本标注，不重写控件"
+      }
+    ],
+    "excludedComponents": [
+      {
+        "id": "SfTabs",
+        "reason": "状态已由枚举筛选提供，无独立 Tab panel"
+      },
+      {
+        "id": "SfTimerDisplay",
+        "reason": "无计时需求"
+      }
+    ],
+    "validationBoundary": "本实现执行单元/DOM及构建；主会话执行真实浏览器；未跑不记通过"
+  },
+  "componentsReused": [
+    "SfButton",
+    "SfPanel",
+    "SfInput",
+    "SfCheckbox",
+    "SfSelect",
+    "SfProgress",
+    "SfDialog"
+  ],
+  "reuse": {
+    "applicable": 7,
+    "reused": 7,
+    "ratio": 1,
+    "scope": "component kinds from frozen consumption plan, not all available components"
+  },
+  "tokenAudit": {
+    "files": [
+      "src/App.vue",
+      "src/app.css",
+      "style-library/styles/pixel-art/components.css"
+    ],
+    "eligible": 238,
+    "tokenized": 238,
+    "coverage": 1,
+    "exemptions": [
+      {
+        "path": "src/app.css",
+        "line": 1,
+        "property": "margin",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "src/app.css",
+        "line": 3,
+        "property": "margin",
+        "value": "0 auto",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "src/app.css",
+        "line": 4,
+        "property": "margin",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "src/app.css",
+        "line": 32,
+        "property": "outline",
+        "value": "none",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "src/app.css",
+        "line": 34,
+        "property": "margin",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "src/app.css",
+        "line": 34,
+        "property": "padding",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "src/app.css",
+        "line": 36,
+        "property": "border-bottom",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "src/app.css",
+        "line": 36,
+        "property": "padding-bottom",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "src/app.css",
+        "line": 56,
+        "property": "font-size",
+        "value": "inherit",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "src/app.css",
+        "line": 58,
+        "property": "clip-path",
+        "value": "inset(50%)",
+        "reason": "visually hidden accessible label geometry"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 3,
+        "property": "font",
+        "value": "inherit",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 6,
+        "property": "background",
+        "value": "transparent",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 6,
+        "property": "box-shadow",
+        "value": "none",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 11,
+        "property": "filter",
+        "value": "none",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 15,
+        "property": "filter",
+        "value": "none",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 20,
+        "property": "margin",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 21,
+        "property": "margin-left",
+        "value": "auto",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 25,
+        "property": "margin",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 29,
+        "property": "margin",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 30,
+        "property": "margin",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 32,
+        "property": "margin",
+        "value": "0",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 44,
+        "property": "filter",
+        "value": "none",
+        "reason": "structural zero, inherited/native or transparent paint"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "line": 47,
+        "property": "margin",
+        "value": "auto",
+        "reason": "structural zero, inherited/native or transparent paint"
+      }
+    ],
+    "structuralExemptions": [
+      "CSS layout dimensions, intrinsic ratios, data-driven geometry and media queries; 48rem shared compact breakpoint and 64rem business reflow breakpoint",
+      "authorized font-face resource declaration; no extra production image files"
+    ],
+    "unknown": [],
+    "literals": []
+  },
+  "limits": [
+    "automated source/hash audit is not a visual acceptance",
+    "duplicate semantic implementations require manual review",
+    "critical interactions require their actual test/browser evidence",
+    "new business human acceptance pending"
+  ]
+}

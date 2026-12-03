@@ -1,0 +1,11 @@
+{
+  "style": "Game Boy 掌机复古",
+  "scenario": "阅读记录应用",
+  "userInput": "想先看看明显不同的设计方向，尚未确认主要视觉；暂无自带参考。",
+  "constraints": [
+    "不发布外部站点",
+    "不修改现有风格包",
+    "先交付轻量可浏览候选和可追溯研究"
+  ],
+  "targetStack": "Vue or buildless prototype; no game engine"
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.0-implementation.1",
+  "version": "0.4.0-implementation.1",
   "updatedAt": "2026-12-03",
   "styles": [
     {
@@ -109,8 +109,17 @@
           "complete keyboard focus cycle pending",
           "cross-project consumer validation not yet complete"
         ],
-        "report": "reports/2026-12-03-POMODORO.md"
-      }
+        "report": "reports/2026-12-03-POMODORO.md",
+        "crossProject": "learning task manager implemented; scoped verification passed; human acceptance pending"
+      },
+      "candidates": [
+        {
+          "id": "SfDateInput",
+          "path": "styles/pixel-art/candidates/date-input.json",
+          "status": "Candidate",
+          "productionRegistered": false
+        }
+      ]
     }
   ],
   "lifecycle": [
@@ -120,5 +129,25 @@
     "Verified",
     "Stable",
     "Deprecated"
+  ],
+  "skills": [
+    {
+      "id": "style-builder",
+      "version": "0.1.0",
+      "path": "skills/style-builder",
+      "status": "Implemented",
+      "projectInvocationVerified": true,
+      "personalInstalled": false
+    },
+    {
+      "id": "style-consumer",
+      "version": "0.1.1",
+      "path": "skills/style-consumer",
+      "status": "Implemented",
+      "projectInvocationVerified": true,
+      "personalInstalled": false,
+      "revision": "clarify style id versus variant after isolated run",
+      "independentRunVersion": "0.1.0; 0.1.1 only clarifies id versus variant after the observed call failure"
+    }
   ]
 }

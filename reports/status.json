@@ -57,7 +57,8 @@
           "tomato-meadow-preview.html"
         ],
         "scope": "user visual acceptance of pixel-corner buttons and independent timer/progress colors; does not assert automated browser, viewport, or native dialog verification"
-      }
+      },
+      "releaseChecks": "blocked by browser/native-control capabilities; see reports/2026-12-03-P05-P09-BROWSER-BLOCKERS.md"
     },
     {
       "phase": "06",
@@ -96,7 +97,8 @@
         "styleVersion": "0.1.0-candidate.4",
         "scope": "human acceptance of the corrected learning-task page and select alignment after delivery; unrun release checks remain unverified",
         "originalArtifact": "task-manager.html"
-      }
+      },
+      "releaseChecks": "blocked by browser/native-control capabilities; see reports/2026-12-03-P05-P09-BROWSER-BLOCKERS.md"
     },
     {
       "phase": "10",
@@ -194,6 +196,20 @@
       "typecheck": "not-run",
       "sourceArtifactsChanged": false,
       "historicalRecord": true
+    },
+    "browserReleaseChecks": {
+      "phases": [
+        "P05",
+        "P09"
+      ],
+      "status": "blocked-by-environment",
+      "report": "reports/2026-12-03-P05-P09-BROWSER-BLOCKERS.md",
+      "newFinding": "BODY boundary coincides with window blur and document.hasFocus=false; destination host control not observed",
+      "productionChanged": false,
+      "secondBrowser": "blocked: computer-use permission not granted",
+      "reducedMotion": "blocked: no media override; current condition false",
+      "nativeAppInspection": "denied by computer-use safety policy",
+      "automaticApprovalReviewRejected": false
     }
   },
   "userFeedback": {
@@ -242,6 +258,8 @@
     "componentLibraryRuntimeBytesIdentical": true,
     "phase": "P09",
     "latestSubtask": "strict consumer typecheck passed",
-    "latestReport": "reports/2026-12-03-P09-STRICT-TYPES.md"
+    "latestReport": "reports/2026-12-03-P09-STRICT-TYPES.md",
+    "browserVerificationReport": "reports/2026-12-03-P05-P09-BROWSER-BLOCKERS.md",
+    "browserVerificationStatus": "blocked"
   }
 }

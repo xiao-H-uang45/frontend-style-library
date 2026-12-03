@@ -1,0 +1,64 @@
+{
+  "phases": [
+    "P05",
+    "P09"
+  ],
+  "date": "2026-12-03",
+  "method": "actual in-app browser plus page-owned local diagnostic observer; observations transcribed from tool results",
+  "sourceArtifacts": {
+    "task-manager.html": "544701a71e91ba1f849bd3c62e00ffd2c31b468c4b1388f4de5fbe68c9c68096",
+    "pomodoro.html": "67cdd46b8b4e24bf3e74a00698a21accee12a524a164dabea9e71f5d4d9e1a4f",
+    "component-workbench.html": "3a3ba92cfef3e2ae04d9f776ed2e91003f751f9205624a4c7569634856db82bd"
+  },
+  "productionArtifactsUnchanged": true,
+  "cases": [
+    {
+      "case": "title Tab to course",
+      "tag": "INPUT",
+      "id": "task-course",
+      "documentFocused": true,
+      "insideModal": true,
+      "modal": true
+    },
+    {
+      "case": "last Add button Tab",
+      "event": "window-blur",
+      "tag": "BODY",
+      "documentFocused": false,
+      "insideModal": false,
+      "modal": true
+    },
+    {
+      "case": "close modal",
+      "text": "new task trigger",
+      "documentFocused": true,
+      "modal": false
+    }
+  ],
+  "normalMotion": {
+    "reducedMotion": false,
+    "transitionDuration": "0.1s",
+    "motionToken": ".1s"
+  },
+  "capabilities": [
+    "visibility",
+    "viewport"
+  ],
+  "blockers": [
+    {
+      "target": "host app focus",
+      "result": "app denied by computer-use safety policy"
+    },
+    {
+      "target": "Safari",
+      "result": "Computer Use permissions are not granted"
+    },
+    {
+      "target": "reduced motion activation",
+      "result": "no browser media capability; current condition false"
+    }
+  ],
+  "strictFocusCycle": "not-passed",
+  "crossBrowser": "blocked",
+  "reducedMotionActivation": "blocked"
+}

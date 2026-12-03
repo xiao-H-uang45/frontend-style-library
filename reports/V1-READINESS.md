@@ -45,3 +45,7 @@
 让 Coding Agent 读取项目 AGENTS.md 或 style-consumer，并提供风格库根目录、业务需求和目标路径。风格 id 为 pixel-art，variant 为 meadow。先冻结需求映射，再复用组件并输出消费报告，不将番茄时钟/奖励逻辑带入无关业务。
 
 任务见 TASKS.md。近期报告：TYPECHECK-INSTALL、P09-STRICT-TYPES、SELECT-ALIGNMENT、CROSS-PROJECT。早期依赖不可获取、第二业务未严格检查或仍固定 candidate.4 的描述是历史状态，以后续证据及本文件为准。
+
+## P05 / P09 最新阻塞节点
+
+见 2026-12-03-P05-P09-BROWSER-BLOCKERS.md：已确认末尾 Tab 时文档失焦，而不是仅凭 BODY 推断背景获焦。具体宿主控件未观察。Safari 控制因电脑操作权限未授予而失败；当前浏览器仅提供 visibility/viewport，没有媒体模拟，实际减少动效条件仍为 false。生产组件、业务 HTML 均未改，阶段不记完整通过。需要可操作的第二浏览器与实际减少动效测试条件后继续。

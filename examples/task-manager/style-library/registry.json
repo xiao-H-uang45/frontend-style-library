@@ -6,7 +6,7 @@
     {
       "id": "pixel-art",
       "status": "Candidate",
-      "version": "0.1.0-candidate.3",
+      "version": "0.1.0-candidate.4",
       "directionConfirmed": true,
       "productionReady": false,
       "path": "styles/pixel-art",
@@ -26,7 +26,7 @@
         {
           "id": "SfInput",
           "path": "styles/pixel-art/components/SfInput.vue",
-          "version": "0.1.0-candidate.2",
+          "version": "0.1.0-candidate.4",
           "status": "Implemented"
         },
         {
@@ -38,7 +38,7 @@
         {
           "id": "SfSelect",
           "path": "styles/pixel-art/components/SfSelect.vue",
-          "version": "0.1.0-candidate.2",
+          "version": "0.1.0-candidate.4",
           "status": "Implemented"
         },
         {

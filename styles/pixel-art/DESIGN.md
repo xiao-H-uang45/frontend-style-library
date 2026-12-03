@@ -1,6 +1,6 @@
 # Meadow · 田园像素设计规范
 
-版本：0.1.0-candidate.3。状态：Candidate。candidate.2 的主视觉及精修已获用户确认；番茄业务页面的浏览器检查记录见 reports/2026-12-03-POMODORO.md，最终人工验收仍待进行。
+版本：0.1.0-candidate.4。状态：Candidate。candidate.2 的主视觉及精修已获用户确认；番茄业务页面的浏览器检查记录见 reports/2026-12-03-POMODORO.md，最终人工验收仍待进行。
 
 ## 确认依据与使用边界
 

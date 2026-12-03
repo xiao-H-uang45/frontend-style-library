@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "result": "passed",
-  "styleVersion": "0.1.0-candidate.3",
+  "styleVersion": "0.1.0-candidate.4",
   "scope": [
     "styles/pixel-art/components.css",
     "examples/pomodoro/pomodoro.css",
@@ -24,7 +24,7 @@
     },
     {
       "id": "SfInput",
-      "version": "0.1.0-candidate.2",
+      "version": "0.1.0-candidate.4",
       "sha256": "0826b8af680b5ad6b0a5caf31b738e7a1834869252fb215a831fd873889f08a7"
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "id": "SfSelect",
-      "version": "0.1.0-candidate.2",
+      "version": "0.1.0-candidate.4",
       "sha256": "6c6d7aa028d8f84416b0ea5ee09926121ef7139fa2308ae1bdbfc40dc2a3211b"
     },
     {

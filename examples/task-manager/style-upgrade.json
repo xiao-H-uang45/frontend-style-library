@@ -1,0 +1,46 @@
+{
+  "version": "0.1.0-candidate.4",
+  "reason": "user requested select alignment correction; initial independence evidence retained",
+  "changes": [
+    {
+      "path": "style-library/registry.json",
+      "before": "35432fe255b6ac1d120ff072aa133497d3f9c693d1b4684e82ddb2d3eb0313f7",
+      "after": "bda3974ad5a62203e0f7224b95ce605bd37f01669401eda97926f1baa6d9fc61"
+    },
+    {
+      "path": "style-library/styles/pixel-art/CHANGELOG.md",
+      "before": "83b1ae98aa0cdefb8138f0b5fb1a75f0078dc12b51897566d9d89f7b027fe251",
+      "after": "1aaef3a81b08fc67e96e4ac07b437cede80d746f4919ee1457db41a5b64db41e"
+    },
+    {
+      "path": "style-library/styles/pixel-art/DESIGN.md",
+      "before": "723144d5c6f3fb097a9b7f5c8694c7cf758fb49bc0177101712eb26b9a6e66ce",
+      "after": "07cc82e87d1a4266cea308587ad246ab1f5350ebadd1e97d9787da8a787fb997"
+    },
+    {
+      "path": "style-library/styles/pixel-art/USAGE.md",
+      "before": "b8f84fe15ffd2451a9fc119de9652a409e2cf3b1a6779be0c0cfba15cf73012a",
+      "after": "93e9fa8e1d7fab235c30e09ad52bf0ced2552416d8054df6d506d59b3517eae4"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets-manifest.json",
+      "before": "ad425124a2f95b87f5277c845afb8d9707b267f649ec773b9425bf8f8acc23d0",
+      "after": "f382450caead7c46606e7e11ae1b02b76de8f5b8817f4acf9fa5edef0cf63da6"
+    },
+    {
+      "path": "style-library/styles/pixel-art/component-index.json",
+      "before": "1f48a28475c901f85b857408b8250dd9bf9138873c96f71f8ba551466c0050a3",
+      "after": "9c9495dd2ecc3439fe8deca8740197e42d90a4485aafcb50f3f7dddfd70875a7"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components.css",
+      "before": "f45b8e86027c9ff6c4a552877a085562c2954193f3960c2f90f47cd48244def3",
+      "after": "65f918f8fa94f80edf1617feb0a0cfb83904389dfbf316cebae9e0322fa2ef9c"
+    },
+    {
+      "path": "style-library/styles/pixel-art/tokens.json",
+      "before": "516255124f3c4de27ed37eed32a2743d04a72384700a5aa2d099968395638905",
+      "after": "003f67a0cd7acce23ed22ac308cf47c94699ea86d6abf1cb81323a60d4af3561"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.4.0-implementation.1 export:pomodoro
+> npm run tokens && npm run build:pomodoro && node scripts/export-pomodoro.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.4.0-implementation.1 tokens
+> node scripts/generate-tokens.mjs
+
+Generated 71 base tokens and 1 business theme.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.4.0-implementation.1 build:pomodoro
+> vite build --config vite.pomodoro.config.mjs
+
+vite v8.1.5 building client environment for production...
+[2Ktransforming...✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-pomodoro/index.html                                                      0.49 kB │ gzip:  0.38 kB
+dist-pomodoro/assets/fusion-pixel-12px-proportional-zh_hans-BHuxy5iK.woff2  680.38 kB
+dist-pomodoro/assets/index-BTVHcsCa.css                                      18.31 kB │ gzip:  3.68 kB
+dist-pomodoro/assets/index-B-ZmP7n8.js                                       98.67 kB │ gzip: 37.41 kB
+
+✓ built in 69ms
+Exported pomodoro.html (1044478 bytes): independent app, embedded font, retained notices; browser persistence varies for file URLs.

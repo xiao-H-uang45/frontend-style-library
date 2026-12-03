@@ -1,0 +1,23 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.4.0-implementation.1 audit:task-manager
+> npm --prefix examples/task-manager run audit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> meadow-study-tasks@1.0.0 audit
+> node scripts/consumption-audit.mjs
+
+Reuse 7/7; tokens 142/142 (100%); 0 violations; 0 duplicated native controls; tests 18/18; browser pending.
+{
+  "result": "passed",
+  "styleFilesUnchanged": 33,
+  "reuse": {
+    "applicable": 7,
+    "reused": 7,
+    "ratio": 1,
+    "scope": "component kinds from frozen consumption plan, not all available components"
+  },
+  "tokenCoverage": 1,
+  "eligible": 238
+}

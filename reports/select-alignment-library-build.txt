@@ -1,0 +1,43 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.4.0-implementation.1 build:library
+> vite build --config vite.library.config.mjs
+
+vite v8.1.5 building client environment for production...
+[2Ktransforming...✓ 23 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-library/meadow.css  12.19 kB │ gzip: 2.66 kB
+dist-library/meadow.js   13.41 kB │ gzip: 4.34 kB
+
+✓ built in 46ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.4.0-implementation.1 check:library
+> node scripts/check-library.mjs
+
+{
+  "date": "2026-12-03",
+  "result": "passed",
+  "exportedComponents": [
+    "SfButton",
+    "SfCheckbox",
+    "SfDialog",
+    "SfInput",
+    "SfPanel",
+    "SfProgress",
+    "SfSelect",
+    "SfTabs",
+    "SfTimerDisplay"
+  ],
+  "runtimeExternals": [
+    "vue"
+  ],
+  "checks": [
+    "independent ESM library build",
+    "no gallery/reference/business timer dependency",
+    "SSR import and composition"
+  ],
+  "browserRenderingVerified": false,
+  "crossProjectReuseVerified": false
+}

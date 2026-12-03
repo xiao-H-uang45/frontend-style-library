@@ -1,6 +1,6 @@
 # Frontend Style Factory
 
-个人前端风格资产流水线。工程版本 0.4.0-implementation.1；首个风格 Meadow Pixel Art 为 0.1.0-candidate.3。
+个人前端风格资产流水线。工程版本 0.4.0-implementation.1；首个风格 Meadow Pixel Art 为 0.1.0-candidate.4。
 
 2026-12-03 用户已确认田园番茄方向及按钮/配色基线。完整番茄业务模板已实现，复用九类组件；22 项 Node、24 项 DOM 测试及独立构建通过。已用真实浏览器验证计时、刷新、一次完成记账、原生弹窗与桌面/移动布局。完整番茄业务已获人工验收。两份项目内规范已独立调用；第二个学习任务管理器已完成，18 项业务测试与桌面/移动检查通过，等待新的页面人工验收。个人技能目录安装及部分完整验证仍未完成。
 
@@ -50,3 +50,6 @@ npm run check:pomodoro
 ## 跨项目验证
 
 打开 task-manager.html，或运行 npm run dev:task-manager。源码和独立输入快照在 examples/task-manager；npm run test:task-manager 运行业务测试。跨项目范围、18 项测试、7/7 复用、独立审计与未运行部分见 reports/2026-12-03-CROSS-PROJECT.md。项目内两份开发规范由 AGENTS.md 路由，个人目录安装状态单独记录。
+
+
+下拉箭头布局修正（candidate.4）已同步到两个业务和独立导出，修前/修后真实浏览器几何、截图与受控版本升级记录见 reports/2026-12-03-SELECT-ALIGNMENT.md。初次独立实验快照保留，未用新快照覆盖历史证据。

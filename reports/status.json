@@ -159,5 +159,15 @@
     "progressColor": "#577f78",
     "browserVerified": false,
     "humanVisualAccepted": true
+  },
+  "latestBugfix": {
+    "id": "select-arrow-alignment",
+    "styleVersion": "0.1.0-candidate.4",
+    "report": "reports/2026-12-03-SELECT-ALIGNMENT.md",
+    "browserLayoutCasesPassed": 6,
+    "beforeOffsetPx": 13.89453125,
+    "afterMaxAbsOffsetPx": 0.00390625,
+    "testsPassed": 78,
+    "humanFinalTaskManagerAcceptance": "pending"
   }
 }

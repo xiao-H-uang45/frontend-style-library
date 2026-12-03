@@ -1,5 +1,9 @@
 # 变更记录
 
+## 0.1.0-candidate.4 · 2026-12-03
+
+修复表单字段被外层 Grid 拉伸后，下拉箭头按变高的 wrapper 居中而偏移的问题。字段内部按起点排布；原生 select 使用 block 消除行内基线空隙。Input/Select 的共享布局版本升到 candidate.4，API、Tokens 数值和配色不变。记录真实浏览器修前/修后几何及回归证据；不自动晋升 Stable。
+
 ## 0.1.0-candidate.3 · 2026-12-03
 
 - TimerDisplay 新增可选 startLabel，默认“开始专注”，用于休息、继续计时文案。事件、时间格式及默认外观保持兼容。

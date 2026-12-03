@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "reviewer": "main-session actual browser",
+  "artifactSha256": "2873786c85f620c6920c247393632dfe40791544b10a00baef83d6a125a9e7b4",
+  "sourceHashes": {
+    "src/App.vue": "5499252c2a552198d6281a3a4654e9dca12aa2424cdce44db6296148921551cc",
+    "src/tasks.js": "9c246939e08792ad055608e7ccbacc5b7b373369063ee75e9a01978c07303ad9",
+    "src/app.css": "b6ff3079ef80a247126b0dca8d2e821f11411e4ead48d2843955e2cf8fb86b4d"
+  },
+  "origins": [
+    "http://127.0.0.1:5173/",
+    "http://127.0.0.1:4177/"
+  ],
+  "viewportChecks": [
+    {
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    }
+  ],
+  "screenshots": [
+    "reports/screenshots/task-manager-desktop.jpg",
+    "reports/screenshots/task-manager-mobile.jpg",
+    "reports/screenshots/task-manager-editor-mobile.jpg",
+    "reports/screenshots/task-manager-production-empty-desktop.jpg",
+    "reports/screenshots/task-manager-production-empty-mobile.jpg"
+  ],
+  "cases": {
+    "keyboard": {
+      "status": "passed",
+      "evidence": "Actual native dialog Escape returns focus to originating delete button; Tab from close focuses title field. Full cycle/cross-browser is outside this observed scope."
+    },
+    "responsive": {
+      "status": "not-run",
+      "partialEvidence": "1280 desktop and 390x844 mobile rendered without horizontal overflow; editor screenshot captured",
+      "remaining": "Frozen case also includes reduced-motion activation; current media preference false and browser exposes no media override."
+    }
+  },
+  "otherObserved": [
+    "empty default",
+    "required validation and focus",
+    "Chinese create with course, priority and date",
+    "completion updates global/course progress",
+    "refresh retains task/completion",
+    "edit metadata",
+    "overdue statistics",
+    "four-filter combination and clearing",
+    "no-results state",
+    "delete dialog cancellation retains task"
+  ],
+  "consoleErrors": [],
+  "humanAcceptance": "pending",
+  "limitations": [
+    "full modal focus cycle and inert behavior not fully tested",
+    "reduced-motion activation not run",
+    "no multi-browser or physical touch test"
+  ]
+}

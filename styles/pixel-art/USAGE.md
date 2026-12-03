@@ -1,6 +1,6 @@
 # 候选组件使用说明
 
-风格包版本固定为 0.1.0-candidate.3；八个基础组件为 candidate.2，TimerDisplay 为 candidate.3，以 component-index.json 为准。用户已验收视觉基线及完整番茄业务页面；当前状态保持 Candidate，不作为 Stable 资产发布。
+风格包版本固定为 0.1.0-candidate.4；六个基础组件为 candidate.2，Input/Select 为 candidate.4，TimerDisplay 为 candidate.3，以 component-index.json 为准。用户已验收视觉基线及完整番茄业务页面；当前状态保持 Candidate，不作为 Stable 资产发布。
 
 ```vue
 <script setup lang="ts">

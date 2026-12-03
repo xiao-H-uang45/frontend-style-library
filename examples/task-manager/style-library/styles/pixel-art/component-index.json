@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "styleId": "pixel-art",
   "variant": "meadow",
-  "version": "0.1.0-candidate.3",
+  "version": "0.1.0-candidate.4",
   "productionReady": false,
   "components": [
     {
@@ -47,7 +47,7 @@
       "id": "SfInput",
       "name": "Input",
       "layer": "components",
-      "version": "0.1.0-candidate.2",
+      "version": "0.1.0-candidate.4",
       "status": "Implemented",
       "path": "styles/pixel-art/components/SfInput.vue",
       "source": "workspace-authored; no third-party pixel component code copied",
@@ -85,7 +85,7 @@
       "id": "SfSelect",
       "name": "Select",
       "layer": "components",
-      "version": "0.1.0-candidate.2",
+      "version": "0.1.0-candidate.4",
       "status": "Implemented",
       "path": "styles/pixel-art/components/SfSelect.vue",
       "source": "workspace-authored; no third-party pixel component code copied",

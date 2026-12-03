@@ -1,0 +1,141 @@
+{
+  "before": {
+    "arrow": {
+      "center": 530.4765625,
+      "height": 8,
+      "top": 526.4765625
+    },
+    "delta": 13.89453125,
+    "fieldHeight": 134.5859375,
+    "gridRows": "51.5938px 74.9922px",
+    "select": {
+      "center": 516.58203125,
+      "height": 47.1953125,
+      "top": 492.984375
+    },
+    "wrapper": {
+      "center": 530.48046875,
+      "height": 74.9921875,
+      "top": 492.984375
+    }
+  },
+  "after": {
+    "desktop": {
+      "arrow": {
+        "center": 488.78125,
+        "height": 8,
+        "top": 484.78125
+      },
+      "delta": -0.00390625,
+      "select": {
+        "center": 488.78515625,
+        "height": 47.1953125,
+        "top": 465.1875
+      },
+      "wrapper": {
+        "center": 488.78515625,
+        "height": 47.1953125,
+        "top": 465.1875
+      },
+      "wrapperHeightDelta": 0
+    },
+    "desktopErrors": {
+      "arrow": {
+        "center": 520.359375,
+        "height": 8,
+        "top": 516.359375
+      },
+      "delta": -0.00390625,
+      "select": {
+        "center": 520.36328125,
+        "height": 47.1953125,
+        "top": 496.765625
+      },
+      "wrapper": {
+        "center": 520.36328125,
+        "height": 47.1953125,
+        "top": 496.765625
+      },
+      "wrapperHeightDelta": 0
+    },
+    "mobileErrors": {
+      "arrow": {
+        "center": 536.15625,
+        "height": 8,
+        "top": 532.15625
+      },
+      "delta": -0.00390625,
+      "select": {
+        "center": 536.16015625,
+        "height": 47.1953125,
+        "top": 512.5625
+      },
+      "wrapper": {
+        "center": 536.16015625,
+        "height": 47.1953125,
+        "top": 512.5625
+      },
+      "wrapperHeightDelta": 0
+    },
+    "filterSelects": [
+      {
+        "arrow": {
+          "center": 790.5625,
+          "height": 8,
+          "top": 786.5625
+        },
+        "delta": -0.00390625,
+        "select": {
+          "center": 790.56640625,
+          "height": 47.1953125,
+          "top": 766.96875
+        },
+        "wrapper": {
+          "center": 790.56640625,
+          "height": 47.1953125,
+          "top": 766.96875
+        },
+        "wrapperHeightDelta": 0
+      },
+      {
+        "arrow": {
+          "center": 790.5625,
+          "height": 8,
+          "top": 786.5625
+        },
+        "delta": -0.00390625,
+        "select": {
+          "center": 790.56640625,
+          "height": 47.1953125,
+          "top": 766.96875
+        },
+        "wrapper": {
+          "center": 790.56640625,
+          "height": 47.1953125,
+          "top": 766.96875
+        },
+        "wrapperHeightDelta": 0
+      },
+      {
+        "arrow": {
+          "center": 790.5625,
+          "height": 8,
+          "top": 786.5625
+        },
+        "delta": -0.00390625,
+        "select": {
+          "center": 790.56640625,
+          "height": 47.1953125,
+          "top": 766.96875
+        },
+        "wrapper": {
+          "center": 790.56640625,
+          "height": 47.1953125,
+          "top": 766.96875
+        },
+        "wrapperHeightDelta": 0
+      }
+    ]
+  },
+  "tolerancePx": 0.5
+}

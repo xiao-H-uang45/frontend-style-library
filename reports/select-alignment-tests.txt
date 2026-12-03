@@ -1,0 +1,58 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.4.0-implementation.1 test
+> node --test tests/*.test.mjs && vitest run --config vitest.config.mjs
+
+✔ business idea can enter Candidate with origin, reuse rationale and duplicate audit (1.142583ms)
+✔ status cannot jump straight from Candidate to Stable (0.096292ms)
+✔ DOM tests alone cannot promote an asset to Verified (0.054042ms)
+✔ pending and missing-reference evidence are not counted as passed (0.048083ms)
+✔ blocking issues prevent Verified and Stable even if evidence fields are supplied (0.054417ms)
+✔ deprecation requires a reason and replacement or migration evidence (0.058ms)
+✔ focus completion after a delayed tick records its deadline once and awards one tomato (0.947ms)
+✔ paused snapshot survives reload; resumed focus records active duration rather than wall time (0.104375ms)
+✔ overdue restored session completes once across repeated reloads (0.079167ms)
+✔ short and long breaks produce neither focus records nor tomatoes (0.083042ms)
+✔ reset and mode switch require explicit discard and keep tasks (0.163167ms)
+✔ task locking preserves session snapshot and history after deletion (0.106459ms)
+✔ changing duration is blocked during a session; daily goal can still change (0.118959ms)
+✔ task limits, empty titles, and duplicate IDs are enforced (0.446084ms)
+✔ Beijing day attribution uses completion deadline across midnight and week boundaries (0.195667ms)
+✔ record retention preserves lifetime rewards and focus totals (25.172417ms)
+✔ corrupt, unknown-version, inconsistent and duplicate snapshots are rejected (0.345792ms)
+✔ repeated start while running is idempotent and restarting finished uses a new ID (0.062875ms)
+✔ corrupted or unavailable browser storage does not lose access to the board (1.406875ms)
+✔ only known candidates and rating values are restored (0.176959ms)
+✔ rating and exporting cannot silently approve the production direction (0.933667ms)
+✔ inspector resolves the real library read-only and returns exact component versions/hashes (6.056917ms)
+✔ an approved candidate is not silently treated as a stable release (0.270333ms)
+✔ unknown style is rejected without selecting a different style (0.106042ms)
+✔ mismatched package/token version fails consumption (2.319042ms)
+✔ mismatched component registry fails consumption (1.65775ms)
+✔ tampered material bytes fail the authorization provenance hash check (2.236292ms)
+✔ missing material license evidence fails instead of silently assuming permission (2.031916ms)
+✔ a relative asset path cannot escape the supplied library through a symlink (2.680708ms)
+✔ deadline-based timer remains accurate after skipped ticks or a background tab (0.360625ms)
+✔ pause and resume preserve actual remaining time instead of resetting duration (0.060166ms)
+✔ start is idempotent while running and cannot extend the deadline (0.037584ms)
+✔ completion is terminal until explicitly restarted and occurs only once (0.047ms)
+✔ pausing after the deadline preserves completion (0.0365ms)
+✔ switching to a rest duration resets all running state (0.279166ms)
+✔ invalid duration is rejected rather than producing a broken clock (0.141167ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.310417
+
+ RUN  v4.1.10 /Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library
+
+
+ Test Files  2 passed (2)
+      Tests  24 passed (24)
+   Start at  16:28:34
+   Duration  1.10s (transform 107ms, setup 12ms, import 160ms, tests 270ms, environment 551ms)
+

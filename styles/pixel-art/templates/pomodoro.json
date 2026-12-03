@@ -3,7 +3,7 @@
   "state": "Implemented",
   "version": "0.1.0-candidate.1",
   "entry": "examples/pomodoro/App.vue",
-  "styleVersion": "0.1.0-candidate.3",
+  "styleVersion": "0.1.0-candidate.4",
   "buildConfig": "vite.pomodoro.config.mjs",
   "standalone": "pomodoro.html",
   "reuseEvidence": "reports/pomodoro-audit.json",
@@ -16,5 +16,6 @@
     "artifact": "pomodoro.html",
     "styleVersion": "0.1.0-candidate.3",
     "scope": "human acceptance of complete Pomodoro business page after its delivery; does not imply cross-project or unrun checks passed"
-  }
+  },
+  "compatibleLayoutPatch": "reports/2026-12-03-SELECT-ALIGNMENT.md"
 }

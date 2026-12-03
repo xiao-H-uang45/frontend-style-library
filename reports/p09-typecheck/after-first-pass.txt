@@ -1,0 +1,10 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.4.1-engineering.1 typecheck:task-manager
+> npm --prefix examples/task-manager run typecheck
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> meadow-study-tasks@1.0.1-typecheck.1 typecheck
+> vue-tsc --noEmit -p tsconfig.json
+

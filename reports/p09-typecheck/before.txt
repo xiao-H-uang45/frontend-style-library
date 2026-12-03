@@ -1,0 +1,47 @@
+examples/task-manager/src/App.vue(6,5): error TS7034: Variable 'storage' implicitly has type 'any' in some locations where its type cannot be determined.
+examples/task-manager/src/App.vue(26,53): error TS7006: Parameter 't' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(32,18): error TS7006: Parameter 'message' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(36,31): error TS7005: Variable 'storage' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(41,21): error TS7006: Parameter 'task' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(48,21): error TS7006: Parameter 'task' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(53,61): error TS2339: Property 'focus' does not exist on type 'Element'.
+examples/task-manager/src/App.vue(68,21): error TS7006: Parameter 'task' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(68,27): error TS7006: Parameter 'completed' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(70,36): error TS7006: Parameter 't' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(76,73): error TS2339: Property 'focus' does not exist on type 'Element'.
+examples/task-manager/src/App.vue(78,19): error TS7006: Parameter 'task' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(83,5): error TS7034: Variable 'dateTimer' implicitly has type 'any' in some locations where its type cannot be determined.
+examples/task-manager/src/App.vue(89,39): error TS7005: Variable 'dateTimer' implicitly has an 'any' type.
+examples/task-manager/src/App.vue(144,244): error TS2353: Object literal may only specify known properties, and ''aria-label'' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+examples/task-manager/src/App.vue(144,357): error TS2353: Object literal may only specify known properties, and ''aria-label'' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+examples/task-manager/src/App.vue(167,143): error TS2339: Property 'title' does not exist on type '{}'.
+examples/task-manager/src/App.vue(168,136): error TS2339: Property 'course' does not exist on type '{}'.
+examples/task-manager/src/App.vue(169,119): error TS2339: Property 'priority' does not exist on type '{}'.
+examples/task-manager/src/App.vue(169,272): error TS2339: Property 'dueDate' does not exist on type '{}'.
+examples/task-manager/src/App.vue(171,214): error TS2353: Object literal may only specify known properties, and 'form' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+examples/task-manager/src/tasks.js(8,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(17,30): error TS7006: Parameter 'draft' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(27,28): error TS7006: Parameter 'draft' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(30,26): error TS7006: Parameter 'task' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(30,32): error TS7006: Parameter 'today' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(36,25): error TS7006: Parameter 'today' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(42,29): error TS7006: Parameter 'tasks' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(42,36): error TS7006: Parameter 'filters' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(42,45): error TS7006: Parameter 'today' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(46,23): error TS7006: Parameter 'task' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(56,12): error TS7006: Parameter 'a' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(56,15): error TS7006: Parameter 'b' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(56,138): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ high: number; normal: number; low: number; }'.
+examples/task-manager/src/tasks.js(56,157): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ high: number; normal: number; low: number; }'.
+examples/task-manager/src/tasks.js(58,27): error TS7006: Parameter 'tasks' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(58,34): error TS7006: Parameter 'today' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(59,34): error TS7006: Parameter 't' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(60,99): error TS7006: Parameter 't' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(60,171): error TS7006: Parameter 't' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(62,29): error TS7006: Parameter 'tasks' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(72,27): error TS7006: Parameter 'storage' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(88,27): error TS7006: Parameter 'storage' implicitly has an 'any' type.
+examples/task-manager/src/tasks.js(88,36): error TS7006: Parameter 'tasks' implicitly has an 'any' type.
+examples/task-manager/style-library/styles/pixel-art/components/SfDialog.vue(27,406): error TS2353: Object literal may only specify known properties, and ''aria-label'' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+examples/task-manager/style-library/styles/pixel-art/components/SfTabs.vue(18,235): error TS2353: Object literal may only specify known properties, and 'role' does not exist in type '{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: ((event: MouseEvent) ...'.
+examples/task-manager/style-library/styles/pixel-art/components/SfTabs.vue(18,454): error TS2353: Object literal may only specify known properties, and 'onKeydown' does not exist in type 'Partial<NonNullable<{ readonly variant?: "primary" | "secondary" | "quiet" | "danger" | undefined; readonly size?: "small" | "medium" | "large" | undefined; readonly type?: "button" | "submit" | "reset" | undefined; readonly disabled?: boolean | undefined; readonly loading?: boolean | undefined; readonly onClick?: (...'.

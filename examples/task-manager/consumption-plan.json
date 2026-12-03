@@ -74,7 +74,7 @@
   "style": {
     "id": "pixel-art",
     "variant": "meadow",
-    "version": "0.1.0-candidate.4",
+    "version": "0.1.0-candidate.5",
     "path": "style-library/styles/pixel-art",
     "status": "Candidate",
     "acceptanceScope": "沿用用户已确认 meadow；本任务页面最终视觉验收待完成；不提升 Stable"
@@ -165,5 +165,10 @@
     "authorization": "user requested correction of select-arrow layout",
     "initialPlan": "consumption-plan.initial.json",
     "scope": "shared component CSS layout bugfix, no business requirement change"
+  },
+  "controlledUpgrade": {
+    "previousPlan": "consumption-plan.candidate4.json",
+    "evidence": "style-upgrade.json",
+    "businessRequirementsChanged": false
   }
 }

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "styleId": "pixel-art",
+  "variant": "meadow",
+  "version": "0.1.0-candidate.4",
+  "productionReady": false,
+  "components": [
+    {
+      "id": "SfButton",
+      "name": "Button",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfButton.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html"
+    },
+    {
+      "id": "SfPanel",
+      "name": "Panel",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfPanel.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html"
+    },
+    {
+      "id": "SfInput",
+      "name": "Input",
+      "layer": "components",
+      "version": "0.1.0-candidate.4",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfInput.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html"
+    },
+    {
+      "id": "SfCheckbox",
+      "name": "Checkbox",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfCheckbox.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html"
+    },
+    {
+      "id": "SfSelect",
+      "name": "Select",
+      "layer": "components",
+      "version": "0.1.0-candidate.4",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfSelect.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html"
+    },
+    {
+      "id": "SfProgress",
+      "name": "Progress",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfProgress.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html"
+    },
+    {
+      "id": "SfTabs",
+      "name": "Tabs",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfTabs.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [
+        "SfButton"
+      ],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html"
+    },
+    {
+      "id": "SfDialog",
+      "name": "Dialog",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfDialog.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [
+        "SfButton"
+      ],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html"
+    },
+    {
+      "id": "SfTimerDisplay",
+      "name": "TimerDisplay",
+      "layer": "blocks",
+      "version": "0.1.0-candidate.3",
+      "status": "Implemented",
+      "path": "styles/pixel-art/blocks/SfTimerDisplay.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [
+        "SfButton"
+      ],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html"
+    }
+  ]
+}

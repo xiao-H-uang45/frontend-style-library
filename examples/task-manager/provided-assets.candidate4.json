@@ -1,0 +1,185 @@
+{
+  "purpose": "Independent consumer validation; only style index/design/components/assets and consumer Skill provided. No Pomodoro implementation, gallery, reports, or conversation transcript.",
+  "files": [
+    {
+      "path": "style-library/registry.json",
+      "sha256": "bda3974ad5a62203e0f7224b95ce605bd37f01669401eda97926f1baa6d9fc61"
+    },
+    {
+      "path": "style-library/styles/pixel-art/CHANGELOG.md",
+      "sha256": "1aaef3a81b08fc67e96e4ac07b437cede80d746f4919ee1457db41a5b64db41e"
+    },
+    {
+      "path": "style-library/styles/pixel-art/DESIGN.md",
+      "sha256": "07cc82e87d1a4266cea308587ad246ab1f5350ebadd1e97d9787da8a787fb997"
+    },
+    {
+      "path": "style-library/styles/pixel-art/README.md",
+      "sha256": "be0453e2d5eb415998428937926f8d74593431219ec25c3d17e7281bb4a1b120"
+    },
+    {
+      "path": "style-library/styles/pixel-art/USAGE.md",
+      "sha256": "93e9fa8e1d7fab235c30e09ad52bf0ced2552416d8054df6d506d59b3517eae4"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+      "sha256": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+      "sha256": "2b6e5938e5cffa0b9e183bd05f8c363e174e7ebed1a0556e2855fd1707fa2188"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt",
+      "sha256": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/OFL.txt",
+      "sha256": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce"
+    },
+    {
+      "path": "style-library/styles/pixel-art/assets-manifest.json",
+      "sha256": "f382450caead7c46606e7e11ae1b02b76de8f5b8817f4acf9fa5edef0cf63da6"
+    },
+    {
+      "path": "style-library/styles/pixel-art/blocks/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/blocks/SfTimerDisplay.vue",
+      "sha256": "f860ed104332399f11a217e95c62c26ab5936af1df6ce0dc37ad12660bd0958f"
+    },
+    {
+      "path": "style-library/styles/pixel-art/component-index.json",
+      "sha256": "9c9495dd2ecc3439fe8deca8740197e42d90a4485aafcb50f3f7dddfd70875a7"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfButton.vue",
+      "sha256": "dd9ec1324b81e27555d0268bc66126b8c0c6183690018ee86a295361a3f72d2e"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfCheckbox.vue",
+      "sha256": "f4a29fc233ce9afae608e994914674bb0a767a19cc5113fcab2475c992c4b2d1"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfDialog.vue",
+      "sha256": "235281eae1f6f1a6d787778cdb6a64b585e2b1214ab4931e4b85a9d412efc9fb"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfInput.vue",
+      "sha256": "0826b8af680b5ad6b0a5caf31b738e7a1834869252fb215a831fd873889f08a7"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfPanel.vue",
+      "sha256": "8c331c7cb094b7415e1a2d912a24f3baec7b63f420eff25115633275fd6914c6"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfProgress.vue",
+      "sha256": "20c87968b1687ef8b3f3c7adc48b4fa07da0098256b4f1da9d27d383a25d036c"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfSelect.vue",
+      "sha256": "6c6d7aa028d8f84416b0ea5ee09926121ef7139fa2308ae1bdbfc40dc2a3211b"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components/SfTabs.vue",
+      "sha256": "91bb473263f7e5c60bd7a8ad9fa0a0d44f5adc511b0feca6002b33818b5514c0"
+    },
+    {
+      "path": "style-library/styles/pixel-art/components.css",
+      "sha256": "65f918f8fa94f80edf1617feb0a0cfb83904389dfbf316cebae9e0322fa2ef9c"
+    },
+    {
+      "path": "style-library/styles/pixel-art/entry.ts",
+      "sha256": "aec8620cfcc124a79e8269b5657dd78360c6e4f40b107c702cf2eed4dadc8e79"
+    },
+    {
+      "path": "style-library/styles/pixel-art/fonts.css",
+      "sha256": "d7873bc96637de148eb1ce03fdb588a51d0e6c115f83669ab64e38aec66ce6df"
+    },
+    {
+      "path": "style-library/styles/pixel-art/index.ts",
+      "sha256": "e5d39a47c2956974d579641abb7857f6d28556b18e4413ed04530447c5f12486"
+    },
+    {
+      "path": "style-library/styles/pixel-art/templates/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/templates/pomodoro.json",
+      "sha256": "4e9cb36774cef7d281aa3b6c1096b9704083e30c4b20bb503b9dd7b3762c22fe"
+    },
+    {
+      "path": "style-library/styles/pixel-art/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "style-library/styles/pixel-art/tokens.css",
+      "sha256": "10b867ebecf947f919f8f5edeb56f3afc45c82a45f3e83d30fd8df3c78ee0ee8"
+    },
+    {
+      "path": "style-library/styles/pixel-art/tokens.json",
+      "sha256": "003f67a0cd7acce23ed22ac308cf47c94699ea86d6abf1cb81323a60d4af3561"
+    }
+  ],
+  "dependencies": "existing exact-version package cache; not application code",
+  "initialSnapshot": "provided-assets.initial.json",
+  "upgrade": {
+    "version": "0.1.0-candidate.4",
+    "reason": "user requested select alignment correction; initial independence evidence retained",
+    "changes": [
+      {
+        "path": "style-library/registry.json",
+        "before": "35432fe255b6ac1d120ff072aa133497d3f9c693d1b4684e82ddb2d3eb0313f7",
+        "after": "bda3974ad5a62203e0f7224b95ce605bd37f01669401eda97926f1baa6d9fc61"
+      },
+      {
+        "path": "style-library/styles/pixel-art/CHANGELOG.md",
+        "before": "83b1ae98aa0cdefb8138f0b5fb1a75f0078dc12b51897566d9d89f7b027fe251",
+        "after": "1aaef3a81b08fc67e96e4ac07b437cede80d746f4919ee1457db41a5b64db41e"
+      },
+      {
+        "path": "style-library/styles/pixel-art/DESIGN.md",
+        "before": "723144d5c6f3fb097a9b7f5c8694c7cf758fb49bc0177101712eb26b9a6e66ce",
+        "after": "07cc82e87d1a4266cea308587ad246ab1f5350ebadd1e97d9787da8a787fb997"
+      },
+      {
+        "path": "style-library/styles/pixel-art/USAGE.md",
+        "before": "b8f84fe15ffd2451a9fc119de9652a409e2cf3b1a6779be0c0cfba15cf73012a",
+        "after": "93e9fa8e1d7fab235c30e09ad52bf0ced2552416d8054df6d506d59b3517eae4"
+      },
+      {
+        "path": "style-library/styles/pixel-art/assets-manifest.json",
+        "before": "ad425124a2f95b87f5277c845afb8d9707b267f649ec773b9425bf8f8acc23d0",
+        "after": "f382450caead7c46606e7e11ae1b02b76de8f5b8817f4acf9fa5edef0cf63da6"
+      },
+      {
+        "path": "style-library/styles/pixel-art/component-index.json",
+        "before": "1f48a28475c901f85b857408b8250dd9bf9138873c96f71f8ba551466c0050a3",
+        "after": "9c9495dd2ecc3439fe8deca8740197e42d90a4485aafcb50f3f7dddfd70875a7"
+      },
+      {
+        "path": "style-library/styles/pixel-art/components.css",
+        "before": "f45b8e86027c9ff6c4a552877a085562c2954193f3960c2f90f47cd48244def3",
+        "after": "65f918f8fa94f80edf1617feb0a0cfb83904389dfbf316cebae9e0322fa2ef9c"
+      },
+      {
+        "path": "style-library/styles/pixel-art/tokens.json",
+        "before": "516255124f3c4de27ed37eed32a2743d04a72384700a5aa2d099968395638905",
+        "after": "003f67a0cd7acce23ed22ac308cf47c94699ea86d6abf1cb81323a60d4af3561"
+      }
+    ]
+  }
+}

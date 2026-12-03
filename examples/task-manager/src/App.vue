@@ -1,9 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { SfButton, SfPanel, SfInput, SfCheckbox, SfSelect, SfProgress, SfDialog } from '../style-library/styles/pixel-art/index.ts'
 import { cleanDraft, courseStats, dueState, filterTasks, localDate, priorities, priorityNames, readTasks, saveTasks, taskStats, validateTask } from './tasks.js'
+import type { Task, TaskErrors } from './types'
 
-let storage
+let storage: Pick<Storage, 'getItem' | 'setItem'>
 try { storage = window.localStorage } catch { storage = { getItem() { throw new Error('unavailable') }, setItem() { throw new Error('unavailable') } } }
 const initial = readTasks(storage)
 const tasks = ref(initial.tasks)
@@ -25,11 +26,11 @@ const mode = ref('create')
 const currentId = ref('')
 const currentTask = computed(() => tasks.value.find(t => t.id === currentId.value))
 const draft = reactive({ title: '', course: '', priority: 'normal', dueDate: '' })
-const errors = ref({})
+const errors = ref<TaskErrors>({})
 const dialogTitle = computed(() => mode.value === 'delete' ? '删除这项任务？' : mode.value === 'edit' ? '编辑学习任务' : '新建学习任务')
 const dialogDescription = computed(() => mode.value === 'delete' ? '删除后将同时更新学习统计，此操作无法撤销。' : '把目标拆成一件可以完成的小事。带 * 的为必填项。')
 function resetFilters() { Object.assign(filters, { keyword: '', course: '', status: 'all', due: 'all' }) }
-function persist(message) {
+function persist(message: string) {
   if (initial.persistenceBlocked) {
     notice.value = `${message}，仅保留在本页内存；原始存档未被覆盖。`
   } else {
@@ -38,19 +39,19 @@ function persist(message) {
   }
   if (filters.course && !courses.value.some(c => c.course === filters.course)) filters.course = ''
 }
-function openEditor(task) {
+function openEditor(task?: Task) {
   mode.value = task ? 'edit' : 'create'
   currentId.value = task?.id || ''
   Object.assign(draft, task ? cleanDraft(task) : { title: '', course: '', priority: 'normal', dueDate: '' })
   errors.value = {}
   dialogOpen.value = true
 }
-function openDelete(task) { mode.value = 'delete'; currentId.value = task.id; dialogOpen.value = true }
+function openDelete(task: Task) { mode.value = 'delete'; currentId.value = task.id; dialogOpen.value = true }
 async function submitTask() {
   errors.value = validateTask(draft)
   if (Object.keys(errors.value).length) {
     await nextTick()
-    document.querySelector('dialog [aria-invalid="true"]')?.focus()
+    document.querySelector<HTMLElement>('dialog [aria-invalid="true"]')?.focus()
     return
   }
   const data = cleanDraft(draft)
@@ -65,7 +66,7 @@ async function submitTask() {
   }
   dialogOpen.value = false
 }
-function toggleTask(task, completed) { task.completed = completed; persist(completed ? '任务已完成' : '任务已恢复为待完成') }
+function toggleTask(task: Task, completed: boolean) { task.completed = completed; persist(completed ? '任务已完成' : '任务已恢复为待完成') }
 function deleteTask() {
   tasks.value = tasks.value.filter(t => t.id !== currentId.value)
   persist('任务已删除')
@@ -73,14 +74,14 @@ function deleteTask() {
   dialogOpen.value = false
 }
 function afterDialogClose() {
-  if (focusAfterDelete) { document.querySelector('.page-intro button')?.focus(); focusAfterDelete = false }
+  if (focusAfterDelete) { document.querySelector<HTMLElement>('.page-intro button')?.focus(); focusAfterDelete = false }
 }
-function dueLabel(task) {
+function dueLabel(task: Task) {
   if (!task.dueDate) return '未设日期'
   const state = dueState(task, today.value)
   return `${task.dueDate}${!task.completed && state === 'overdue' ? ' · 已逾期' : state === 'today' ? ' · 今天到期' : ' 到期'}`
 }
-let dateTimer
+let dateTimer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
   dateTimer = setInterval(() => { today.value = localDate() }, 60_000)
   document.addEventListener('visibilitychange', updateDate)

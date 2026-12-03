@@ -22,7 +22,8 @@
     "test:task-manager": "npm --prefix examples/task-manager test",
     "audit:task-manager": "npm --prefix examples/task-manager run audit",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
-    "check:lockfile": "node scripts/audit-lockfile.mjs"
+    "check:lockfile": "node scripts/audit-lockfile.mjs",
+    "typecheck:task-manager": "npm --prefix examples/task-manager run typecheck"
   },
   "dependencies": {
     "vue": "3.5.33"

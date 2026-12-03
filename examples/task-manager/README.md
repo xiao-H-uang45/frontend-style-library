@@ -33,3 +33,7 @@ npm run audit
 ## 可复现安装更新
 
 已加入独立 package-lock.json。复制本目录至无父工程依赖的目录后执行 `npm ci`、`npm test` 和 `npm run build`，在 macOS / Node 26.6.0 已实测通过。vendor 仍固定 candidate.4；JS 业务尚未严格类型迁移。
+
+## P09 严格检查与当前版本
+
+业务 1.0.1-typecheck.1，风格 candidate.5；`npm run typecheck` 检查 src JS 内部、TS/Vue 模板、vendor 和类型回归。`npm ci`、19 项测试及构建在独立目录通过。初始与 candidate.4 的输入/报告均保留，见 style-upgrade.json。此前 vendor 固定 candidate.4、JS 未严格检查的说明保留为历史。

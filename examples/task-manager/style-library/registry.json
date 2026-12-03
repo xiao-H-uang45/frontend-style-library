@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.0-implementation.1",
+  "version": "0.4.1-engineering.1",
   "updatedAt": "2026-12-03",
   "styles": [
     {
       "id": "pixel-art",
       "status": "Candidate",
-      "version": "0.1.0-candidate.4",
+      "version": "0.1.0-candidate.5",
       "directionConfirmed": true,
       "productionReady": false,
       "path": "styles/pixel-art",
@@ -14,7 +14,7 @@
         {
           "id": "SfButton",
           "path": "styles/pixel-art/components/SfButton.vue",
-          "version": "0.1.0-candidate.2",
+          "version": "0.1.0-candidate.5",
           "status": "Implemented"
         },
         {
@@ -109,7 +109,48 @@
           "complete keyboard focus cycle pending",
           "cross-project consumer validation not yet complete"
         ],
-        "report": "reports/2026-12-03-POMODORO.md"
+        "report": "reports/2026-12-03-POMODORO.md",
+        "crossProject": "two different business pages rendered and human accepted; unrun release checks remain",
+        "humanTaskManagerAccepted": true
+      },
+      "candidates": [
+        {
+          "id": "SfDateInput",
+          "path": "styles/pixel-art/candidates/date-input.json",
+          "status": "Candidate",
+          "productionRegistered": false
+        }
+      ],
+      "humanTaskManagerAcceptance": {
+        "date": "2026-12-03",
+        "source": "current-conversation",
+        "quote": "验收通过",
+        "artifact": "reports/accepted-artifacts/task-manager-candidate4.html",
+        "artifactSha256": "27b2a3b69d4cb7664e902726ea21847aaa37851d7e4ff363b7926d037e898184",
+        "styleVersion": "0.1.0-candidate.4",
+        "scope": "human acceptance of the corrected learning-task page and select alignment after delivery; unrun release checks remain unverified",
+        "originalArtifact": "task-manager.html"
+      },
+      "templates": [
+        {
+          "id": "pomodoro",
+          "path": "styles/pixel-art/templates/pomodoro.json",
+          "state": "Implemented",
+          "humanAccepted": true
+        },
+        {
+          "id": "task-manager",
+          "path": "styles/pixel-art/templates/task-manager.json",
+          "state": "Implemented",
+          "humanAccepted": true
+        }
+      ],
+      "typeContractPatch": {
+        "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
+        "previousStyleVersion": "0.1.0-candidate.4",
+        "runtimeChange": false,
+        "independentTaskManagerUpgradedTo": "0.1.0-candidate.5",
+        "consumerUpgradeReport": "reports/2026-12-03-P09-STRICT-TYPES.md"
       }
     }
   ],
@@ -120,5 +161,25 @@
     "Verified",
     "Stable",
     "Deprecated"
+  ],
+  "skills": [
+    {
+      "id": "style-builder",
+      "version": "0.1.0",
+      "path": "skills/style-builder",
+      "status": "Implemented",
+      "projectInvocationVerified": true,
+      "personalInstalled": false
+    },
+    {
+      "id": "style-consumer",
+      "version": "0.1.1",
+      "path": "skills/style-consumer",
+      "status": "Implemented",
+      "projectInvocationVerified": true,
+      "personalInstalled": false,
+      "revision": "clarify style id versus variant after isolated run",
+      "independentRunVersion": "0.1.0; 0.1.1 only clarifies id versus variant after the observed call failure"
+    }
   ]
 }

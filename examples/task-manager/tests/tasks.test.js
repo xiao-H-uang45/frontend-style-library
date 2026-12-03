@@ -6,6 +6,20 @@ const filters = (overrides = {}) => ({ keyword: '', course: '', status: 'all', d
 const rows = [task(), task({ id: 'b', title: '阅读中文长篇论文', course: '学术英语', dueDate: '2026-12-02' }), task({ id: 'c', dueDate: '2026-12-10', completed: true }), task({ id: 'd', course: '物理', dueDate: '' }), task({ id: 'e', dueDate: '2026-12-11' })]
 
 describe('task domain', () => {
+  it('treats parsed storage as untrusted and preserves malformed archive bytes', () => {
+    const archives = [null, [], { version: 1, tasks: {} }, ...[
+      { priority: 1 }, { priority: {} }, { completed: 'false' },
+      { createdAt: null }, { dueDate: 123 }, { title: null }
+    ].map(overrides => ({ version: 1, tasks: [task(overrides)] }))]
+    for (const value of archives) {
+      const raw = JSON.stringify(value)
+      localStorage.setItem(STORAGE_KEY, raw)
+      const result = readTasks(localStorage)
+      expect(result.tasks).toEqual([])
+      expect(result.persistenceBlocked).toBe(true)
+      expect(localStorage.getItem(STORAGE_KEY)).toBe(raw)
+    }
+  })
   it('validates required and excessive inputs without truncating Chinese', () => {
     expect(Object.keys(validateTask({ ...task(), title: ' ', course: '', dueDate: '2026-02-29' }))).toEqual(['title', 'course', 'dueDate'])
     expect(validateTask(task({ title: '中'.repeat(181), course: '课'.repeat(41) }))).toHaveProperty('title')

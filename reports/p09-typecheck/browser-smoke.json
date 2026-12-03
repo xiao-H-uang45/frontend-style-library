@@ -1,0 +1,21 @@
+{
+  "phase": "P09",
+  "artifactSha256": "544701a71e91ba1f849bd3c62e00ffd2c31b468c4b1388f4de5fbe68c9c68096",
+  "servedArtifact": "task-manager.html built in isolated npm ci directory",
+  "browser": "macOS ChatGPT in-app browser",
+  "cases": {
+    "blankInitialState": "passed",
+    "requiredFieldsAndFocus": "passed",
+    "createChineseTaskAndPriority": "passed",
+    "completeAndProgress100": "passed",
+    "reloadStoredCompletionAndProgress100": "passed"
+  },
+  "testData": "P09 验收：练习吉他 / 验收用课程",
+  "driverLimitation": "Named checkbox check reported timeout after action because label changed; fresh AX state showed checked and 100%, reload confirmed persistence. No repeated toggle was attempted.",
+  "notCovered": [
+    "full keyboard cycle",
+    "reduced-motion activation",
+    "multiple engines"
+  ],
+  "newHumanApproval": false
+}

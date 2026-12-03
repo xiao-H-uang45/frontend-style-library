@@ -125,10 +125,11 @@
         "date": "2026-12-03",
         "source": "current-conversation",
         "quote": "验收通过",
-        "artifact": "task-manager.html",
+        "artifact": "reports/accepted-artifacts/task-manager-candidate4.html",
         "artifactSha256": "27b2a3b69d4cb7664e902726ea21847aaa37851d7e4ff363b7926d037e898184",
         "styleVersion": "0.1.0-candidate.4",
-        "scope": "human acceptance of the corrected learning-task page and select alignment after delivery; unrun release checks remain unverified"
+        "scope": "human acceptance of the corrected learning-task page and select alignment after delivery; unrun release checks remain unverified",
+        "originalArtifact": "task-manager.html"
       },
       "templates": [
         {
@@ -148,7 +149,8 @@
         "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
         "previousStyleVersion": "0.1.0-candidate.4",
         "runtimeChange": false,
-        "independentTaskManagerRemainsPinnedTo": "0.1.0-candidate.4"
+        "independentTaskManagerUpgradedTo": "0.1.0-candidate.5",
+        "consumerUpgradeReport": "reports/2026-12-03-P09-STRICT-TYPES.md"
       }
     }
   ],

@@ -1,0 +1,46 @@
+{
+  "phase": "P09",
+  "templateIdentical": true,
+  "templateSha256": "23406973619ce269ac10f2308067cf2af73b11ae0387d77a34a9cee3f39f7968",
+  "appCssUnchanged": true,
+  "designTokenValuesUnchanged": true,
+  "configuration": {
+    "compilerOptions": {
+      "target": "ES2022",
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
+      "lib": [
+        "ES2023",
+        "DOM",
+        "DOM.Iterable"
+      ],
+      "strict": true,
+      "noEmit": true,
+      "allowJs": true,
+      "checkJs": true,
+      "resolveJsonModule": true,
+      "allowImportingTsExtensions": true,
+      "skipLibCheck": true,
+      "types": [
+        "vite/client"
+      ]
+    },
+    "vueCompilerOptions": {
+      "strictTemplates": true,
+      "dataAttributes": [
+        "data-*"
+      ]
+    },
+    "include": [
+      "src/**/*.js",
+      "src/**/*.ts",
+      "src/**/*.vue",
+      "style-library/**/*.ts",
+      "style-library/**/*.vue",
+      "type-tests/**/*.ts"
+    ]
+  },
+  "builtCssBeforeSha256": "9e14d57fdda703ec113cc7b36aa41007671e089d8bff3e43c5ca05b56c7ecfc5",
+  "builtCssAfterSha256": "9e14d57fdda703ec113cc7b36aa41007671e089d8bff3e43c5ca05b56c7ecfc5",
+  "builtCssIdentical": true
+}

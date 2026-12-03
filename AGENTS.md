@@ -11,6 +11,8 @@
 
 更新状态须有证据。构建、DOM 测试、真实浏览器、截图、人工验收分开记录；未跑/跳过不算通过。Candidate、Implemented、Verified、Stable 不因一次命令成功而自动晋升。
 
+每次交付明确标注 P01–P10 中对应的阶段编号、当前完成的子任务及剩余事项。子任务通过不得写成整个阶段完成。面向用户优先使用简单直白的说明。
+
 常用验证：npm test、npm run check、npm run check:pomodoro、npm run build:library、npm run check:library。仅运行与变更相关的检查；依赖实际安装后才使用构建命令，不能把缓存链接视作新机器安装已验证。
 
 当前项目内规范可通过明确路径读取；个人技能目录安装状态以 reports/skill-test-cases.json 为准，不默认已经全局安装。

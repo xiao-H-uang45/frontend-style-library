@@ -66,3 +66,7 @@ npm run check:pomodoro
 早期焦点补测见 reports/2026-12-03-ENGINEERING-FOLLOWUP.md；严格焦点闭环仍待验证。该报告中的 npm 连接阻塞已在本轮解除，最新安装与类型检查结论见 reports/2026-12-03-TYPECHECK-INSTALL.md。
 
 本轮：主工程 39 项 Node、24 项 DOM 和独立任务示例 18 项，共 81 项通过。主源码为 candidate.5，第二业务 vendor 仍固定 candidate.4。
+
+## P09 严格类型补测
+
+执行 `npm run typecheck:task-manager`。第二业务现已启用 strict、strictTemplates、checkJs，独立安装、19 项测试、构建和真实浏览器存档冒烟通过；当前总运行测试数 82。示例受控使用 candidate.5，原 candidate.4 验收 HTML 保存在 reports/accepted-artifacts。之前关于第二业务未严格检查的文字为历史记录，最新结论见 reports/2026-12-03-P09-STRICT-TYPES.md。P09 整体仍未完成。

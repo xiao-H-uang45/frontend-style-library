@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-02T18:48:14.093Z",
+  "ratings": {
+    "gameboy": "不喜欢",
+    "arcade": "一般",
+    "cyber": "喜欢",
+    "rpg": "喜欢",
+    "meadow": "喜欢",
+    "minimal": "一般"
+  },
+  "favorite": "meadow",
+  "notes": "主题可以由番茄这个元素主导",
+  "directionConfirmed": false,
+  "confirmationRequired": "用户在对话中明确确认后，才可更新正式注册信息。"
+}

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03",
+  "milestone": "skills-and-independent-reuse",
+  "overall": "in-progress",
+  "phases": [
+    {
+      "phase": "01",
+      "status": "partial",
+      "passed": false
+    },
+    {
+      "phase": "02",
+      "status": "partial",
+      "passed": false
+    },
+    {
+      "phase": "03",
+      "status": "direction-confirmed; automated-browser-qa-pending",
+      "passed": true,
+      "acceptanceEvidence": {
+        "date": "2026-12-03",
+        "source": "current-conversation",
+        "quote": "按这版继续",
+        "approvedPrototype": "tomato-meadow-preview.html",
+        "approvedDirection": "治愈田园 + 番茄业务主题",
+        "scope": "主视觉方向确认；不代表组件运行、视觉回归或最终产品验收"
+      }
+    },
+    {
+      "phase": "04",
+      "status": "design-and-visual-baseline-accepted-by-user",
+      "passed": true,
+      "acceptanceEvidence": {
+        "date": "2026-12-03",
+        "source": "current-conversation",
+        "quote": "验收通过",
+        "styleVersion": "0.1.0-candidate.2",
+        "artifacts": [
+          "component-workbench.html",
+          "tomato-meadow-preview.html"
+        ],
+        "scope": "user visual acceptance of pixel-corner buttons and independent timer/progress colors; does not assert automated browser, viewport, or native dialog verification"
+      }
+    },
+    {
+      "phase": "05",
+      "status": "V1 visual baseline and DOM contracts accepted; native browser follow-up open",
+      "passed": true,
+      "acceptanceEvidence": {
+        "date": "2026-12-03",
+        "source": "current-conversation",
+        "quote": "验收通过",
+        "styleVersion": "0.1.0-candidate.2",
+        "artifacts": [
+          "component-workbench.html",
+          "tomato-meadow-preview.html"
+        ],
+        "scope": "user visual acceptance of pixel-corner buttons and independent timer/progress colors; does not assert automated browser, viewport, or native dialog verification"
+      }
+    },
+    {
+      "phase": "06",
+      "status": "font-provenance-recorded; art-pack-pending",
+      "passed": false
+    },
+    {
+      "phase": "07",
+      "status": "human-accepted; automated-and-scoped-browser-checks-passed",
+      "passed": true,
+      "acceptanceEvidence": {
+        "date": "2026-12-03",
+        "source": "current-conversation",
+        "quote": "验收通过",
+        "artifact": "pomodoro.html",
+        "styleVersion": "0.1.0-candidate.3",
+        "scope": "human acceptance of complete Pomodoro business page after its delivery; does not imply cross-project or unrun checks passed"
+      }
+    },
+    {
+      "phase": "08",
+      "status": "in-progress",
+      "passed": false
+    },
+    {
+      "phase": "09",
+      "status": "preparing-isolated-consumer-validation",
+      "passed": false
+    },
+    {
+      "phase": "10",
+      "status": "blocked-by-predecessor",
+      "passed": false
+    }
+  ],
+  "gates": {
+    "visualDirectionConfirmed": true,
+    "galleryBrowserVerified": false,
+    "thirdPartyRuntimeVerified": false,
+    "productionAssetsRegistered": 0,
+    "candidateAssetsRegistered": 1,
+    "humanVisualBaselineAccepted": true,
+    "humanPomodoroAccepted": true
+  },
+  "verification": {
+    "viteBuild": "passed",
+    "standaloneExport": "passed",
+    "dataIntegrity": "passed",
+    "unitTests": {
+      "nodePassed": 22,
+      "domPassed": 24,
+      "failed": 0,
+      "browserCasesPassed": 0
+    },
+    "typecheck": "SFC-transpilation-only; vue-tsc-not-run",
+    "browserInteractions": "scoped Pomodoro checks passed; native focus-cycle follow-up pending",
+    "responsiveScreenshots": "Pomodoro desktop1280 and mobile390 captured",
+    "humanVisualAcceptance": "candidate.2 visual baseline and complete candidate.3 Pomodoro accepted by user",
+    "tokenAudit": {
+      "scope": "styles/pixel-art/components.css",
+      "eligibleDeclarations": 103,
+      "coverage": 1,
+      "contrastPairs": 8
+    },
+    "independentLibraryBuild": "passed",
+    "ssrComposition": "passed",
+    "portableInstall": "pending; offline registry metadata missing",
+    "pomodoro": {
+      "report": "reports/2026-12-03-POMODORO.md",
+      "build": "passed",
+      "scopedBrowser": "passed",
+      "humanFinalAcceptance": "passed",
+      "tokenAudit": "218/218 eligible design declarations and SVG fills",
+      "applicableComponentKindsReused": "9/9",
+      "fullTypecheck": "not-run"
+    }
+  },
+  "userFeedback": {
+    "received": true,
+    "favorite": "meadow",
+    "notes": "主题可以由番茄这个元素主导",
+    "directionConfirmed": true
+  },
+  "latestRefinement": {
+    "report": "reports/2026-12-03-VISUAL-REFINEMENT.md",
+    "styleVersion": "0.1.0-candidate.2",
+    "buttonCorners": "square pixel cutouts",
+    "timerColor": "#4c657b",
+    "progressColor": "#577f78",
+    "browserVerified": false,
+    "humanVisualAccepted": true
+  }
+}

@@ -1,0 +1,44 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.3.0-implementation.1 test
+> node --test tests/*.test.mjs && vitest run --config vitest.config.mjs
+
+✔ focus completion after a delayed tick records its deadline once and awards one tomato (0.919333ms)
+✔ paused snapshot survives reload; resumed focus records active duration rather than wall time (0.09925ms)
+✔ overdue restored session completes once across repeated reloads (0.075375ms)
+✔ short and long breaks produce neither focus records nor tomatoes (0.094916ms)
+✔ reset and mode switch require explicit discard and keep tasks (0.159542ms)
+✔ task locking preserves session snapshot and history after deletion (0.102416ms)
+✔ changing duration is blocked during a session; daily goal can still change (0.114833ms)
+✔ task limits, empty titles, and duplicate IDs are enforced (0.494084ms)
+✔ Beijing day attribution uses completion deadline across midnight and week boundaries (0.245083ms)
+✔ record retention preserves lifetime rewards and focus totals (25.169459ms)
+✔ corrupt, unknown-version, inconsistent and duplicate snapshots are rejected (0.336583ms)
+✔ repeated start while running is idempotent and restarting finished uses a new ID (0.056541ms)
+✔ corrupted or unavailable browser storage does not lose access to the board (0.605375ms)
+✔ only known candidates and rating values are restored (0.116125ms)
+✔ rating and exporting cannot silently approve the production direction (0.597083ms)
+✔ deadline-based timer remains accurate after skipped ticks or a background tab (0.35075ms)
+✔ pause and resume preserve actual remaining time instead of resetting duration (0.059417ms)
+✔ start is idempotent while running and cannot extend the deadline (0.035708ms)
+✔ completion is terminal until explicitly restarted and occurs only once (0.043459ms)
+✔ pausing after the deadline preserves completion (0.041583ms)
+✔ switching to a rest duration resets all running state (0.267834ms)
+✔ invalid duration is rejected rather than producing a broken clock (0.142667ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.263917
+
+ RUN  v4.1.10 /Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library
+
+
+ Test Files  2 passed (2)
+      Tests  24 passed (24)
+   Start at  11:50:19
+   Duration  1.08s (transform 108ms, setup 11ms, import 162ms, tests 261ms, environment 541ms)
+

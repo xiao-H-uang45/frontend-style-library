@@ -1,0 +1,750 @@
+{
+  "date": "2026-12-03",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 66,
+      "sha256": "5d6b925433b145e77307af15cfb40e9e3e24699f4dc442bb949f483c8d5b3358"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2723,
+      "sha256": "37c05fe2bb40473a2cd2fb3b977c86e1092842ddedfd32559badc871b6965c06"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 20231,
+      "sha256": "1b21096c4e811cd1c29600301ec9effd29212ecbd8727afa1aa587e54e3a8982"
+    },
+    {
+      "path": "apps/gallery/App.vue",
+      "bytes": 17037,
+      "sha256": "ef54969e107eedb44eca04435bcfe7505113c5665f3e5031c0da1eaaa4d83d60"
+    },
+    {
+      "path": "apps/gallery/ComponentWorkbench.vue",
+      "bytes": 10305,
+      "sha256": "e294dc737cc5267e5b343b1c7e55a9e66154c68783c5b55c919bd5fdd9af613a"
+    },
+    {
+      "path": "apps/gallery/PixelScene.vue",
+      "bytes": 5547,
+      "sha256": "3ce3beed09a32ed64b8326cce6690cef1b8d712e06a1fc5db2bdec37b221ee9c"
+    },
+    {
+      "path": "apps/gallery/TimerPreview.vue",
+      "bytes": 3542,
+      "sha256": "17c179c3c2e657cd00ce96d233f1d914213e533c1ba357947d63bff4b31824d1"
+    },
+    {
+      "path": "apps/gallery/TomatoStudy.vue",
+      "bytes": 8905,
+      "sha256": "0e669840a13dee51f8b3c1128375bf5daa98d28a9239c05bd9a69052a180a56f"
+    },
+    {
+      "path": "apps/gallery/candidates.json",
+      "bytes": 4441,
+      "sha256": "1381488e698ee97861671c53962cfbeb9895fe82321a322a54d952f1fe9f5666"
+    },
+    {
+      "path": "apps/gallery/gallery.css",
+      "bytes": 25674,
+      "sha256": "7440e082a11558c445dc9466dc0c3b9b194248afc2b8a22d3a46507031c11725"
+    },
+    {
+      "path": "apps/gallery/main.ts",
+      "bytes": 112,
+      "sha256": "215fab6ae6f503cda2cceb78711dd644c1da0615fb9c2c7f3519c0f16c8c1dac"
+    },
+    {
+      "path": "apps/gallery/preferences.mjs",
+      "bytes": 766,
+      "sha256": "607875601d65d018e7adbaef7101ce70550147aa58d347d8d111a5acbffd4a52"
+    },
+    {
+      "path": "apps/storybook/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "component-workbench.html",
+      "bytes": 4024056,
+      "sha256": "19cd16644a93cce46200d68d54067ea57005bb3edfafffdbc5cf055a11429fcd"
+    },
+    {
+      "path": "dist-library/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+      "bytes": 4412,
+      "sha256": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    {
+      "path": "dist-library/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+      "bytes": 5364,
+      "sha256": "2b6e5938e5cffa0b9e183bd05f8c363e174e7ebed1a0556e2855fd1707fa2188"
+    },
+    {
+      "path": "dist-library/fonts/fusion-pixel/LICENSES/galmuri.txt",
+      "bytes": 4360,
+      "sha256": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    {
+      "path": "dist-library/fonts/fusion-pixel/OFL.txt",
+      "bytes": 4418,
+      "sha256": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    {
+      "path": "dist-library/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "bytes": 680388,
+      "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce"
+    },
+    {
+      "path": "dist-library/meadow.css",
+      "bytes": 12160,
+      "sha256": "95510c46b980080205692c52fde42dc91fccb53f06c6426749dded1a813cbe30"
+    },
+    {
+      "path": "dist-library/meadow.js",
+      "bytes": 13419,
+      "sha256": "44fc04149253bbb314dff2f683bdde501d4329230409d952d6fc17419bce616b"
+    },
+    {
+      "path": "examples/pomodoro/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "examples/pomodoro/App.vue",
+      "bytes": 12204,
+      "sha256": "7ee4202eab7253d42c937f003718f79e8f64badd1f179450beba166dbd5ac83c"
+    },
+    {
+      "path": "examples/pomodoro/README.md",
+      "bytes": 2686,
+      "sha256": "042494040f71eb65bfd623369ed46e65ef9ada590e66c375f8b531557d578d3b"
+    },
+    {
+      "path": "examples/pomodoro/TomatoGarden.vue",
+      "bytes": 1862,
+      "sha256": "779db266871aebe7d1d70a4d46130fea0a1277594d27d54f1e9711643ffdd32f"
+    },
+    {
+      "path": "examples/pomodoro/assets-manifest.json",
+      "bytes": 1103,
+      "sha256": "d1e35fc8c5e780cd53f0e41a44993db70663ee923ce806224ef635d9f152bd9e"
+    },
+    {
+      "path": "examples/pomodoro/core/model.mjs",
+      "bytes": 9370,
+      "sha256": "d6ac7ff7992a12642bb2badae04ab1ad3f182791e20ec78708cf5639e6f61fa4"
+    },
+    {
+      "path": "examples/pomodoro/core/timer.mjs",
+      "bytes": 1358,
+      "sha256": "9d0c5d60c564b6be1329359b6daaf0d17d6c7259fd1d2a4e4f137b72bf9b7d82"
+    },
+    {
+      "path": "examples/pomodoro/index.html",
+      "bytes": 385,
+      "sha256": "3763fe54a19d807d43a435c3755a42f9aab2d5ad4ca7331fc6a1baac618cdfcb"
+    },
+    {
+      "path": "examples/pomodoro/main.ts",
+      "bytes": 245,
+      "sha256": "563e5df304bede2a0ee57d31cd22a767d444b2b5c5a73ba83963ed3ad3b70386"
+    },
+    {
+      "path": "examples/pomodoro/pomodoro.css",
+      "bytes": 6128,
+      "sha256": "298240b815a168c80db42ef84b3887028030223feb02d714e218b6d4fa0c9018"
+    },
+    {
+      "path": "examples/pomodoro/usePomodoro.ts",
+      "bytes": 2343,
+      "sha256": "f80f553166dd79a6ceeb1a9e0b2b14c9c77c57fb2b93f98279653e0301e5a9f2"
+    },
+    {
+      "path": "examples/task-manager/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "index.html",
+      "bytes": 414,
+      "sha256": "080e6d2ecb7f07ef12e0ed5875c9d97d8036952a2632012ff9188b69c2b937a0"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1313,
+      "sha256": "52407f9559e16636fbeaec752c9847aeb3bc4833fe8e63e18cc272458e9901f9"
+    },
+    {
+      "path": "pixel-style-board.html",
+      "bytes": 4024002,
+      "sha256": "9739d300632568081d16679be4c81e53b4d85a062c8da0921ced89c902a5e27c"
+    },
+    {
+      "path": "pomodoro.html",
+      "bytes": 1044444,
+      "sha256": "c7daf560c4730415e89f8892f4a7dda2e61080cc5b287fe60bdb6ab09bf1091a"
+    },
+    {
+      "path": "public/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+      "bytes": 4412,
+      "sha256": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    {
+      "path": "public/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+      "bytes": 5364,
+      "sha256": "2b6e5938e5cffa0b9e183bd05f8c363e174e7ebed1a0556e2855fd1707fa2188"
+    },
+    {
+      "path": "public/fonts/fusion-pixel/LICENSES/galmuri.txt",
+      "bytes": 4360,
+      "sha256": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    {
+      "path": "public/fonts/fusion-pixel/OFL.txt",
+      "bytes": 4418,
+      "sha256": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    {
+      "path": "public/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "bytes": 680388,
+      "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce"
+    },
+    {
+      "path": "references/pixel-art/download-receipt.json",
+      "bytes": 2954,
+      "sha256": "3a6840b7d7384299f8f95a002f6deb799c0df284e2502f34bcfaf846fffa4134"
+    },
+    {
+      "path": "references/pixel-art/image-index.json",
+      "bytes": 5693,
+      "sha256": "743bf9c3b708015c4f345e0dfb956b9cd1b27fea28ea76f22d23768fcff8b84a"
+    },
+    {
+      "path": "references/pixel-art/images/ninja-characters.png",
+      "bytes": 214332,
+      "sha256": "5f2a6a55b84e7548e8bf4d8e47a7bf3610a0f7a9918b7727c981cbb5c1d545f0"
+    },
+    {
+      "path": "references/pixel-art/images/ninja-desert.png",
+      "bytes": 212132,
+      "sha256": "5e58e00fc0c69b91fd9df8d2dd89519a831622664eee0594934d62e8f31a2640"
+    },
+    {
+      "path": "references/pixel-art/images/ninja-interface-original.gif",
+      "bytes": 255824,
+      "sha256": "ce82bec24daee9af93bc06e90f76e63058859b0a14cdbdf542ac3e10b5423dac"
+    },
+    {
+      "path": "references/pixel-art/images/ninja-interface-poster.png",
+      "bytes": 10741,
+      "sha256": "7d04f28ecce554efd5acfa8a34d6477fbe7afe33ad029ef22074e4b965d12742"
+    },
+    {
+      "path": "references/pixel-art/images/ninja-items.png",
+      "bytes": 471419,
+      "sha256": "8945f7ee763733f40b733df714eb923f4360a6d646a4a7a5aa2fff24fb824dd1"
+    },
+    {
+      "path": "references/pixel-art/images/ninja-preview-a.png",
+      "bytes": 1288,
+      "sha256": "1d993592512431dd415f8a5dae981ba2c6cf98a2c949e706f123adc630271732"
+    },
+    {
+      "path": "references/pixel-art/images/ninja-preview-b.png",
+      "bytes": 1245,
+      "sha256": "54098ce6351e63c32524a88e772ccf9ac37871c8905d5a599ff0f4f55ab0d05e"
+    },
+    {
+      "path": "references/pixel-art/images/ninja-resources.png",
+      "bytes": 193081,
+      "sha256": "e92281bebdba3d73e4ce71b974f0385ea8b37e1b5fa9d28e937a13e393292d6a"
+    },
+    {
+      "path": "references/pixel-art/images/ninja-village.png",
+      "bytes": 401519,
+      "sha256": "06c1921470b65c6963243ea5f0dc1e7c46d572a304df9387c07307d2ad20fda9"
+    },
+    {
+      "path": "references/pixel-art/index.json",
+      "bytes": 16596,
+      "sha256": "5bdc85471d7757c92c0a045b03353161cefb97b18c67912fb59120720b4fff13"
+    },
+    {
+      "path": "references/pixel-art/preview-assets-manifest.json",
+      "bytes": 1432,
+      "sha256": "72f54f6b2f246e3b2d6965624bdaa1cdcd05ab5ea2ed80c9801617a9d304dd34"
+    },
+    {
+      "path": "references/pixel-art/projects.json",
+      "bytes": 3424,
+      "sha256": "de692a5c698df7647d70749b8647993f45b516e6b873d2fd48fc94bcadcc2966"
+    },
+    {
+      "path": "references/pixel-art/repositories.json",
+      "bytes": 231461,
+      "sha256": "64732d81a6cd4db81360f589eca0460f5f68a733c531cdc71132497ece44fc88"
+    },
+    {
+      "path": "references/pixel-art/source-evidence.json",
+      "bytes": 36222,
+      "sha256": "c53b44c4ee9044875e45abed387b1605c2c21c1db835fa9a36b1f58e680bf36b"
+    },
+    {
+      "path": "references/pixel-art/user-feedback/2026-12-03-style-preferences.json",
+      "bytes": 441,
+      "sha256": "93df74d2c1145fc537298bb0c858861abf21522c5ff2db134eae91d938e3771f"
+    },
+    {
+      "path": "registry.json",
+      "bytes": 3258,
+      "sha256": "66a6f5176483139a93fc838ea522373072e0b34517a8db77c481a116df224e27"
+    },
+    {
+      "path": "reports/2026-12-03-DESIGN-SYSTEM.md",
+      "bytes": 6568,
+      "sha256": "93fe733c909867a12c8f389a36d372e1dad992ac9c14e3b9a08fb0bb9183c481"
+    },
+    {
+      "path": "reports/2026-12-03-POMODORO.md",
+      "bytes": 7660,
+      "sha256": "ec7041e11d48ab0e3a9d5ed52157fe50cb5abb4fd0f3cdc6e541e58a6472b46c"
+    },
+    {
+      "path": "reports/2026-12-03-TOMATO-REVIEW.md",
+      "bytes": 2292,
+      "sha256": "2a48c60bb5b6199f755f0813b74d44c390836b0a5f826479118de83e31ce5638"
+    },
+    {
+      "path": "reports/2026-12-03-VISUAL-REFINEMENT.md",
+      "bytes": 1307,
+      "sha256": "06d9be316882ba21734c8d843d2d52154d7edd4d2e04eff478e4ad80f50d2983"
+    },
+    {
+      "path": "reports/COMPONENT-MATRIX.md",
+      "bytes": 3155,
+      "sha256": "25767cbd7dfe65013fac196fb394d4f31f0b32c934c4ab2d4809b8ad9dc3a7dc"
+    },
+    {
+      "path": "reports/DECISIONS.md",
+      "bytes": 3546,
+      "sha256": "a30d33a623fde2105dbd483d34f8e19c21b1afc855752044dacd6db3646608be"
+    },
+    {
+      "path": "reports/DELIVERY-STATUS.md",
+      "bytes": 1028,
+      "sha256": "9037c276ad7203cc4614ef8e59249799fefa37f5980d24db9e26a3cc1d1d2e45"
+    },
+    {
+      "path": "reports/ENVIRONMENT.md",
+      "bytes": 2814,
+      "sha256": "52dbae9de0aff7d6fce44e6f1fce556407e861a399949ae79ca3814b56357332"
+    },
+    {
+      "path": "reports/RESEARCH.md",
+      "bytes": 5493,
+      "sha256": "94ba381342f65b509c3a70a0f04b53610bb9cbd6cbe3936fda8f80bb9bed5909"
+    },
+    {
+      "path": "reports/STAGE-DELIVERY.md",
+      "bytes": 3750,
+      "sha256": "46f0ca0627388b0017f8ab908582075feac5a096db84754005af0029a395f1b8"
+    },
+    {
+      "path": "reports/TASKS.md",
+      "bytes": 3783,
+      "sha256": "5bbbb8df192fc7f3630be88651b726a559f43bc862a5a34d97af68b3d8e088ef"
+    },
+    {
+      "path": "reports/cache-dependency-lock.json",
+      "bytes": 16694,
+      "sha256": "65509493a9fde079210bd2b44c9703df8336f1f98febc289205df61ceeebbe3b"
+    },
+    {
+      "path": "reports/check-results.txt",
+      "bytes": 1984,
+      "sha256": "cd0f5360c6010c9dde56b7e64db55e2c54fb3b4b522f3d2770e60e0367b770f6"
+    },
+    {
+      "path": "reports/implementation-build.txt",
+      "bytes": 1149,
+      "sha256": "bff776b91a3567b9f9f81b678f1b02a565367087b0b011b7531cd822ece2319b"
+    },
+    {
+      "path": "reports/implementation-checks.txt",
+      "bytes": 470,
+      "sha256": "8034e7cd03d22d8e279d7258ebb79f64d7aebe06a7be254b2ed0d7b1bd393b71"
+    },
+    {
+      "path": "reports/implementation-tests.txt",
+      "bytes": 1325,
+      "sha256": "47c048e1ad2f8f487bea9636aaedde089c485936f722461ecf94741e5ca9a479"
+    },
+    {
+      "path": "reports/library-build-output.txt",
+      "bytes": 583,
+      "sha256": "494e5382b9f8e296b48187b1249f89de653ca2517d3df323df7c78cb2f358f4f"
+    },
+    {
+      "path": "reports/library-build.json",
+      "bytes": 486,
+      "sha256": "9950d8b6cc1a404a81f17132d952e6abd0bdbe1cd444d241d975f7c821455935"
+    },
+    {
+      "path": "reports/pomodoro-audit.json",
+      "bytes": 6951,
+      "sha256": "90afc3d55128f475a75296f006b318272c25b181ace877b38f8d615c587667b1"
+    },
+    {
+      "path": "reports/pomodoro-build.txt",
+      "bytes": 1918,
+      "sha256": "b71c4751e19944e93a2a08c10a590c0998e68d760e894e87ca6c6a78dbb87794"
+    },
+    {
+      "path": "reports/pomodoro-checks.txt",
+      "bytes": 991,
+      "sha256": "c5ff44a3baafc8b56812796e7d40988aa1633e6476c6cf083332639edc74f995"
+    },
+    {
+      "path": "reports/pomodoro-gallery-build.txt",
+      "bytes": 1959,
+      "sha256": "4937316b568e81c08d7806393be4d8380acb5eaa7d56b8b5bf697860df3d105e"
+    },
+    {
+      "path": "reports/pomodoro-library-build.txt",
+      "bytes": 1265,
+      "sha256": "fed607bc1110a4ba039b5d9f208a09cfae758b3c04d7a88dc708e94c2bb97340"
+    },
+    {
+      "path": "reports/pomodoro-tests.txt",
+      "bytes": 2557,
+      "sha256": "ef8af3049ce4347c525b4174b4574e96d1f5ab7daea85fb7744c2b482f50a0ac"
+    },
+    {
+      "path": "reports/preference-profile.json",
+      "bytes": 1971,
+      "sha256": "bcd1add4ac141c07e37b5c03bdbb598e74faffc6dc5d6e67ff4e318778b8eb39"
+    },
+    {
+      "path": "reports/screenshots/pomodoro-completed-desktop.jpg",
+      "bytes": 145864,
+      "sha256": "c37fe6c07011820dfe6adfcda6dd9adc178271d857c750a6b13b05eea382e984"
+    },
+    {
+      "path": "reports/screenshots/pomodoro-completed-mobile.jpg",
+      "bytes": 123188,
+      "sha256": "0d161a711d128fde115df5d779b70bc4d32a660740a0aecd53bbaf0223f13d38"
+    },
+    {
+      "path": "reports/screenshots/pomodoro-desktop.jpg",
+      "bytes": 142912,
+      "sha256": "a851565c1f3ee11e0d95b1c2aeb6ee309970177acfef5944171836c9e465094e"
+    },
+    {
+      "path": "reports/screenshots/pomodoro-mobile.jpg",
+      "bytes": 118872,
+      "sha256": "74e46faf9129e897398ba4d98579f748290816459f2909d562923dae1dec6fab"
+    },
+    {
+      "path": "reports/screenshots/pomodoro-settings-mobile.jpg",
+      "bytes": 28612,
+      "sha256": "246b12402cb6fe1f0a5ae4da49d397c8e219235dd213cac43e083c9550cbae5a"
+    },
+    {
+      "path": "reports/status.json",
+      "bytes": 4492,
+      "sha256": "9558432da7360582773af11967d9826d97d17f1f5b1794609bfc0c89ec6b707f"
+    },
+    {
+      "path": "reports/token-audit.json",
+      "bytes": 3746,
+      "sha256": "e744ee6482162ceb1e35a905b459a6870d886941b993e09e4a0f68f08f337289"
+    },
+    {
+      "path": "reports/visual-refinement-build.txt",
+      "bytes": 1149,
+      "sha256": "04316efcb84ce310568a85e4e3f20f0b2e8009c28837708f17f8e17b1b0542c9"
+    },
+    {
+      "path": "reports/visual-refinement-checks.txt",
+      "bytes": 470,
+      "sha256": "9f46b85fb6ce300970a8a7ba30a0e6c2247c08d81508ad69f9a186a752578750"
+    },
+    {
+      "path": "reports/visual-refinement-library.txt",
+      "bytes": 583,
+      "sha256": "494e5382b9f8e296b48187b1249f89de653ca2517d3df323df7c78cb2f358f4f"
+    },
+    {
+      "path": "reports/visual-refinement-tests.txt",
+      "bytes": 1327,
+      "sha256": "733c4f4af5c0f6a8b7a154dc1f44025a3df94f976b70294d2517453330c96cf7"
+    },
+    {
+      "path": "scripts/audit-pomodoro.mjs",
+      "bytes": 3874,
+      "sha256": "df4b68b68d0da0e661f26574181d5099693e042206f299798c1da48d570b32c3"
+    },
+    {
+      "path": "scripts/audit-tokens.mjs",
+      "bytes": 3821,
+      "sha256": "6bc58e647c45f6cdc717ebdccca3fa49518716788559ac642d9486f36bde0154"
+    },
+    {
+      "path": "scripts/check-library.mjs",
+      "bytes": 1353,
+      "sha256": "4937c054ef160efdde94691d0d7ad4d1b470f0052e40ec65c861c7e68ce46f1c"
+    },
+    {
+      "path": "scripts/export-pomodoro.mjs",
+      "bytes": 1685,
+      "sha256": "329694606af2a198475fd2a63d48ab5110072feeeb0cb47e46faf193482e4870"
+    },
+    {
+      "path": "scripts/export-preview.mjs",
+      "bytes": 2702,
+      "sha256": "8aab73bb40eb15bba0810ea26180b5f580be369f12efd901945a102b9365618d"
+    },
+    {
+      "path": "scripts/generate-tokens.mjs",
+      "bytes": 957,
+      "sha256": "5828fe3b4f097a0a0a49e72c097e3900ba4e655bd5fbf41a568531a26ff5e841"
+    },
+    {
+      "path": "scripts/use-workspace-deps.mjs",
+      "bytes": 1802,
+      "sha256": "f82e245ed781a42e42b7d5bc792180c00fe9a5123f17daf8cfbe061986f72858"
+    },
+    {
+      "path": "scripts/validate-data.mjs",
+      "bytes": 3166,
+      "sha256": "b273500c514e5cb56c134e69754c2ac13af186a131b7595091432c9fd0ae8a08"
+    },
+    {
+      "path": "skills/style-builder/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "skills/style-consumer/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "styles/pixel-art/CHANGELOG.md",
+      "bytes": 843,
+      "sha256": "83b1ae98aa0cdefb8138f0b5fb1a75f0078dc12b51897566d9d89f7b027fe251"
+    },
+    {
+      "path": "styles/pixel-art/DESIGN.md",
+      "bytes": 6637,
+      "sha256": "723144d5c6f3fb097a9b7f5c8694c7cf758fb49bc0177101712eb26b9a6e66ce"
+    },
+    {
+      "path": "styles/pixel-art/README.md",
+      "bytes": 567,
+      "sha256": "be0453e2d5eb415998428937926f8d74593431219ec25c3d17e7281bb4a1b120"
+    },
+    {
+      "path": "styles/pixel-art/USAGE.md",
+      "bytes": 4036,
+      "sha256": "cb081107121f742bb0ba8cb41c3a740eb5056cba4d69e26d9ba2025e46f76eb0"
+    },
+    {
+      "path": "styles/pixel-art/assets/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+      "bytes": 4412,
+      "sha256": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    {
+      "path": "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+      "bytes": 5364,
+      "sha256": "2b6e5938e5cffa0b9e183bd05f8c363e174e7ebed1a0556e2855fd1707fa2188"
+    },
+    {
+      "path": "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt",
+      "bytes": 4360,
+      "sha256": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    {
+      "path": "styles/pixel-art/assets/fonts/fusion-pixel/OFL.txt",
+      "bytes": 4418,
+      "sha256": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    {
+      "path": "styles/pixel-art/assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "bytes": 680388,
+      "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce"
+    },
+    {
+      "path": "styles/pixel-art/assets-manifest.json",
+      "bytes": 1323,
+      "sha256": "ad425124a2f95b87f5277c845afb8d9707b267f649ec773b9425bf8f8acc23d0"
+    },
+    {
+      "path": "styles/pixel-art/blocks/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "styles/pixel-art/blocks/SfTimerDisplay.vue",
+      "bytes": 1157,
+      "sha256": "f860ed104332399f11a217e95c62c26ab5936af1df6ce0dc37ad12660bd0958f"
+    },
+    {
+      "path": "styles/pixel-art/component-index.json",
+      "bytes": 5907,
+      "sha256": "1f48a28475c901f85b857408b8250dd9bf9138873c96f71f8ba551466c0050a3"
+    },
+    {
+      "path": "styles/pixel-art/components/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "styles/pixel-art/components/SfButton.vue",
+      "bytes": 685,
+      "sha256": "dd9ec1324b81e27555d0268bc66126b8c0c6183690018ee86a295361a3f72d2e"
+    },
+    {
+      "path": "styles/pixel-art/components/SfCheckbox.vue",
+      "bytes": 746,
+      "sha256": "f4a29fc233ce9afae608e994914674bb0a767a19cc5113fcab2475c992c4b2d1"
+    },
+    {
+      "path": "styles/pixel-art/components/SfDialog.vue",
+      "bytes": 2388,
+      "sha256": "235281eae1f6f1a6d787778cdb6a64b585e2b1214ab4931e4b85a9d412efc9fb"
+    },
+    {
+      "path": "styles/pixel-art/components/SfInput.vue",
+      "bytes": 1151,
+      "sha256": "0826b8af680b5ad6b0a5caf31b738e7a1834869252fb215a831fd873889f08a7"
+    },
+    {
+      "path": "styles/pixel-art/components/SfPanel.vue",
+      "bytes": 695,
+      "sha256": "8c331c7cb094b7415e1a2d912a24f3baec7b63f420eff25115633275fd6914c6"
+    },
+    {
+      "path": "styles/pixel-art/components/SfProgress.vue",
+      "bytes": 881,
+      "sha256": "20c87968b1687ef8b3f3c7adc48b4fa07da0098256b4f1da9d27d383a25d036c"
+    },
+    {
+      "path": "styles/pixel-art/components/SfSelect.vue",
+      "bytes": 1050,
+      "sha256": "6c6d7aa028d8f84416b0ea5ee09926121ef7139fa2308ae1bdbfc40dc2a3211b"
+    },
+    {
+      "path": "styles/pixel-art/components/SfTabs.vue",
+      "bytes": 1918,
+      "sha256": "91bb473263f7e5c60bd7a8ad9fa0a0d44f5adc511b0feca6002b33818b5514c0"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "bytes": 8870,
+      "sha256": "f45b8e86027c9ff6c4a552877a085562c2954193f3960c2f90f47cd48244def3"
+    },
+    {
+      "path": "styles/pixel-art/entry.ts",
+      "bytes": 72,
+      "sha256": "aec8620cfcc124a79e8269b5657dd78360c6e4f40b107c702cf2eed4dadc8e79"
+    },
+    {
+      "path": "styles/pixel-art/fonts.css",
+      "bytes": 181,
+      "sha256": "d7873bc96637de148eb1ce03fdb588a51d0e6c115f83669ab64e38aec66ce6df"
+    },
+    {
+      "path": "styles/pixel-art/index.ts",
+      "bytes": 584,
+      "sha256": "e5d39a47c2956974d579641abb7857f6d28556b18e4413ed04530447c5f12486"
+    },
+    {
+      "path": "styles/pixel-art/templates/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "styles/pixel-art/templates/pomodoro.json",
+      "bytes": 377,
+      "sha256": "2f90a8546a5440c44c5de65cd3f00ca82c68fff06aa788b0daba49dffd8cc178"
+    },
+    {
+      "path": "styles/pixel-art/tests/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "styles/pixel-art/tokens.css",
+      "bytes": 3786,
+      "sha256": "10b867ebecf947f919f8f5edeb56f3afc45c82a45f3e83d30fd8df3c78ee0ee8"
+    },
+    {
+      "path": "styles/pixel-art/tokens.json",
+      "bytes": 7971,
+      "sha256": "516255124f3c4de27ed37eed32a2743d04a72384700a5aa2d099968395638905"
+    },
+    {
+      "path": "tests/components.spec.ts",
+      "bytes": 9181,
+      "sha256": "57b713790952dcdf80b79442c6e15f6d0500f6c129b4f441ac9abe917c359ba5"
+    },
+    {
+      "path": "tests/dom-setup.ts",
+      "bytes": 950,
+      "sha256": "63c96719cc75aeb4028d346c1e5f6c9d3d17d3d43b0bea7f1b820e13d2d19d5a"
+    },
+    {
+      "path": "tests/pomodoro-model.test.mjs",
+      "bytes": 5931,
+      "sha256": "e7ed0ed9bfafcfc4a2d89f13332cf297c1a90fa9e3dcd9fdc266c79b62ebf3b3"
+    },
+    {
+      "path": "tests/pomodoro.spec.ts",
+      "bytes": 7638,
+      "sha256": "5ba3bb50cc5aa1878c820dae61bcb319ec2bda5257ce15ea5f3258159e17f4ad"
+    },
+    {
+      "path": "tests/preferences.test.mjs",
+      "bytes": 1092,
+      "sha256": "441afd736db3c1a1aa9089d4092db15fc0750204b207d1fb7e36574ec7f271b2"
+    },
+    {
+      "path": "tests/timer.test.mjs",
+      "bytes": 1769,
+      "sha256": "c29a8f1dfbeb79241a87173384659af715adf21216dc288105d15eeb9f01d3c4"
+    },
+    {
+      "path": "tomato-meadow-preview.html",
+      "bytes": 4024044,
+      "sha256": "cf4111a828e33bf7f4ea4a73d0e3f39fa3260fa51f923eeefa7d9a7844755be4"
+    },
+    {
+      "path": "vite.config.mjs",
+      "bytes": 162,
+      "sha256": "0ce0a14af2c68e10005b70ad6df9e72ca6ba717534b81aaac9baf4cef7fc7b1d"
+    },
+    {
+      "path": "vite.library.config.mjs",
+      "bytes": 293,
+      "sha256": "bc872f4b19a3aba7d1617652d139f70371d9f0ed762419f99fb631a54ccb2ef6"
+    },
+    {
+      "path": "vite.pomodoro.config.mjs",
+      "bytes": 209,
+      "sha256": "2c2df2ac03c38774fc970dfc22a22298a039d779dd80277ad0f4ebe7d7cff9f3"
+    },
+    {
+      "path": "vitest.config.mjs",
+      "bytes": 269,
+      "sha256": "71d9d881ec2b546877b27b3773b80b491dbf8b8363d3deb384af00b2de205d2a"
+    }
+  ]
+}

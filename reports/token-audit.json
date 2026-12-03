@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-03",
+  "scope": "styles/pixel-art/components.css",
+  "method": "CSS declaration audit; excludes original gallery/prototype CSS and native browser internals",
+  "eligibleDeclarations": 103,
+  "tokenizedDeclarations": 103,
+  "coverage": 1,
+  "exemptions": [
+    {
+      "line": 3,
+      "property": "font",
+      "value": "inherit",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 6,
+      "property": "background",
+      "value": "transparent",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 6,
+      "property": "box-shadow",
+      "value": "none",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 11,
+      "property": "filter",
+      "value": "none",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 15,
+      "property": "filter",
+      "value": "none",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 20,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 21,
+      "property": "margin-left",
+      "value": "auto",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 25,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 29,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 30,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 32,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 44,
+      "property": "filter",
+      "value": "none",
+      "reason": "structural zero, native inheritance or transparent paint"
+    },
+    {
+      "line": 47,
+      "property": "margin",
+      "value": "auto",
+      "reason": "structural zero, native inheritance or transparent paint"
+    }
+  ],
+  "contrasts": [
+    {
+      "pair": "body/background",
+      "foreground": "#35472f",
+      "background": "#f6f7ee",
+      "ratio": 9.29,
+      "threshold": 4.5
+    },
+    {
+      "pair": "body/surface",
+      "foreground": "#35472f",
+      "background": "#fcfae9",
+      "ratio": 9.55,
+      "threshold": 4.5
+    },
+    {
+      "pair": "muted/surface",
+      "foreground": "#687456",
+      "background": "#fcfae9",
+      "ratio": 4.74,
+      "threshold": 4.5
+    },
+    {
+      "pair": "action/meadow",
+      "foreground": "#fff6df",
+      "background": "#426240",
+      "ratio": 6.39,
+      "threshold": 4.5
+    },
+    {
+      "pair": "action/tomato",
+      "foreground": "#fff6df",
+      "background": "#b64c39",
+      "ratio": 4.78,
+      "threshold": 4.5
+    },
+    {
+      "pair": "error/surface",
+      "foreground": "#a43c30",
+      "background": "#fcfae9",
+      "ratio": 6.12,
+      "threshold": 4.5
+    },
+    {
+      "pair": "timer/surface",
+      "foreground": "#4c657b",
+      "background": "#fcfae9",
+      "ratio": 5.79,
+      "threshold": 4.5
+    },
+    {
+      "pair": "progress/track",
+      "foreground": "#577f78",
+      "background": "#e1e9e4",
+      "ratio": 3.6,
+      "threshold": 3
+    }
+  ],
+  "problems": [],
+  "notVerified": [
+    "rendering",
+    "hover/pressed appearance",
+    "font loading",
+    "responsive layout",
+    "browser dialog behavior",
+    "cross-project >=95% target"
+  ]
+}

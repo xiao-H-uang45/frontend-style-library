@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "assets": [{
+    "id": "tomato-garden-original",
+    "kind": "business-scene",
+    "path": "examples/pomodoro/TomatoGarden.vue",
+    "source": "apps/gallery/PixelScene.vue: tomato branch; original user-project artwork",
+    "author": "AI-assisted original SVG created in this user project",
+    "generationMethod": "authored SVG code; no external image generation service",
+    "rights": "original project artwork; no third-party asset dependency; project has no public redistribution license declared",
+    "thirdPartyLicenseRequired": false,
+    "modified": "unchanged geometry; fill values mapped to registered art tokens",
+    "canvas": {"width": 240, "height": 96, "format": "SVG"},
+    "pixelGrid": "integer coordinates; crispEdges; continuous responsive scenery scale, not a sprite sheet",
+    "lightDirection": "upper-left",
+    "perspective": "front-facing scenery",
+    "state": "Implemented",
+    "genericLibraryAsset": false,
+    "humanBaseline": "tomato-meadow-preview.html accepted by user on 2026-12-03",
+    "humanFinalBusinessPageAcceptance": "pending"
+  }]
+}

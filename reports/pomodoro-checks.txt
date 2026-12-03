@@ -1,0 +1,34 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.3.0-implementation.1 check
+> node scripts/validate-data.mjs && node scripts/audit-tokens.mjs
+
+{
+  "result": "passed",
+  "references": 25,
+  "sourceImages": 6,
+  "candidates": 6,
+  "implementedComponents": 9,
+  "stableComponents": 0,
+  "directionConfirmed": true,
+  "browserQA": "pending"
+}
+{
+  "tokenCoverage": 1,
+  "eligibleDeclarations": 103,
+  "contrastPairs": 8,
+  "scope": "styles/pixel-art/components.css",
+  "browserVerified": false
+}
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend-style-factory@0.3.0-implementation.1 check:pomodoro
+> node scripts/audit-pomodoro.mjs
+
+{
+  "result": "passed",
+  "eligibleDeclarations": 218,
+  "coverage": 1,
+  "reusedKinds": 9,
+  "newGenericComponents": 0
+}

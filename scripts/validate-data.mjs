@@ -1,0 +1,47 @@
+import { readFileSync, existsSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import assert from 'node:assert/strict'
+const json = p => JSON.parse(readFileSync(p, 'utf8'))
+const refs = json('references/pixel-art/index.json')
+const candidates = json('apps/gallery/candidates.json')
+const registry = json('registry.json')
+const ids = new Set()
+for (const ref of refs) {
+  for (const key of ['id','name','url','author','style','type','features','borrow','license','evidence']) assert.ok(ref[key], `${ref.id}: missing ${key}`)
+  assert.ok(!ids.has(ref.id), `Duplicate id ${ref.id}`); ids.add(ref.id)
+  assert.ok(/^https:\/\//.test(ref.url))
+  assert.ok(['source','public','blocked'].includes(ref.evidence))
+  if (ref.localPath) {
+    assert.ok(existsSync(ref.localPath), `Missing ${ref.localPath}`)
+    assert.equal(createHash('sha256').update(readFileSync(ref.localPath)).digest('hex'), ref.sha256)
+  }
+  assert.equal(ref.productionAllowed, false, 'Research previews must not auto-register as production assets')
+}
+for (const c of candidates) { assert.equal(c.palette.length, 5); for (const id of c.refs) assert.ok(ids.has(id), `Unknown reference ${id}`) }
+assert.equal(candidates.length, 6)
+const profile=json('reports/preference-profile.json')
+assert.equal(registry.styles[0].directionConfirmed, true)
+assert.equal(profile.directionConfirmed, true)
+assert.equal(profile.confirmationEvidence.quote, '按这版继续')
+assert.equal(registry.styles[0].productionReady, false)
+const index=json('styles/pixel-art/component-index.json')
+for(const component of index.components){assert.ok(existsSync(component.path));assert.ok(component.version);assert.equal(component.browserVerified,false);assert.ok(!['Verified','Stable'].includes(component.status))}
+assert.equal(registry.styles[0].components.length,index.components.length)
+const assets=json('styles/pixel-art/assets-manifest.json')
+for(const asset of assets.assets){
+  assert.ok(existsSync(asset.path)); assert.ok(asset.license)
+  assert.equal(createHash('sha256').update(readFileSync(asset.path)).digest('hex'),asset.sha256)
+  for(const license of asset.licenses) assert.ok(existsSync(license))
+  assert.equal(asset.browserVerified,false)
+}
+assert.equal(registry.styles[0].assets.length,assets.assets.length)
+const html = readFileSync('pixel-style-board.html', 'utf8')
+assert.ok(!/<script[^>]+src=/.test(html), 'Standalone export has external scripts')
+assert.ok(!/<link[^>]+rel="stylesheet"/.test(html), 'Standalone export has external CSS')
+assert.ok(!/url\(\/fonts\//.test(html), 'Standalone export has unembedded fonts')
+assert.ok(html.includes('data:font/woff2;base64,'))
+assert.ok(html.includes('THIRD PARTY NOTICES'))
+const workbench=readFileSync('component-workbench.html','utf8')
+assert.ok(workbench.includes('<meta name="style-factory-view" content="components">'))
+assert.ok(!/<script[^>]+src=/.test(workbench))
+console.log(JSON.stringify({result:'passed',references:refs.length,sourceImages:refs.filter(x=>x.imageStatus==='downloaded').length,candidates:candidates.length,implementedComponents:index.components.length,stableComponents:0,directionConfirmed:true,browserQA:'pending'},null,2))

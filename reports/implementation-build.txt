@@ -1,0 +1,26 @@
+
+> frontend-style-factory@0.2.0-implementation.1 export
+> npm run tokens && npm run build && node scripts/export-preview.mjs
+
+
+> frontend-style-factory@0.2.0-implementation.1 tokens
+> node scripts/generate-tokens.mjs
+
+Generated 61 base tokens and 1 business theme.
+
+> frontend-style-factory@0.2.0-implementation.1 build
+> vite build
+
+vite v8.1.5 building client environment for production...
+[2Ktransforming...✓ 57 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                        0.50 kB │ gzip:     0.38 kB
+dist/assets/fusion-pixel-12px-proportional-zh_hans-BHuxy5iK.woff2    680.38 kB
+dist/assets/index-DoFdY0aZ.css                                        43.95 kB │ gzip:    10.27 kB
+dist/assets/index-Blfw3iqN.js                                      2,141.94 kB │ gzip: 1,557.36 kB
+
+✓ built in 166ms
+Exported pixel-style-board.html: app, font, 6 source previews and notices embedded; no external runtime assets.
+Exported tomato-meadow-preview.html: opens the focused tomato meadow study.
+Exported component-workbench.html: opens the component and token workbench.

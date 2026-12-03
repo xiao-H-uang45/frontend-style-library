@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-03",
+  "result": "passed",
+  "styleVersion": "0.1.0-candidate.3",
+  "scope": [
+    "styles/pixel-art/components.css",
+    "examples/pomodoro/pomodoro.css",
+    "examples/pomodoro/TomatoGarden.vue"
+  ],
+  "method": "eligible CSS design declarations plus SVG fill attributes; not a claim about all repository CSS",
+  "eligibleDeclarations": 218,
+  "tokenizedDeclarations": 218,
+  "coverage": 1,
+  "components": [
+    {
+      "id": "SfButton",
+      "version": "0.1.0-candidate.2",
+      "sha256": "dd9ec1324b81e27555d0268bc66126b8c0c6183690018ee86a295361a3f72d2e"
+    },
+    {
+      "id": "SfPanel",
+      "version": "0.1.0-candidate.2",
+      "sha256": "8c331c7cb094b7415e1a2d912a24f3baec7b63f420eff25115633275fd6914c6"
+    },
+    {
+      "id": "SfInput",
+      "version": "0.1.0-candidate.2",
+      "sha256": "0826b8af680b5ad6b0a5caf31b738e7a1834869252fb215a831fd873889f08a7"
+    },
+    {
+      "id": "SfCheckbox",
+      "version": "0.1.0-candidate.2",
+      "sha256": "f4a29fc233ce9afae608e994914674bb0a767a19cc5113fcab2475c992c4b2d1"
+    },
+    {
+      "id": "SfSelect",
+      "version": "0.1.0-candidate.2",
+      "sha256": "6c6d7aa028d8f84416b0ea5ee09926121ef7139fa2308ae1bdbfc40dc2a3211b"
+    },
+    {
+      "id": "SfProgress",
+      "version": "0.1.0-candidate.2",
+      "sha256": "20c87968b1687ef8b3f3c7adc48b4fa07da0098256b4f1da9d27d383a25d036c"
+    },
+    {
+      "id": "SfTabs",
+      "version": "0.1.0-candidate.2",
+      "sha256": "91bb473263f7e5c60bd7a8ad9fa0a0d44f5adc511b0feca6002b33818b5514c0"
+    },
+    {
+      "id": "SfDialog",
+      "version": "0.1.0-candidate.2",
+      "sha256": "235281eae1f6f1a6d787778cdb6a64b585e2b1214ab4931e4b85a9d412efc9fb"
+    },
+    {
+      "id": "SfTimerDisplay",
+      "version": "0.1.0-candidate.3",
+      "sha256": "f860ed104332399f11a217e95c62c26ab5936af1df6ce0dc37ad12660bd0958f"
+    }
+  ],
+  "reuse": {
+    "denominator": "nine existing generic component kinds applicable to this Pomodoro requirement set",
+    "applicable": 9,
+    "reused": 9,
+    "ratio": 1,
+    "newGenericComponents": 0,
+    "businessOnly": [
+      "TomatoGarden",
+      "App",
+      "usePomodoro",
+      "core/model.mjs"
+    ],
+    "secondProjectReuseVerified": false
+  },
+  "exemptions": [
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 3,
+      "property": "font",
+      "value": "inherit",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 6,
+      "property": "background",
+      "value": "transparent",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 6,
+      "property": "box-shadow",
+      "value": "none",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 11,
+      "property": "filter",
+      "value": "none",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 15,
+      "property": "filter",
+      "value": "none",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 20,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 21,
+      "property": "margin-left",
+      "value": "auto",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 25,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 29,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 30,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 32,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 44,
+      "property": "filter",
+      "value": "none",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "styles/pixel-art/components.css",
+      "line": 47,
+      "property": "margin",
+      "value": "auto",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "examples/pomodoro/pomodoro.css",
+      "line": 1,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "examples/pomodoro/pomodoro.css",
+      "line": 3,
+      "property": "margin",
+      "value": "0 auto",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "examples/pomodoro/pomodoro.css",
+      "line": 4,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "examples/pomodoro/pomodoro.css",
+      "line": 19,
+      "property": "padding-bottom",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "examples/pomodoro/pomodoro.css",
+      "line": 25,
+      "property": "padding",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "examples/pomodoro/pomodoro.css",
+      "line": 37,
+      "property": "padding",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "examples/pomodoro/pomodoro.css",
+      "line": 41,
+      "property": "padding",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    },
+    {
+      "path": "examples/pomodoro/pomodoro.css",
+      "line": 45,
+      "property": "margin",
+      "value": "0",
+      "reason": "structural zero, inheritance or transparent paint"
+    }
+  ],
+  "structuralExemptions": [
+    "CSS widths, min-height, grid tracks, aspect ratio and responsive breakpoint (48rem from DESIGN.md)",
+    "SVG viewBox and path geometry retained from approved original artwork",
+    "seven-day bar width encodes measured focus seconds, not a design constant",
+    "font-face resource declaration is an authorized font asset, not application styling"
+  ],
+  "limitations": [
+    "no global cross-project Token coverage claim",
+    "no full TypeScript check",
+    "human final business-page acceptance pending"
+  ]
+}

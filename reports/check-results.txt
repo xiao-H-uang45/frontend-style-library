@@ -1,0 +1,35 @@
+2026-12-02 · actual observed command results
+
+npm run export
+Vite 8.1.5: 26 modules transformed; build success. JS 2,110.19 kB (gzip 1,547.44 kB). Warning: chunk exceeds 500 kB due to inlined reference previews.
+Standalone export completed.
+
+npm run check
+passed: 25 reference records; 6 source images; 6 candidates; 0 production components; 0 production assets; browserQA=blocked.
+
+npm test
+3 tests; 3 passed; 0 failed; 0 skipped.
+- corrupted or unavailable browser storage does not lose access to the board
+- only known candidates and rating values are restored
+- rating and exporting cannot silently approve the production direction
+
+npm run dev
+Failed: listen EPERM 127.0.0.1:4173. HTTP readiness status 000.
+Browser file navigation rejected by URL security policy. No local gallery screenshots, responsive checks, or interaction tests passed.
+
+External research browser: Ninja Adventure official page observed; page asset bundling downloaded 8 images, of which 6 are meaningful preview records and 2 are section headings. Original UI GIF retained; static first-frame preview produced.
+
+2026-12-03 tomato revision
+npm run export: passed; 30 modules; JS 2,116.60 kB; expected large-inline-assets warning.
+npm run check: passed; 25 references; 6 images; 6 candidates; 0 production assets.
+npm test: 3/3 passed.
+Focused export: tomato entry meta, embedded script/font and unchanged approval gate checked.
+Browser visual/interaction verification: not run; previous environment limitation remains unverified.
+
+2026-12-03 design-system implementation
+10 Node + 15 Vue/jsdom tests passed.
+61 base tokens, 1 business theme; component CSS audit 118/118 eligible declarations.
+6 text contrast pairs passed numeric threshold.
+Gallery/standalone export and independent Vue-only library build/SSR checks passed.
+Native browser and cross-project verification remain pending.
+Latest logs: implementation-build.txt, implementation-checks.txt, implementation-tests.txt, library-build-output.txt.

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "meadow",
+    "code": "A",
+    "name": "16-bit 治愈田园",
+    "subtitle": "把专注，种成一座小花园。",
+    "label": "FOCUS MEADOW",
+    "scene": "meadow",
+    "palette": [
+      "#edf3e7",
+      "#fffef5",
+      "#3b5e42",
+      "#c9774f",
+      "#a5c18c"
+    ],
+    "density": "适中",
+    "game": "中",
+    "art": "草地、木屋、植物；场景和操作区分层",
+    "shape": "木色描边、阶梯角、轻微硬阴影",
+    "use": "日常专注、习惯养成、成长看板",
+    "strength": "温和、有陪伴感，能容纳轻量成长反馈",
+    "limit": "素材需要统一，避免浅色文字对比不足",
+    "refs": [
+      "REF-08",
+      "REF-09",
+      "REF-10"
+    ],
+    "recommended": true
+  },
+  {
+    "id": "minimal",
+    "code": "B",
+    "name": "现代轻像素",
+    "subtitle": "清晰的工具，适量的游戏感。",
+    "label": "FOCUS STUDIO",
+    "scene": "minimal",
+    "palette": [
+      "#f0f3f9",
+      "#ffffff",
+      "#202b43",
+      "#5964d8",
+      "#c4c9f0"
+    ],
+    "density": "适中偏高",
+    "game": "低",
+    "art": "少量像素图标与桌面插画，留白充足",
+    "shape": "细直角描边、像素切角、平面容器",
+    "use": "学习任务管理器、数据面板、长期使用的效率工具",
+    "strength": "中文阅读清楚，最容易跨业务复用",
+    "limit": "复古氛围较轻，对喜欢完整游戏世界的人可能不足",
+    "refs": [
+      "REF-02",
+      "REF-03",
+      "REF-06"
+    ],
+    "recommended": true
+  },
+  {
+    "id": "rpg",
+    "code": "C",
+    "name": "RPG 冒险",
+    "subtitle": "每一次专注，推进一段冒险。",
+    "label": "FOCUS QUEST",
+    "scene": "rpg",
+    "palette": [
+      "#192738",
+      "#f5e8c7",
+      "#e5b55b",
+      "#664c39",
+      "#76a6a0"
+    ],
+    "density": "较高",
+    "game": "高",
+    "art": "地图、城堡、任务卷轴和资源栏",
+    "shape": "双层金色描边、厚重面板、物品格",
+    "use": "技能树、任务成长、RPG 学习管理",
+    "strength": "目标与奖励直观，易建立成长叙事",
+    "limit": "状态信息较多，需要控制装饰占比",
+    "refs": [
+      "REF-10",
+      "REF-14"
+    ],
+    "recommended": false
+  },
+  {
+    "id": "gameboy",
+    "code": "D",
+    "name": "Game Boy 掌机",
+    "subtitle": "四种颜色，一个专注目标。",
+    "label": "POCKET FOCUS",
+    "scene": "gameboy",
+    "palette": [
+      "#c3d092",
+      "#e0e8ad",
+      "#34452b",
+      "#68794c",
+      "#9cac6c"
+    ],
+    "density": "低",
+    "game": "中",
+    "art": "四级绿、点阵纹理、抽象田野",
+    "shape": "掌机屏幕框、硬边按钮、大号计时",
+    "use": "轻量番茄钟、单任务、移动小工具",
+    "strength": "风格识别度强，画面克制",
+    "limit": "状态色表达受限，复杂图表需额外编码",
+    "refs": [
+      "REF-01",
+      "REF-11"
+    ],
+    "recommended": false
+  },
+  {
+    "id": "arcade",
+    "code": "E",
+    "name": "8-bit 复古街机",
+    "subtitle": "PRESS START. 进入专注关卡。",
+    "label": "FOCUS ARCADE",
+    "scene": "arcade",
+    "palette": [
+      "#13152b",
+      "#22223e",
+      "#faf5dc",
+      "#f2c44b",
+      "#ee6b61"
+    ],
+    "density": "适中",
+    "game": "高",
+    "art": "星空、像素小飞船、关卡与分数",
+    "shape": "高对比粗描边、方形按钮、分段进度",
+    "use": "短时挑战、活动页、游戏化打卡",
+    "strength": "辨识度高，开始与完成反馈鲜明",
+    "limit": "高刺激配色长时间使用可能疲劳",
+    "refs": [
+      "REF-01",
+      "REF-02"
+    ],
+    "recommended": false
+  },
+  {
+    "id": "cyber",
+    "code": "F",
+    "name": "赛博朋克像素",
+    "subtitle": "夜色、霓虹与一段安静的心流。",
+    "label": "NIGHT SHIFT",
+    "scene": "cyber",
+    "palette": [
+      "#111424",
+      "#1b2037",
+      "#d3e5ee",
+      "#5bcdd3",
+      "#e37ca8"
+    ],
+    "density": "适中偏高",
+    "game": "中",
+    "art": "夜间城市、窗光、细网格和低亮度霓虹",
+    "shape": "细线面板、不对称切角、少量发光",
+    "use": "夜间专注、开发者面板、音乐工具",
+    "strength": "氛围突出，可用亮色标记当前行动",
+    "limit": "霓虹不能用于所有文字；动态故障效果应关闭",
+    "refs": [
+      "REF-15",
+      "REF-16"
+    ],
+    "recommended": false
+  }
+]

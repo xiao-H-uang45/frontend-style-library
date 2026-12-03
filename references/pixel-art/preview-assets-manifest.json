@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "scope": "research-gallery-only",
+  "productionRegistration": false,
+  "assets": [
+    {
+      "id": "FONT-FUSION-12",
+      "origin": "existing-workspace-copy",
+      "upstream": "https://github.com/TakWolf/fusion-pixel-font",
+      "author": "TakWolf and upstream font authors",
+      "license": "OFL-1.1",
+      "licenseFiles": [
+        "public/fonts/fusion-pixel/OFL.txt",
+        "public/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+        "public/fonts/fusion-pixel/LICENSES/galmuri.txt",
+        "public/fonts/fusion-pixel/LICENSES/cubic-11.txt"
+      ],
+      "localPath": "public/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce",
+      "version": "unknown; exact bytes hashed",
+      "state": "Implemented",
+      "runtimeVerified": false
+    },
+    {
+      "id": "ORIGINAL-PROTOTYPE-SCENES",
+      "origin": "coding-agent-authored SVG/CSS",
+      "localPath": "apps/gallery/PixelScene.vue",
+      "state": "Implemented",
+      "runtimeVerified": false,
+      "notes": "Six original low-cost UI scenes, not imagegen output; not registered reusable assets."
+    }
+  ],
+  "referencePreviews": "references/pixel-art/image-index.json",
+  "excludedProductionSources": [
+    "Sprout Lands UI",
+    "Behance works",
+    "Dribbble works",
+    "Lospec example art",
+    "Commercial product artwork"
+  ]
+}

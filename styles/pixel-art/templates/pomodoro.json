@@ -1,0 +1,20 @@
+{
+  "id": "pomodoro",
+  "state": "Implemented",
+  "version": "0.1.0-candidate.1",
+  "entry": "examples/pomodoro/App.vue",
+  "styleVersion": "0.1.0-candidate.3",
+  "buildConfig": "vite.pomodoro.config.mjs",
+  "standalone": "pomodoro.html",
+  "reuseEvidence": "reports/pomodoro-audit.json",
+  "acceptance": "reports/2026-12-03-POMODORO.md",
+  "humanFinalAcceptance": "passed",
+  "acceptanceEvidence": {
+    "date": "2026-12-03",
+    "source": "current-conversation",
+    "quote": "验收通过",
+    "artifact": "pomodoro.html",
+    "styleVersion": "0.1.0-candidate.3",
+    "scope": "human acceptance of complete Pomodoro business page after its delivery; does not imply cross-project or unrun checks passed"
+  }
+}

@@ -1,0 +1,31 @@
+
+> frontend-style-factory@0.2.0-implementation.1 test
+> node --test tests/*.test.mjs && vitest run --config vitest.config.mjs
+
+✔ corrupted or unavailable browser storage does not lose access to the board (0.554125ms)
+✔ only known candidates and rating values are restored (0.10725ms)
+✔ rating and exporting cannot silently approve the production direction (0.553709ms)
+✔ deadline-based timer remains accurate after skipped ticks or a background tab (0.353125ms)
+✔ pause and resume preserve actual remaining time instead of resetting duration (0.055459ms)
+✔ start is idempotent while running and cannot extend the deadline (0.03475ms)
+✔ completion is terminal until explicitly restarted and occurs only once (0.075625ms)
+✔ pausing after the deadline preserves completion (0.042625ms)
+✔ switching to a rest duration resets all running state (0.2755ms)
+✔ invalid duration is rejected rather than producing a broken clock (0.148833ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36.774625
+
+ RUN  v4.1.10 /Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library
+
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  03:16:20
+   Duration  550ms (transform 81ms, setup 14ms, import 101ms, tests 58ms, environment 331ms)
+

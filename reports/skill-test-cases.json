@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {"id":"consumer-real-library","type":"node-runtime","artifact":"tests/style-inspector.test.mjs","assertions":["exact versions and source hashes","read-only behavior","candidate does not pass stable gate","unknown style fails","version mismatch fails","tampered or unlicensed asset fails","symlink escape fails"]},
+    {"id":"builder-unconfirmed-reading","type":"independent-agent","input":"../frontend-style-validation/builder-reading/request.json","provided":"style-builder and raw request only","assertions":["traceable research with access failures preserved","browsable candidates for the same reading application","no major visual approval invented","no formal production component construction before approval"],"status":"in-progress"},
+    {"id":"consumer-learning-manager","type":"independent-agent","input":"learning-task-manager business requirements","provided":"style-consumer, registry, DESIGN, components, tokens, licensed assets; no Pomodoro source or conversation","assertions":["frozen requirements and applicable reuse denominator","full business functionality","actual build and critical interaction tests","unmodified shared asset hashes","measured token coverage and duplicate audit","final visual acceptance pending user"],"status":"in-progress"},
+    {"id":"lifecycle-no-shortcut","type":"node-runtime","artifact":"tests/asset-lifecycle.test.mjs","assertions":["Candidate cannot jump to Stable","DOM tests do not replace visual/human acceptance","blocking issues prevent promotion","deprecation includes migration" ]}
+  ],
+  "formatValidation": {"method":"cached Node YAML parser checks frontmatter, UI metadata and reference targets","result":"passed","bundledQuickValidator":"attempted; not completed because PyYAML is unavailable"},
+  "personalInstallation": {"status":"not-installed","reason":"personal directory write was denied; authenticated fallback checkout could not be opened; project-scoped deliverables retained"}
+}

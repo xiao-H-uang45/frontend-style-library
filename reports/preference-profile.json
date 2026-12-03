@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "direction-confirmed",
+  "directionConfirmed": true,
+  "confirmedStyle": "meadow",
+  "likedFeatures": [
+    "buttons with square pixel corner cutouts"
+  ],
+  "dislikedFeatures": [],
+  "density": null,
+  "gamification": null,
+  "bodyReadability": "本轮假设使用系统中文正文；待确认",
+  "aiSuggestion": [
+    "meadow",
+    "minimal"
+  ],
+  "confirmationEvidence": {
+    "date": "2026-12-03",
+    "source": "current-conversation",
+    "quote": "按这版继续",
+    "approvedPrototype": "tomato-meadow-preview.html",
+    "approvedDirection": "治愈田园 + 番茄业务主题",
+    "scope": "主视觉方向确认；不代表组件运行、视觉回归或最终产品验收"
+  },
+  "preferredStyle": "meadow",
+  "ratings": {
+    "gameboy": "不喜欢",
+    "arcade": "一般",
+    "cyber": "喜欢",
+    "rpg": "喜欢",
+    "meadow": "喜欢",
+    "minimal": "一般"
+  },
+  "userNotes": "主题可以由番茄这个元素主导",
+  "sourceLibraryFileId": "libfile_c927c44b52948191a8916c12a6a8685b",
+  "sourceLocalPath": "references/pixel-art/user-feedback/2026-12-03-style-preferences.json",
+  "recordedAt": "2026-12-02T18:48:14.093Z",
+  "businessTheme": "tomato",
+  "designRefinements": {
+    "source": "current-conversation",
+    "buttonCorners": "four orthogonal square pixel cutouts",
+    "timerColor": "independent slate blue",
+    "progressColor": "independent muted teal",
+    "principle": "visual harmony takes priority over forcing all controls into the business theme"
+  },
+  "visualAcceptance": {
+    "date": "2026-12-03",
+    "source": "current-conversation",
+    "quote": "验收通过",
+    "styleVersion": "0.1.0-candidate.2",
+    "artifacts": [
+      "component-workbench.html",
+      "tomato-meadow-preview.html"
+    ],
+    "scope": "user visual acceptance of pixel-corner buttons and independent timer/progress colors; does not assert automated browser, viewport, or native dialog verification"
+  }
+}

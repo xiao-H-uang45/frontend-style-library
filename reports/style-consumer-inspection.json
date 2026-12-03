@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "root": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library",
+  "style": {
+    "id": "pixel-art",
+    "version": "0.1.0-candidate.3",
+    "status": "Candidate",
+    "productionReady": false,
+    "validation": {
+      "componentDomTests": "passed",
+      "pomodoroBusinessTests": "passed",
+      "humanPomodoroAccepted": true,
+      "browser": "scoped Pomodoro desktop/mobile checks passed",
+      "limitations": [
+        "full TypeScript check not run",
+        "complete keyboard focus cycle pending",
+        "cross-project consumer validation not yet complete"
+      ],
+      "report": "reports/2026-12-03-POMODORO.md"
+    },
+    "acceptance": {
+      "date": "2026-12-03",
+      "quote": "验收通过",
+      "styleVersion": "0.1.0-candidate.3",
+      "artifact": "pomodoro.html",
+      "scope": "complete Pomodoro business-page visual acceptance; no Stable promotion"
+    }
+  },
+  "design": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/DESIGN.md",
+  "usage": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/USAGE.md",
+  "tokens": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/tokens.json",
+  "componentIndex": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/component-index.json",
+  "entry": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/index.ts",
+  "css": [
+    "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/tokens.css",
+    "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/components.css",
+    "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/fonts.css"
+  ],
+  "components": [
+    {
+      "id": "SfButton",
+      "name": "Button",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfButton.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html",
+      "absolutePath": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/components/SfButton.vue",
+      "sha256": "dd9ec1324b81e27555d0268bc66126b8c0c6183690018ee86a295361a3f72d2e"
+    },
+    {
+      "id": "SfPanel",
+      "name": "Panel",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfPanel.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html",
+      "absolutePath": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/components/SfPanel.vue",
+      "sha256": "8c331c7cb094b7415e1a2d912a24f3baec7b63f420eff25115633275fd6914c6"
+    },
+    {
+      "id": "SfInput",
+      "name": "Input",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfInput.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html",
+      "absolutePath": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/components/SfInput.vue",
+      "sha256": "0826b8af680b5ad6b0a5caf31b738e7a1834869252fb215a831fd873889f08a7"
+    },
+    {
+      "id": "SfCheckbox",
+      "name": "Checkbox",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfCheckbox.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html",
+      "absolutePath": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/components/SfCheckbox.vue",
+      "sha256": "f4a29fc233ce9afae608e994914674bb0a767a19cc5113fcab2475c992c4b2d1"
+    },
+    {
+      "id": "SfSelect",
+      "name": "Select",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfSelect.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html",
+      "absolutePath": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/components/SfSelect.vue",
+      "sha256": "6c6d7aa028d8f84416b0ea5ee09926121ef7139fa2308ae1bdbfc40dc2a3211b"
+    },
+    {
+      "id": "SfProgress",
+      "name": "Progress",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfProgress.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html",
+      "absolutePath": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/components/SfProgress.vue",
+      "sha256": "20c87968b1687ef8b3f3c7adc48b4fa07da0098256b4f1da9d27d383a25d036c"
+    },
+    {
+      "id": "SfTabs",
+      "name": "Tabs",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfTabs.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [
+        "SfButton"
+      ],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html",
+      "absolutePath": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/components/SfTabs.vue",
+      "sha256": "91bb473263f7e5c60bd7a8ad9fa0a0d44f5adc511b0feca6002b33818b5514c0"
+    },
+    {
+      "id": "SfDialog",
+      "name": "Dialog",
+      "layer": "components",
+      "version": "0.1.0-candidate.2",
+      "status": "Implemented",
+      "path": "styles/pixel-art/components/SfDialog.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [
+        "SfButton"
+      ],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html",
+      "absolutePath": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/components/SfDialog.vue",
+      "sha256": "235281eae1f6f1a6d787778cdb6a64b585e2b1214ab4931e4b85a9d412efc9fb"
+    },
+    {
+      "id": "SfTimerDisplay",
+      "name": "TimerDisplay",
+      "layer": "blocks",
+      "version": "0.1.0-candidate.3",
+      "status": "Implemented",
+      "path": "styles/pixel-art/blocks/SfTimerDisplay.vue",
+      "source": "workspace-authored; no third-party pixel component code copied",
+      "reuseStrategy": "自主实现（原生控件 / Vue）",
+      "dependencies": [
+        "SfButton"
+      ],
+      "evidence": {
+        "source": "implemented",
+        "domTests": "passed",
+        "browser": "pending"
+      },
+      "browserVerified": false,
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "component-workbench.html",
+      "absolutePath": "/Users/lomzxz/Documents/ChatGPT/github项目集/frontend-style-library/styles/pixel-art/blocks/SfTimerDisplay.vue",
+      "sha256": "f860ed104332399f11a217e95c62c26ab5936af1df6ce0dc37ad12660bd0958f"
+    }
+  ],
+  "assets": [
+    {
+      "id": "fusion-pixel-12-zh-hans",
+      "kind": "font",
+      "path": "styles/pixel-art/assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "author": "TakWolf and upstream font authors",
+      "source": "https://github.com/TakWolf/fusion-pixel-font",
+      "license": "OFL-1.1",
+      "licenses": [
+        "styles/pixel-art/assets/fonts/fusion-pixel/OFL.txt",
+        "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+        "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+        "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt"
+      ],
+      "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce",
+      "version": "unknown upstream build; exact bytes hashed",
+      "state": "Implemented",
+      "browserVerified": false,
+      "nativePixelSize": 12,
+      "usage": "short headings and numerals; system font for body",
+      "commercialUse": "per included OFL text",
+      "redistribution": "with original notices and applicable OFL conditions",
+      "modified": false
+    }
+  ],
+  "scope": "read-only index, path, hash and version validation; not browser or suitability verification"
+}

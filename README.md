@@ -1,0 +1,47 @@
+# Frontend Style Factory
+
+个人前端风格资产流水线。工程版本 0.3.0-implementation.1；首个风格 Meadow Pixel Art 为 0.1.0-candidate.3。
+
+2026-12-03 用户已确认田园番茄方向及按钮/配色基线。完整番茄业务模板已实现，复用九类组件；22 项 Node、24 项 DOM 测试及独立构建通过。已用真实浏览器验证计时、刷新、一次完成记账、原生弹窗与桌面/移动布局。最终业务视觉验收、独立第二项目和 Skill 封装仍待完成。
+
+## 最新审美反馈 · 2026-12-03
+
+用户已在对话明确回复“按这版继续”。确认记录见 reports/preference-profile.json，本轮工程交付见 reports/2026-12-03-VISUAL-REFINEMENT.md。
+
+## 本轮审阅
+
+打开 component-workbench.html 查看参数、状态、主题、交互、调用片段及 Tokens。tomato-meadow-preview.html 保留已确认的业务样板，pixel-style-board.html 保留原始风格候选。页面、字体和参考图已内联。
+本轮已实际启动并检查本地番茄应用。使用 `npm run dev:pomodoro` 打开打印的成功地址，或打开自包含 `pomodoro.html`。完整交付与限制见 reports/2026-12-03-POMODORO.md。
+
+查看 reports/2026-12-03-VISUAL-REFINEMENT.md 获取当前阶段结论。reports/STAGE-DELIVERY.md 是首轮历史记录。
+
+## 运行
+
+```sh
+npm install
+npm run dev
+npm run build
+npm run export
+npm run check
+npm test
+npm run build:library
+npm run check:library
+npm run dev:pomodoro
+npm run export:pomodoro
+npm run check:pomodoro
+```
+
+当前环境无法访问 npm。可执行 `node scripts/use-workspace-deps.mjs` 校验并链接同一工作区已有的确切依赖版本，不修改来源项目，也不把链接放进交付包。缓存模式未能产生可迁移 lockfile；新机器首次联网后仍需安装验证，不使用 npm ci。
+
+## 资产边界
+
+- references/pixel-art：来源、授权与研究资料，不是可分发生产素材。
+- apps/gallery：审美对比与研究浏览原型，不是正式番茄钟产品。
+- styles/pixel-art：规范、Tokens、候选组件、用法、许可与索引。当前无 Verified / Stable 资产。
+- examples/pomodoro：独立番茄业务页面、纯函数模型、存储及原创场景；不注册业务逻辑为通用组件。
+- reports：任务状态、技术决策、阶段证据、风险与问题。
+- skills：Phase 08 预留，尚未封装或安装 Skill。
+
+来源状态分为公开资料、源码、实际运行、AI 推断、待验证。GitHub 最后 push 时间仅是维护线索，不代表发布质量。
+
+组件工作台仅作为 V1 独立预览的有限替代；Storybook 尚未集成，DOM 测试与源码审计不代替浏览器或人工视觉验收。

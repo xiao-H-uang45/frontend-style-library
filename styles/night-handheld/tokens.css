@@ -47,4 +47,10 @@
   --nh-screen-padding: clamp(12px, 3vw, 20px);
   --nh-shell-shadow: 3px 4px 0 #b6b5cb;
   --nh-screen-shadow: inset 0 0 0 2px #dbbad3;
+  --nh-page: #f1f2e9;
+  --nh-page-divider: #d2d7c9;
+  --nh-page-header-padding: 24px clamp(16px, 3vw, 40px);
+  --nh-border-fine: 1px;
+  --nh-night-scene-edge: #504560;
+  --nh-action-shadow: 3px 3px 0 #c9b2d7;
 }

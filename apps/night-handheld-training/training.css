@@ -1,0 +1,195 @@
+body {
+  margin: 0;
+}
+
+.training-page {
+  display: grid;
+  justify-content: center;
+  align-content: start;
+  min-block-size: 100dvh;
+  padding: var(--nh-space-5) var(--nh-space-2);
+  background: var(--nh-milestone-bg);
+}
+
+.training-page > .nh-frame {
+  inline-size: min(100%, 36rem);
+}
+
+.training-screen {
+  display: grid;
+  gap: var(--nh-space-3);
+}
+
+.training-screen :is(h1, h2, p, ul) {
+  margin: 0;
+}
+
+.training-screen h1 {
+  font-size: var(--nh-title);
+  line-height: var(--nh-line);
+}
+
+.training-screen h2 {
+  font-size: var(--nh-text);
+}
+
+.training-date,
+.training-note {
+  color: var(--nh-muted);
+}
+
+.training-scene {
+  position: relative;
+  overflow: hidden;
+  min-block-size: calc(var(--nh-target) * 2);
+  border: var(--nh-border-strong) solid var(--nh-bezel);
+  background: var(--nh-night-bg);
+  pointer-events: none;
+}
+
+.training-scene > span {
+  position: absolute;
+  display: block;
+}
+
+.scene-moon {
+  inset-block-start: 14%;
+  inset-inline-end: 15%;
+  inline-size: var(--nh-space-5);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--nh-night-moon);
+}
+
+.training-scene .scene-star {
+  color: var(--nh-night-star);
+  font-size: var(--nh-small);
+}
+
+.scene-star-left {
+  inset-block-start: 15%;
+  inset-inline-start: 18%;
+}
+
+.scene-star-right {
+  inset-block-start: 25%;
+  inset-inline-end: 34%;
+}
+
+.scene-hills {
+  inset: 32% 0 0;
+  background: var(--nh-night-hills);
+  clip-path: polygon(0 70%, 13% 26%, 20% 32%, 38% 67%, 56% 35%, 71% 60%, 86% 27%, 100% 52%, 100% 100%, 0 100%);
+}
+
+.scene-track {
+  inset-block-end: 0;
+  inset-inline-start: 9%;
+  inline-size: 80%;
+  block-size: 36%;
+  background: var(--nh-night-building);
+  border-block: var(--nh-border-strong) solid var(--nh-night-roof);
+  clip-path: polygon(27% 0, 69% 0, 100% 100%, 0 100%);
+}
+
+.scene-track::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  border-block-start: var(--nh-border-strong) dashed var(--nh-night-window);
+  content: "";
+}
+
+.training-progress .sf-progress__heading {
+  font-weight: 700;
+}
+
+.training-form,
+.training-fields {
+  display: grid;
+  gap: var(--nh-space-2);
+}
+
+.training-fields {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.training-page .sf-field {
+  display: grid;
+  align-content: start;
+  gap: var(--nh-space-1);
+  min-inline-size: 0;
+}
+
+.training-page :is(.sf-select, .sf-input) {
+  inline-size: 100%;
+  min-block-size: var(--nh-target);
+  padding-inline: var(--nh-space-1);
+  border: var(--nh-border-strong) solid var(--nh-progress-edge);
+  border-radius: 0;
+  background: var(--nh-paper);
+  color: var(--nh-ink);
+  font: inherit;
+}
+
+.training-page .sf-input::placeholder {
+  color: var(--nh-muted);
+}
+
+.training-page .sf-select-chevron {
+  display: none;
+}
+
+.training-page :is(.sf-input, .sf-select)[aria-invalid="true"] {
+  border-color: var(--nh-focus);
+}
+
+.training-page :is(.sf-error, .storage-error) {
+  color: var(--nh-focus);
+}
+
+.training-status:not(:has(.nh-milestone)) {
+  position: absolute;
+}
+
+.training-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.training-log {
+  padding-block-start: var(--nh-space-1);
+  border-block-start: var(--nh-border-strong) solid var(--nh-progress-track);
+}
+
+.training-log ul {
+  display: grid;
+  gap: var(--nh-space-1);
+  list-style: none;
+  padding: 0;
+}
+
+.training-log li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--nh-space-1);
+}
+
+.training-log li span:last-child {
+  white-space: nowrap;
+}
+
+@media (max-width: 30rem) {
+  .training-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--nh-space-2);
+  }
+
+  .training-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

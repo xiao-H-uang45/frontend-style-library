@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "business": "晚间运动训练记录",
+  "requirements": [
+    "从当天的训练计划中选择项目并录入完成分钟数",
+    "单条记录只接受 1–180 的整数分钟，拒绝未选项目、空值、非数字、小数、零和超出范围",
+    "显示累计分钟和 30 分钟的每日目标，达到或超过目标时显示里程碑",
+    "显示今日记录与空状态，刷新保留记录，按本地日期隔离每日累计"
+  ],
+  "criticalInteractions": [
+    "select-training",
+    "add-duration",
+    "reject-invalid",
+    "reject-zero",
+    "reject-out-of-range",
+    "update-daily-progress",
+    "show-goal-milestone",
+    "restore-on-reload"
+  ],
+  "style": {
+    "id": "night-handheld",
+    "version": "0.1.0-implemented.2",
+    "path": "styles/night-handheld",
+    "status": "Implemented",
+    "acceptanceScope": "D+C 静态样板方向，组件化跨业务验收待验证",
+    "frozenVersion": "0.1.0-implemented.1",
+    "versionChange": "实现期间风格增加了页面 Tokens；已冻结的组件接口、组件版本、分母和交互保持一致。"
+  },
+  "componentNeeds": [
+    {
+      "need": "掌机画框",
+      "componentId": "NightHandheldFrame",
+      "componentVersion": "0.1.0-implemented.1",
+      "reason": "复用夜读掌机的机身、屏框和装饰插槽"
+    },
+    {
+      "need": "达标提示",
+      "componentId": "NightMilestone",
+      "componentVersion": "0.1.0-implemented.1",
+      "reason": "复用淡紫里程碑，应用决定是否达到目标"
+    },
+    {
+      "need": "记录按钮",
+      "componentId": "SfButton",
+      "componentVersion": "0.1.0-candidate.5",
+      "reason": "复用原生按钮语义与掌机主题按钮样式"
+    },
+    {
+      "need": "目标进度",
+      "componentId": "SfProgress",
+      "componentVersion": "0.1.0-candidate.2",
+      "reason": "复用进度语义与掌机主题进度样式"
+    },
+    {
+      "need": "训练项目选择",
+      "componentId": "SfSelect",
+      "componentVersion": "0.1.0-candidate.4",
+      "reason": "复用原生选择行为以及错误和禁用接口，沿用掌机色与间距"
+    },
+    {
+      "need": "整数分钟输入",
+      "componentId": "SfInput",
+      "componentVersion": "0.1.0-candidate.4",
+      "reason": "复用文本输入和错误提示接口，保留非法原始值供业务校验"
+    }
+  ],
+  "applicableExistingKinds": [
+    "NightHandheldFrame",
+    "NightMilestone",
+    "SfButton",
+    "SfProgress",
+    "SfSelect",
+    "SfInput"
+  ],
+  "businessOnly": [
+    "当日计划与训练表单编排",
+    "训练时间校验、汇总和存储",
+    "今日训练记录列表",
+    "原创 CSS 夜间跑道"
+  ],
+  "missingCapabilities": [
+    {
+      "need": "掌机原生表单视觉",
+      "reason": "夜读掌机仅为按钮与进度提供主题样式，项目选择和分钟输入仍可复用通用组件，本页仅补表单主题适配"
+    }
+  ],
+  "metrics": {
+    "minimumReuse": 0.8,
+    "minimumTokenCoverage": 0.95,
+    "maximumDuplicateImplementations": 0,
+    "minInteractionPassRate": 1,
+    "maximumUnlicensedAssets": 0
+  }
+}

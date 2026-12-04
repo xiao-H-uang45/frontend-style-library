@@ -43,67 +43,83 @@ function saveReading() {
 </script>
 
 <template>
-  <main class="sf-theme-night-handheld reading-review">
-    <header>
-      <h1>夜读掌机</h1>
-      <p>《月光邮局》阅读记录。可试着记录页码，刷新后恢复初始数据。</p>
-    </header>
-
-    <NightHandheldFrame label="夜读掌机">
-      <template #marking><span>READING POCKET COLOR</span><span>● ON</span></template>
-      <div class="screen-heading"><b>夜读存档</b><span>本周 4 天</span></div>
-      <div class="reading-scene" aria-hidden="true">
-        <span class="stars">·　✦　　　·　　✧</span>
-        <span class="moon"></span>
-        <div class="hills"></div>
-        <span class="post-office"><i></i><i></i></span>
-      </div>
-      <header class="book">
-        <p>林间 · 小说</p>
-        <h2>月光邮局</h2>
+  <div class="sf-theme-night-handheld review-page">
+    <header class="review-header"><strong>读档</strong></header>
+    <main class="reading-review">
+      <header>
+        <h1>夜读掌机</h1>
+        <p class="subtitle">彩屏掌机 × 夜读冒险</p>
+        <p>《月光邮局》阅读记录。可以试着把进度记到 140 页，刷新后恢复初始数据。</p>
       </header>
-      <SfProgress :label="`${currentPage} / ${totalPages} 页`" :value="currentPage" :max="totalPages" />
-      <p class="today">今日已读 <b>{{ dailyPages }}</b> 页</p>
-      <div ref="recordAction" class="record-action">
-        <SfButton v-if="!editing" type="button" @click="openEditor">＋ 记录阅读</SfButton>
-        <form v-else @submit.prevent="saveReading">
-          <label for="reading-page">本次读到第几页？</label>
-          <input id="reading-page" ref="field" v-model="draft" type="text" inputmode="numeric">
-          <div class="form-actions">
-            <SfButton type="submit">保存记录</SfButton>
-            <SfButton variant="secondary" @click="closeEditor">取消</SfButton>
-          </div>
-        </form>
-      </div>
-      <p v-if="notice" class="notice" role="status">{{ notice }}</p>
-      <NightMilestone v-if="currentPage * 2 >= totalPages" title="半程纪念" description="已读过全书的一半" />
-      <template #footer>
-        <span>READ / SAVE</span>
-        <span class="controls"><i></i><i></i><i></i></span>
-      </template>
-    </NightHandheldFrame>
-  </main>
+
+      <NightHandheldFrame label="夜读掌机">
+        <template #marking><span>READING POCKET COLOR</span><span>● ON</span></template>
+        <div class="screen-heading"><b>夜读存档</b><span>本周 4 天</span></div>
+        <div class="reading-scene" aria-hidden="true">
+          <span class="stars">·　✦　　　·　　✧</span>
+          <span class="moon"></span>
+          <div class="hills"></div>
+          <span class="post-office"><i></i><i></i></span>
+        </div>
+        <header class="book">
+          <p>林间 · 小说</p>
+          <h2>月光邮局</h2>
+        </header>
+        <SfProgress :label="`${currentPage} / ${totalPages} 页`" :value="currentPage" :max="totalPages" />
+        <p class="today">今日已读 <b>{{ dailyPages }}</b> 页</p>
+        <div ref="recordAction" class="record-action">
+          <SfButton v-if="!editing" type="button" @click="openEditor">＋ 记录阅读</SfButton>
+          <form v-else @submit.prevent="saveReading">
+            <label for="reading-page">本次读到第几页？</label>
+            <input id="reading-page" ref="field" v-model="draft" type="text" inputmode="numeric">
+            <div class="form-actions">
+              <SfButton type="submit">保存记录</SfButton>
+              <SfButton variant="secondary" @click="closeEditor">取消</SfButton>
+            </div>
+          </form>
+        </div>
+        <p v-if="notice" class="notice" role="status">{{ notice }}</p>
+        <NightMilestone v-if="currentPage * 2 >= totalPages" title="半程纪念" description="已读过全书的一半" />
+        <template #footer>
+          <span>READ / SAVE</span>
+          <span class="controls"><i></i><i></i><i></i></span>
+        </template>
+      </NightHandheldFrame>
+    </main>
+  </div>
 </template>
 
 <style scoped>
+.review-page {
+  min-block-size: 100vh;
+  background: var(--nh-page);
+  color: var(--nh-ink);
+  font-family: var(--nh-font);
+}
+.review-header {
+  box-sizing: border-box;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding: var(--nh-page-header-padding);
+  border-bottom: var(--nh-border-fine) solid var(--nh-page-divider);
+  font-size: var(--nh-text);
+  line-height: var(--nh-line);
+}
 .reading-review {
   display: grid;
   grid-template-columns: minmax(0, 320px) minmax(0, 470px);
   justify-content: center;
   align-items: start;
-  min-block-size: 100vh;
   box-sizing: border-box;
   gap: clamp(28px, 7vw, 100px);
-  padding: clamp(24px, 7vw, 96px) var(--nh-space-4);
-  background: #f1f2e9;
-  color: var(--nh-ink);
-  font-family: var(--nh-font);
+  padding: clamp(30px, 6vw, 78px) var(--nh-space-4);
 }
-.reading-review > header { align-self: center; }
+.reading-review > header { padding-top: clamp(0px, 5vw, 80px); }
 h1 { font-size: clamp(29px, 5vw, 50px); margin: 0; }
 .reading-review > header p { line-height: var(--nh-line); color: var(--nh-muted); }
+.reading-review > header .subtitle { color: var(--nh-action); font-weight: 700; }
 .screen-heading { display: flex; justify-content: space-between; border-bottom: var(--nh-border-strong) solid var(--nh-progress-edge); padding-bottom: var(--nh-space-1); }
-.reading-scene { position: relative; overflow: hidden; block-size: 102px; background: var(--nh-night-bg); margin-block: var(--nh-space-2) var(--nh-space-4); }
+.reading-scene { position: relative; overflow: hidden; block-size: 102px; background: var(--nh-night-bg); border-block: var(--nh-border-fine) solid var(--nh-night-scene-edge); box-sizing: border-box; margin-block: var(--nh-space-2) var(--nh-space-4); }
 .stars { position: absolute; inset: 12px auto auto 22px; color: var(--nh-night-star); font-size: var(--nh-symbol); }
 .moon { position: absolute; inset: 23px 49px auto auto; inline-size: 25px; block-size: 25px; background: var(--nh-night-moon); box-shadow: 5px -4px 0 var(--nh-night-bg); }
 .hills { position: absolute; inset: auto 0 0; block-size: 55px; background: var(--nh-night-hills); clip-path: polygon(0 65%,18% 65%,18% 35%,32% 35%,32% 65%,50% 65%,50% 5%,63% 5%,63% 40%,78% 40%,78% 65%,100% 65%,100% 100%,0 100%); }
@@ -114,6 +130,7 @@ h1 { font-size: clamp(29px, 5vw, 50px); margin: 0; }
 .book h2 { font-size: var(--nh-title); margin: 0 0 var(--nh-space-2); }
 .record-action { margin: var(--nh-space-3) 0 var(--nh-space-4); }
 .record-action :deep(button) { inline-size: 100%; }
+.record-action :deep(.sf-button[data-variant="primary"]) { box-shadow: var(--nh-action-shadow); }
 .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nh-space-1); }
 form input { display: block; inline-size: 100%; min-block-size: var(--nh-target); margin: var(--nh-space-1) 0; border: var(--nh-border-strong) solid var(--nh-progress-edge); padding: var(--nh-space-1); color: var(--nh-ink); font: inherit; }
 .notice { margin: 0 0 var(--nh-space-2); }
@@ -123,5 +140,6 @@ form input { display: block; inline-size: 100%; min-block-size: var(--nh-target)
 .controls i:last-child { background: var(--nh-night-roof); }
 @media (max-width: 720px) {
   .reading-review { grid-template-columns: minmax(0, 470px); }
+  .reading-review > header { padding-top: 0; }
 }
 </style>

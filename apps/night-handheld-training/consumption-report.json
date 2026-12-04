@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "business": "晚间运动训练记录",
+  "consumedStyle": {
+    "id": "night-handheld",
+    "version": "0.1.0-implemented.2",
+    "status": "Implemented"
+  },
+  "plan": "apps/night-handheld-training/consumption-plan.json",
+  "components": [
+    {
+      "id": "NightHandheldFrame",
+      "version": "0.1.0-implemented.1",
+      "sourcePath": "styles/night-handheld/components/NightHandheldFrame.vue",
+      "consumedPath": "styles/night-handheld/components/NightHandheldFrame.vue",
+      "consumer": "apps/night-handheld-training/TrainingApp.vue",
+      "sha256": "39116f2c1eb40c7a2473d9e307e54c8597d2c174e7d2cbbfaab0cf24495603d3"
+    },
+    {
+      "id": "NightMilestone",
+      "version": "0.1.0-implemented.1",
+      "sourcePath": "styles/night-handheld/components/NightMilestone.vue",
+      "consumedPath": "styles/night-handheld/components/NightMilestone.vue",
+      "consumer": "apps/night-handheld-training/TrainingApp.vue",
+      "sha256": "9048e7a5c0a8a97b0d9fbd43b68e8cd56456e1ae4bf5342db810f0715b0364e5"
+    },
+    {
+      "id": "SfButton",
+      "version": "0.1.0-candidate.5",
+      "sourcePath": "styles/pixel-art/components/SfButton.vue",
+      "consumedPath": "styles/pixel-art/components/SfButton.vue",
+      "consumer": "apps/night-handheld-training/TrainingApp.vue",
+      "sha256": "8112cd4a96e2363927ded0f85df597d35cc20026e8a831a60515a6b0584e4d29"
+    },
+    {
+      "id": "SfProgress",
+      "version": "0.1.0-candidate.2",
+      "sourcePath": "styles/pixel-art/components/SfProgress.vue",
+      "consumedPath": "styles/pixel-art/components/SfProgress.vue",
+      "consumer": "apps/night-handheld-training/TrainingApp.vue",
+      "sha256": "20c87968b1687ef8b3f3c7adc48b4fa07da0098256b4f1da9d27d383a25d036c"
+    },
+    {
+      "id": "SfSelect",
+      "version": "0.1.0-candidate.4",
+      "sourcePath": "styles/pixel-art/components/SfSelect.vue",
+      "consumedPath": "styles/pixel-art/components/SfSelect.vue",
+      "consumer": "apps/night-handheld-training/TrainingApp.vue",
+      "sha256": "6c6d7aa028d8f84416b0ea5ee09926121ef7139fa2308ae1bdbfc40dc2a3211b"
+    },
+    {
+      "id": "SfInput",
+      "version": "0.1.0-candidate.4",
+      "sourcePath": "styles/pixel-art/components/SfInput.vue",
+      "consumedPath": "styles/pixel-art/components/SfInput.vue",
+      "consumer": "apps/night-handheld-training/TrainingApp.vue",
+      "sha256": "0826b8af680b5ad6b0a5caf31b738e7a1834869252fb215a831fd873889f08a7"
+    }
+  ],
+  "copiedStyleFiles": [],
+  "importedStyleFiles": [
+    {
+      "path": "styles/night-handheld/entry.ts",
+      "sha256": "aec8620cfcc124a79e8269b5657dd78360c6e4f40b107c702cf2eed4dadc8e79"
+    },
+    {
+      "path": "styles/night-handheld/tokens.css",
+      "sha256": "86d089ebbe1350f7ba35873afbf2c208261e28c1782e6f8abbfb4536a292d0c1"
+    },
+    {
+      "path": "styles/night-handheld/components.css",
+      "sha256": "a112c00a8ace9a3828f9a36ef1fc3c5f356493898b391a1adec349c768fc23ab"
+    }
+  ],
+  "reuse": {
+    "denominatorScope": "冻结时已有且适用的组件种类，其中夜读掌机主题组件 2 种，通用控件 4 种。",
+    "applicable": 6,
+    "reused": 6,
+    "ratio": 1
+  },
+  "tokenAudit": {
+    "files": [
+      "apps/night-handheld-training/training.css"
+    ],
+    "scope": "原创 CSS 的颜色、字体、字号、字重、行高、视觉间距、最小触控高度、边框、轮廓、阴影、动效和 SVG 外观声明，按声明计数。",
+    "eligible": 33,
+    "tokenized": 32,
+    "coverage": 0.9696969696969697,
+    "literalValues": [
+      {
+        "property": "font-weight",
+        "value": "700",
+        "usage": "进度标题字重，现有主题无字重 Token"
+      }
+    ],
+    "exemptions": [
+      "零值复位和控件直角",
+      "字体继承",
+      "网格列比例、断点、窗口高度和掌机最大宽度",
+      "夜景原创 CSS 形状路径、圆形几何与相对布局比例",
+      "屏幕阅读器专用的 1px 剪裁区域"
+    ]
+  },
+  "duplicateImplementations": [],
+  "assets": [
+    {
+      "path": "apps/night-handheld-training/training.css",
+      "source": "应用原创 CSS 夜间跑道",
+      "license": "仓库原创，无第三方授权依赖",
+      "evidence": ".training-scene 与 .scene-* 规则"
+    },
+    {
+      "path": "styles/night-handheld/tokens.css",
+      "source": "系统默认字体栈",
+      "license": "由操作系统提供，无嵌入或再分发字体文件",
+      "evidence": "styles/night-handheld/assets-manifest.json"
+    }
+  ],
+  "unlicensedAssets": 0,
+  "interactions": [
+    {
+      "id": "select-training",
+      "status": "passed",
+      "method": "browser",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测",
+      "detail": "通过原生计划下拉框选择训练并提交，390px 宽时长中文选项可用。"
+    },
+    {
+      "id": "add-duration",
+      "status": "passed",
+      "method": "browser",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测",
+      "detail": "先记录 12 分钟，再记录 18 分钟，两条记录分别出现。"
+    },
+    {
+      "id": "reject-invalid",
+      "status": "passed",
+      "method": "browser",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测",
+      "detail": "未选项目和输入 abc 触发字段无效状态且进度仍为 0；补充 jsdom 拒绝空值、小数。"
+    },
+    {
+      "id": "reject-zero",
+      "status": "passed",
+      "method": "browser",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测",
+      "detail": "输入 0 触发字段无效状态且进度仍为 0。"
+    },
+    {
+      "id": "reject-out-of-range",
+      "status": "passed",
+      "method": "browser",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测",
+      "detail": "输入 181 触发字段无效状态且进度仍为 0；补充 jsdom 拒绝负数。"
+    },
+    {
+      "id": "update-daily-progress",
+      "status": "passed",
+      "method": "browser",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测",
+      "detail": "提交后进度依次为 12/30 和 30/30；jsdom 验证超过目标时保留实际分钟并限制进度条上界。"
+    },
+    {
+      "id": "show-goal-milestone",
+      "status": "passed",
+      "method": "browser",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测",
+      "detail": "达到 30 分钟后显示「达成今日训练目标」。"
+    },
+    {
+      "id": "restore-on-reload",
+      "status": "passed",
+      "method": "browser",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测",
+      "detail": "浏览器实际刷新后保留两条训练记录、进度和里程碑。"
+    }
+  ],
+  "interactionSummary": {
+    "passed": 8,
+    "total": 8,
+    "rate": 1
+  },
+  "verification": [
+    {
+      "kind": "build",
+      "status": "passed",
+      "evidence": "node_modules/.bin/vite build --config apps/night-handheld-training/vite.config.mjs"
+    },
+    {
+      "kind": "typecheck",
+      "status": "passed",
+      "evidence": "npm run typecheck"
+    },
+    {
+      "kind": "business-logic",
+      "status": "passed",
+      "evidence": "apps/night-handheld-training/training.test.mjs",
+      "tests": 4
+    },
+    {
+      "kind": "dom",
+      "status": "passed",
+      "evidence": "apps/night-handheld-training/training-app.test.ts",
+      "tests": 8
+    },
+    {
+      "kind": "browser",
+      "status": "passed",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测"
+    }
+  ],
+  "visual": {
+    "screenshots": [],
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "status": "passed",
+        "state": "空状态",
+        "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "status": "passed",
+        "state": "已完成 30 分钟、显示里程碑",
+        "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测"
+      }
+    ],
+    "checks": [
+      {
+        "id": "overflow-and-44px-button",
+        "method": "browser",
+        "status": "passed",
+        "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测"
+      },
+      {
+        "id": "long-chinese-option",
+        "method": "browser",
+        "status": "passed",
+        "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测"
+      },
+      {
+        "id": "empty-and-error-states",
+        "method": "browser",
+        "status": "passed",
+        "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 独立训练业务实测"
+      },
+      {
+        "id": "disabled-placeholder",
+        "method": "dom",
+        "status": "passed",
+        "evidence": "apps/night-handheld-training/training-app.test.ts"
+      },
+      {
+        "id": "programmatic-invalid-focus",
+        "method": "dom",
+        "status": "passed",
+        "evidence": "apps/night-handheld-training/training-app.test.ts"
+      },
+      {
+        "id": "keyboard-focus-ring",
+        "method": "browser",
+        "status": "not-run"
+      },
+      {
+        "id": "reduced-motion",
+        "method": "static-code",
+        "status": "passed",
+        "evidence": "应用与导入主题无动画或过渡声明"
+      },
+      {
+        "id": "reduced-motion-emulation",
+        "method": "browser",
+        "status": "not-run"
+      }
+    ],
+    "issues": [],
+    "humanAcceptance": "pending"
+  },
+  "businessOnly": [
+    "当日计划与训练表单编排",
+    "训练时间校验、汇总和存储",
+    "今日训练记录列表",
+    "原创 CSS 夜间跑道"
+  ],
+  "returnCandidates": [
+    {
+      "status": "candidate",
+      "need": "夜读掌机表单视觉",
+      "evidence": "应用用主题 Tokens 适配 SfInput 和 SfSelect，通用组件入口维持原样。"
+    },
+    {
+      "status": "candidate",
+      "need": "SfInput 原生输入模式",
+      "evidence": "现有接口未将 inputmode 转发给内部 input。支持后可为分钟输入请求移动数字键盘。"
+    }
+  ],
+  "limitations": [
+    "组件化业务的人工作品视觉验收待确认；风格的方向确认适用于既有 D+C 静态样板。",
+    "浏览器截图用于当场检查，未保存为证据文件。",
+    "日期隔离、损坏数据与存储失败路径通过自动化测试；实时跨午夜和浏览器的数字键盘未实测。",
+    "训练记录保存在当前浏览器和站点源的 localStorage，换设备或清除站点存储时记录不随行。"
+  ]
+}

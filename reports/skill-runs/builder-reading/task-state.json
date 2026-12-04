@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "updated": "2026-12-05",
   "status": "Draft",
-  "phase": "componentized-sample-review",
+  "phase": "cross-business-visual-review",
   "goal": "以同一阅读记录业务比较明显不同的 Game Boy 复古方向",
   "inputs": {
     "request": "request.json",
@@ -88,7 +88,7 @@
     {
       "id": "engineering",
       "goal": "确认后建设正式风格资产",
-      "status": "first-business-implemented",
+      "status": "independent-reuse-browser-smoke-passed",
       "tasks": [
         "canonical Tokens 与规范",
         "正式组件与状态",
@@ -98,16 +98,18 @@
         "styles/night-handheld/DESIGN.md",
         "styles/night-handheld/tokens.json",
         "styles/night-handheld/index.ts",
-        "apps/night-handheld-review/index.html"
+        "apps/night-handheld-review/index.html",
+        "apps/night-handheld-training/index.html"
       ],
       "passCondition": "依赖主视觉确认及执行授权",
       "evidence": [
         "reports/BROWSER-REVIEW.md: D＋C 合成样板",
-        "reports/BROWSER-REVIEW.md: Vue 组件化样板"
+        "reports/BROWSER-REVIEW.md: Vue 组件化样板",
+        "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md"
       ],
       "unresolved": [
-        "组件化版人工视觉核对",
-        "第二业务独立验证和正式发行"
+        "两个业务的组件化页面人工视觉验收",
+        "正式发行"
       ]
     }
   ],
@@ -129,7 +131,8 @@
     "styles/night-handheld/DESIGN.md",
     "styles/night-handheld/tokens.json",
     "styles/night-handheld/index.ts",
-    "apps/night-handheld-review/index.html"
+    "apps/night-handheld-review/index.html",
+    "apps/night-handheld-training/index.html"
   ],
   "prototypeVersion": "0.2.0"
 }

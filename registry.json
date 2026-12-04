@@ -155,7 +155,7 @@
     {
       "id": "night-handheld",
       "status": "Implemented",
-      "version": "0.1.0-implemented.1",
+      "version": "0.1.0-implemented.2",
       "directionConfirmed": true,
       "productionReady": false,
       "path": "styles/night-handheld",
@@ -183,7 +183,10 @@
         "path": "reports/skill-runs/builder-reading/examples/reading-candidates/handheld-night.html"
       },
       "validation": {
-        "crossProject": "pending"
+        "crossProject": "independent-implementation-and-browser-smoke-passed",
+        "readingBaseline": "scoped-browser-comparison-passed",
+        "humanComponentVisualAcceptance": "pending",
+        "report": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md"
       }
     }
   ],

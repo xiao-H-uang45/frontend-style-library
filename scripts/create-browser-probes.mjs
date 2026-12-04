@@ -11,6 +11,8 @@ const observer = `<script>
   output.setAttribute('aria-label', 'Browser QA observations')
   document.body.append(output)
   const trace = []
+  const originalTitle = document.title
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
   function observe(event) {
     const active = document.activeElement
     const modal = document.querySelector('dialog:modal')
@@ -19,9 +21,14 @@ const observer = `<script>
     trace.push({event, tag: active?.tagName, id: active?.id,
       label: active?.getAttribute('aria-label'), text: active?.textContent?.slice(0, 25),
       documentFocused: document.hasFocus(), insideModal: !!modal?.contains(active), modal: !!modal,
-      reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      reducedMotion: motion.matches,
       transitionDuration: style?.transitionDuration,
       motionToken: style?.getPropertyValue('--sf-motion-fast').trim() ?? null})
+    if (style) {
+      const pseudoDuration = getComputedStyle(button, '::after').transitionDuration
+      document.title = originalTitle + ' | QA reduce=' + motion.matches
+        + ' button=' + style.transitionDuration + ' pseudo=' + pseudoDuration
+    }
     output.textContent = JSON.stringify(trace.slice(-32), null, 2)
   }
   for (const name of ['focusin', 'focusout', 'keydown']) {
@@ -33,7 +40,8 @@ const observer = `<script>
   }
   window.addEventListener('blur', () => observe('window-blur'))
   window.addEventListener('focus', () => observe('window-focus'))
-  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => observe('motion-change'))
+  window.addEventListener('load', () => observe('ready'))
+  motion.addEventListener('change', () => observe('motion-change'))
   observe('loaded')
 })()
 </script>`

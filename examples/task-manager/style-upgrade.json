@@ -1,56 +1,50 @@
 {
-  "from": "0.1.0-candidate.4",
-  "to": "0.1.0-candidate.5",
-  "reason": "P09 strict type coverage; published type-only SfButton patch; no design/token value changes",
-  "previousUpgrade": "style-upgrade.candidate4.json",
-  "previousProvidedAssets": "provided-assets.candidate4.json",
-  "previousSourceCommit": "1683abb",
-  "beforeSourceCopies": "../../reports/p09-typecheck/vendor-candidate4",
+  "from": "0.1.0-candidate.5",
+  "to": "0.1.0-candidate.6",
+  "reason": "P09 consumes P05 dialog keyboard boundary correction",
+  "previousUpgrade": "style-upgrade.candidate5.json",
+  "previousProvidedAssets": "provided-assets.candidate5.json",
+  "previousSourceCommit": "98e4e88",
   "changes": [
     {
       "path": "style-library/registry.json",
-      "before": "bda3974ad5a62203e0f7224b95ce605bd37f01669401eda97926f1baa6d9fc61",
-      "after": "2bba5dbdd61c371d380733483eff92f3b73703ea92d0ee1d51993e5349150ea2"
+      "before": "2bba5dbdd61c371d380733483eff92f3b73703ea92d0ee1d51993e5349150ea2",
+      "after": "f27dc2445068d6a479781b629d634062f92c8d92304c01af0a95eaeebbd7637a"
     },
     {
       "path": "style-library/styles/pixel-art/CHANGELOG.md",
-      "before": "1aaef3a81b08fc67e96e4ac07b437cede80d746f4919ee1457db41a5b64db41e",
-      "after": "669c53104263665d08b86ea3860b46ac8d815922d617f6b598abb06cc81d40e4"
+      "before": "669c53104263665d08b86ea3860b46ac8d815922d617f6b598abb06cc81d40e4",
+      "after": "44f2f269dcb91150bd7e59903e5aebf5c1b282aeea74e828ccbe0d7fab327bb0"
     },
     {
       "path": "style-library/styles/pixel-art/DESIGN.md",
-      "before": "07cc82e87d1a4266cea308587ad246ab1f5350ebadd1e97d9787da8a787fb997",
-      "after": "d4659c530f618f5ea09aed465d05c087300d67901f2a3f13d3a75d0e611a9df5"
+      "before": "d4659c530f618f5ea09aed465d05c087300d67901f2a3f13d3a75d0e611a9df5",
+      "after": "8529cea0607e729eecc75ba9e6c4267d440f55fe0fbc7ba0d46d1b027c281dd3"
     },
     {
       "path": "style-library/styles/pixel-art/USAGE.md",
-      "before": "93e9fa8e1d7fab235c30e09ad52bf0ced2552416d8054df6d506d59b3517eae4",
-      "after": "acb04897e23a0f5d48f3e68cfd41e1a09cc78c0473a31155bbb53060376d6bd8"
+      "before": "acb04897e23a0f5d48f3e68cfd41e1a09cc78c0473a31155bbb53060376d6bd8",
+      "after": "55674c3027623b8b7bd953572cda68d8bf01c48f4afa14fe22a7d2be535b42c2"
     },
     {
       "path": "style-library/styles/pixel-art/assets-manifest.json",
-      "before": "f382450caead7c46606e7e11ae1b02b76de8f5b8817f4acf9fa5edef0cf63da6",
-      "after": "f3f37a1d4b78850d3771867bd112b26e725210c06c81c1b29808215a663e9c5e"
+      "before": "f3f37a1d4b78850d3771867bd112b26e725210c06c81c1b29808215a663e9c5e",
+      "after": "d713ed46e23b5a9458f9cbc3e59a81977306ec0a0a97db4f07b853548e5355f9"
     },
     {
       "path": "style-library/styles/pixel-art/component-index.json",
-      "before": "9c9495dd2ecc3439fe8deca8740197e42d90a4485aafcb50f3f7dddfd70875a7",
-      "after": "2f11e5d80171088128e70a34d0070ce788b6a92ccac5240e04187554748f1ec1"
+      "before": "2f11e5d80171088128e70a34d0070ce788b6a92ccac5240e04187554748f1ec1",
+      "after": "40d0570b29c51cdafebb07102893b7c9b55b36e12669435fdea5d1c4c439a588"
     },
     {
-      "path": "style-library/styles/pixel-art/components/SfButton.vue",
-      "before": "dd9ec1324b81e27555d0268bc66126b8c0c6183690018ee86a295361a3f72d2e",
-      "after": "8112cd4a96e2363927ded0f85df597d35cc20026e8a831a60515a6b0584e4d29"
-    },
-    {
-      "path": "style-library/styles/pixel-art/templates/pomodoro.json",
-      "before": "4e9cb36774cef7d281aa3b6c1096b9704083e30c4b20bb503b9dd7b3762c22fe",
-      "after": "65a0b61dee5141d63460817f3a26e6500aa6ff80f6d0e3c8ac7f3646b1fd71c2"
+      "path": "style-library/styles/pixel-art/components/SfDialog.vue",
+      "before": "235281eae1f6f1a6d787778cdb6a64b585e2b1214ab4931e4b85a9d412efc9fb",
+      "after": "00e91643df04455b19d772079f00833e4b43aa286fa044faa86ffb4dcaa23b20"
     },
     {
       "path": "style-library/styles/pixel-art/tokens.json",
-      "before": "003f67a0cd7acce23ed22ac308cf47c94699ea86d6abf1cb81323a60d4af3561",
-      "after": "2f9957d1a942fd7308fb7627fd8228fc489a88234f64c905566381def614a65e"
+      "before": "2f9957d1a942fd7308fb7627fd8228fc489a88234f64c905566381def614a65e",
+      "after": "2f7172846aa61e56c5084ebf69a05dacf40d4c239e8253bb01a2f970b69fa5dd"
     }
   ]
 }

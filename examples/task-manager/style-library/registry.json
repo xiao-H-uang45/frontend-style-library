@@ -6,7 +6,7 @@
     {
       "id": "pixel-art",
       "status": "Candidate",
-      "version": "0.1.0-candidate.5",
+      "version": "0.1.0-candidate.6",
       "directionConfirmed": true,
       "productionReady": false,
       "path": "styles/pixel-art",
@@ -56,7 +56,7 @@
         {
           "id": "SfDialog",
           "path": "styles/pixel-art/components/SfDialog.vue",
-          "version": "0.1.0-candidate.2",
+          "version": "0.1.0-candidate.6",
           "status": "Implemented"
         },
         {

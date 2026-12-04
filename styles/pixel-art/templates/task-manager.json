@@ -3,7 +3,7 @@
   "state": "Implemented",
   "version": "0.1.0-candidate.1",
   "entry": "examples/task-manager/src/App.vue",
-  "styleVersion": "0.1.0-candidate.5",
+  "styleVersion": "0.1.0-candidate.6",
   "standalone": "task-manager.html",
   "consumptionReport": "examples/task-manager/consumption-report.json",
   "reuseEvidence": "reports/independent-consumer-audit.json",
@@ -21,5 +21,6 @@
   "releaseReadiness": "usable candidate; not Stable",
   "engineeringVersion": "1.0.1-typecheck.1",
   "compatibleTypeUpgrade": "reports/2026-12-03-P09-STRICT-TYPES.md",
-  "currentArtifactSha256": "544701a71e91ba1f849bd3c62e00ffd2c31b468c4b1388f4de5fbe68c9c68096"
+  "currentArtifactSha256": "3f35ddbc1a7846a9bd02b03783dedd00290167aa24fa511d1ecc04d050a45000",
+  "currentKeyboardEvidence": "reports/2026-12-04-P05-P09-DIALOG-MOTION.md"
 }

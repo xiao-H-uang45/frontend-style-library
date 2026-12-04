@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "styleId": "pixel-art",
   "variant": "meadow",
-  "version": "0.1.0-candidate.5",
+  "version": "0.1.0-candidate.6",
   "productionReady": false,
   "components": [
     {
@@ -144,7 +144,7 @@
       "id": "SfDialog",
       "name": "Dialog",
       "layer": "components",
-      "version": "0.1.0-candidate.2",
+      "version": "0.1.0-candidate.6",
       "status": "Implemented",
       "path": "styles/pixel-art/components/SfDialog.vue",
       "source": "workspace-authored; no third-party pixel component code copied",

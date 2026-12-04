@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "business": "学习任务管理器：学习小径",
+  "requirements": [
+    "默认空数据；新增、编辑、完成/恢复和删除任务",
+    "任务包含标题、课程、优先级、可选到期日期",
+    "关键词、课程、状态、到期范围组合筛选与清除",
+    "全量完成进度、待完成/今日到期/逾期统计和课程进度",
+    "本地保存与异常提示",
+    "长中文、空列表、输入错误、桌面与移动布局"
+  ],
+  "criticalInteractions": [
+    {
+      "id": "empty",
+      "description": "默认空列表与新增入口"
+    },
+    {
+      "id": "create",
+      "description": "新增有效任务并保存"
+    },
+    {
+      "id": "validate",
+      "description": "空白/过长标题、课程、无效日期错误；不提交"
+    },
+    {
+      "id": "edit",
+      "description": "编辑任务；取消不修改"
+    },
+    {
+      "id": "complete",
+      "description": "完成与恢复更新进度"
+    },
+    {
+      "id": "delete",
+      "description": "删除确认/取消"
+    },
+    {
+      "id": "keyword",
+      "description": "按标题或课程关键词筛选"
+    },
+    {
+      "id": "course",
+      "description": "课程筛选"
+    },
+    {
+      "id": "status",
+      "description": "待完成/已完成筛选"
+    },
+    {
+      "id": "due",
+      "description": "今日、逾期、未来7天、无日期筛选"
+    },
+    {
+      "id": "combine",
+      "description": "组合筛选、重置、无结果"
+    },
+    {
+      "id": "persist",
+      "description": "刷新恢复；损坏或不可用存储提示"
+    },
+    {
+      "id": "long",
+      "description": "长中文数据安全显示"
+    },
+    {
+      "id": "keyboard",
+      "description": "原生对话框 Escape、焦点与键盘操作"
+    },
+    {
+      "id": "responsive",
+      "description": "桌面/移动、减少动效"
+    }
+  ],
+  "style": {
+    "id": "pixel-art",
+    "variant": "meadow",
+    "version": "0.1.0-candidate.5",
+    "path": "style-library/styles/pixel-art",
+    "status": "Candidate",
+    "acceptanceScope": "沿用用户已确认 meadow；本任务页面最终视觉验收待完成；不提升 Stable"
+  },
+  "componentNeeds": [
+    {
+      "need": "操作",
+      "componentId": "SfButton",
+      "componentVersion": "0.1.0-candidate.2",
+      "reason": "新增、保存、编辑、删除、重置"
+    },
+    {
+      "need": "内容分区",
+      "componentId": "SfPanel",
+      "componentVersion": "0.1.0-candidate.2",
+      "reason": "任务、总体进度、课程统计"
+    },
+    {
+      "need": "文本及日期字符串输入",
+      "componentId": "SfInput",
+      "componentVersion": "0.1.0-candidate.4",
+      "reason": "标题、课程、搜索、ISO日期；复用错误接口"
+    },
+    {
+      "need": "任务完成状态",
+      "componentId": "SfCheckbox",
+      "componentVersion": "0.1.0-candidate.2",
+      "reason": "完成/恢复"
+    },
+    {
+      "need": "枚举选择",
+      "componentId": "SfSelect",
+      "componentVersion": "0.1.0-candidate.4",
+      "reason": "课程、状态、到期和优先级"
+    },
+    {
+      "need": "完成进度",
+      "componentId": "SfProgress",
+      "componentVersion": "0.1.0-candidate.2",
+      "reason": "全量与课程进度"
+    },
+    {
+      "need": "任务编辑及删除确认",
+      "componentId": "SfDialog",
+      "componentVersion": "0.1.0-candidate.2",
+      "reason": "原生 dialog 和关闭/焦点接口"
+    }
+  ],
+  "applicableExistingKinds": [
+    "SfButton",
+    "SfPanel",
+    "SfInput",
+    "SfCheckbox",
+    "SfSelect",
+    "SfProgress",
+    "SfDialog"
+  ],
+  "businessOnly": [
+    "任务模型、验证、CRUD、本地保存",
+    "组合筛选/排序/日期语义",
+    "统计、课程汇总与任务条目布局",
+    "操作结果播报"
+  ],
+  "missingCapabilities": [
+    {
+      "id": "date-input",
+      "reason": "SfInput type 仅支持 text/email/password/search；本次复用文本输入验证 YYYY-MM-DD；原生日期选择器需另行 Candidate"
+    },
+    {
+      "id": "status-tag",
+      "reason": "无通用状态标签；业务元数据用文本标注，不重写控件"
+    }
+  ],
+  "excludedComponents": [
+    {
+      "id": "SfTabs",
+      "reason": "状态已由枚举筛选提供，无独立 Tab panel"
+    },
+    {
+      "id": "SfTimerDisplay",
+      "reason": "无计时需求"
+    }
+  ],
+  "validationBoundary": "本实现执行单元/DOM及构建；主会话执行真实浏览器；未跑不记通过",
+  "upgrade": {
+    "from": "0.1.0-candidate.3",
+    "to": "0.1.0-candidate.4",
+    "authorization": "user requested correction of select-arrow layout",
+    "initialPlan": "consumption-plan.initial.json",
+    "scope": "shared component CSS layout bugfix, no business requirement change"
+  },
+  "controlledUpgrade": {
+    "previousPlan": "consumption-plan.candidate4.json",
+    "evidence": "style-upgrade.json",
+    "businessRequirementsChanged": false
+  }
+}

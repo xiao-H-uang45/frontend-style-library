@@ -58,7 +58,7 @@
         ],
         "scope": "user visual acceptance of pixel-corner buttons and independent timer/progress colors; does not assert automated browser, viewport, or native dialog verification"
       },
-      "releaseChecks": "Safari comparison ran; strict cycle and reduced motion remain open; see reports/2026-12-04-P05-P09-SAFARI.md"
+      "releaseChecks": "Dialog keyboard and sampled reduced motion passed; see reports/2026-12-04-P05-P09-DIALOG-MOTION.md"
     },
     {
       "phase": "06",
@@ -98,7 +98,7 @@
         "scope": "human acceptance of the corrected learning-task page and select alignment after delivery; unrun release checks remain unverified",
         "originalArtifact": "task-manager.html"
       },
-      "releaseChecks": "Safari comparison ran; strict cycle and reduced motion remain open; see reports/2026-12-04-P05-P09-SAFARI.md"
+      "releaseChecks": "Dialog keyboard and sampled reduced motion passed; see reports/2026-12-04-P05-P09-DIALOG-MOTION.md"
     },
     {
       "phase": "10",
@@ -186,7 +186,7 @@
         "report": "reports/2026-12-03-P09-STRICT-TYPES.md"
       },
       "initialProvidedAssetsUnchanged": 33,
-      "controlledUpgrade": "candidate.4 to candidate.5; 9/33 files changed with before/after evidence"
+      "controlledUpgrade": "candidate.5 to candidate.6; verified hashes for 33 supplied files, 8 updated"
     },
     "engineeringFollowup": {
       "report": "reports/2026-12-03-ENGINEERING-FOLLOWUP.md",
@@ -202,17 +202,19 @@
         "P05",
         "P09"
       ],
-      "status": "partial; Safari comparison verified",
+      "status": "dialog and motion checks passed in recorded scope",
       "report": "reports/2026-12-03-P05-P09-BROWSER-BLOCKERS.md",
       "newFinding": "BODY boundary coincides with window blur and document.hasFocus=false; destination host control not observed",
       "productionChanged": false,
       "secondBrowser": "Safari 26.6.2 reached via authorized native control; task-dialog keyboard comparison executed",
-      "reducedMotion": "observed false; enabled condition not yet verified",
+      "reducedMotion": "passed for sampled buttons in both examples under Safari page-level emulation",
       "nativeAppInspection": "denied by computer-use safety policy",
       "automaticApprovalReviewRejected": false,
       "safariReport": "reports/2026-12-04-P05-P09-SAFARI.md",
-      "strictFocusCycle": "passed in current Pomodoro settings on Safari and in-app browser; P09 pinned example pending upgrade",
-      "dialogFocusFixReport": "reports/2026-12-04-P05-DIALOG-FOCUS.md"
+      "strictFocusCycle": "passed for both examples in Safari and in-app browser",
+      "dialogFocusFixReport": "reports/2026-12-04-P05-DIALOG-FOCUS.md",
+      "backgroundIsolation": "task manager search field behind modal tested in in-app browser",
+      "dialogMotionReport": "reports/2026-12-04-P05-P09-DIALOG-MOTION.md"
     }
   },
   "userFeedback": {
@@ -255,13 +257,13 @@
   "latestEngineering": {
     "version": "0.4.1-engineering.1",
     "canonicalStyleVersion": "0.1.0-candidate.6",
-    "secondBusinessStyleVersion": "0.1.0-candidate.5",
+    "secondBusinessStyleVersion": "0.1.0-candidate.6",
     "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
     "testsPassed": 83,
     "componentLibraryRuntimeBytesIdentical": true,
     "phase": "P09",
     "latestSubtask": "strict consumer typecheck passed",
-    "latestReport": "reports/2026-12-04-P05-DIALOG-FOCUS.md",
+    "latestReport": "reports/2026-12-04-P05-P09-DIALOG-MOTION.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
     "browserVerificationStatus": "partial; Safari permission resolved"
   }

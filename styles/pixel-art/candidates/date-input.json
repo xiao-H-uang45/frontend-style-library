@@ -5,7 +5,7 @@
   "originBusiness": "independent learning task manager",
   "implementation": "styles/pixel-art/candidates/SfDateInput.vue",
   "proposal": "复用现有输入框规范与 label/error 接口，为可选到期日期提供类型化原生日期输入；当前业务以 SfInput 文本日期和严格日历校验完成需求。",
-  "scope": "verified for the standalone P10 preview with recorded human approval; productionRegistered=false",
+  "scope": "Verified in standalone and P09 reviews; second business engineering verified, human review pending; productionRegistered=false",
   "evidence": {
     "origin": {
       "status": "passed",
@@ -54,12 +54,25 @@
       "quote": "验收通过",
       "previewSha256": "b2d30b77bb8a4751f2b7cd2e86d67f0b664d86c306e89a29bfe826342eb14ae1",
       "scope": "SfDateInput 0.1.0-candidate.1 P10 standalone preview with pixel pin contact revision"
+    },
+    "crossProjectReuse": {
+      "status": "passed",
+      "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md"
+    },
+    "compatibility": {
+      "status": "pending",
+      "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md",
+      "scope": "desktop records filter verified; physical mobile picker remains open"
+    },
+    "releaseAcceptance": {
+      "status": "pending",
+      "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md"
     }
   },
   "openIssues": [
     {
       "blocking": false,
-      "reason": "Physical mobile picker and reuse in a consuming project remain unverified."
+      "reason": "Physical mobile picker and human review of the second business preview remain open."
     }
   ],
   "license": "Project-authored adaptation of existing field markup; review HTML includes the Vue MIT notice and no third-party artwork or font bytes.",

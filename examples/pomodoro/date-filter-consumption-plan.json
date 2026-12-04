@@ -1,0 +1,14 @@
+{
+  "asset": "SfDateInput",
+  "assetVersion": "0.1.0-candidate.1",
+  "styleVersion": "0.1.0-candidate.6",
+  "consumer": "Pomodoro focus history",
+  "mode": "Direct import of the Verified candidate, with SfButton and SfPanel for form and layout",
+  "acceptance": [
+    "Either date bound may be omitted; both bounds include the specified Beijing calendar day.",
+    "Apply the range to all retained records before showing up to 20 matches.",
+    "Reject incomplete and reversed ranges without changing the previous results.",
+    "Reset restores the default newest records, and an empty result explains the unmatched range.",
+    "Filtering does not change any saved record, rewards, timer, or existing snapshot format."
+  ]
+}

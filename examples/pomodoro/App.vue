@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { SfButton, SfPanel, SfInput, SfCheckbox, SfSelect, SfProgress, SfTabs, SfDialog, SfTimerDisplay } from '../../styles/pixel-art'
+import SfDateInput from '../../styles/pixel-art/candidates/SfDateInput.vue'
+import { dayKey } from './core/model.mjs'
 import TomatoGarden from './TomatoGarden.vue'
 import { usePomodoro } from './usePomodoro'
 const {state,warning,error,summary,action,id} = usePomodoro()
@@ -14,6 +16,53 @@ const minuteOptions = (values: number[]) => values.map(value=>({value:String(val
 const goalOptions = [1,2,3,4,6,8,12,16].map(value=>({value:String(value),label:`${value} 次专注`}))
 const minutes = (seconds: number) => Number((seconds/60).toFixed(1)).toLocaleString('zh-CN')
 const timeFormat = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+const recordFilterForm = ref<HTMLFormElement | null>(null)
+const startDate = ref('')
+const endDate = ref('')
+const recordRange = ref({ start: '', end: '' })
+const dateErrors = ref<{ start?: string; end?: string }>({})
+const isRecordRangeActive = computed(() => Boolean(recordRange.value.start || recordRange.value.end))
+const retainedRecords = computed(() => state.value.records)
+const matchingRecords = computed(() => {
+  const { start, end } = recordRange.value
+  if (!start && !end) return retainedRecords.value
+  const lower = start ? Number(start.replaceAll('-', '')) : -Infinity
+  const upper = end ? Number(end.replaceAll('-', '')) : Infinity
+  return retainedRecords.value.filter(record => {
+    const day = Number(dayKey(record.completedAt).replaceAll('-', ''))
+    return day >= lower && day <= upper
+  })
+})
+const displayedRecords = computed(() => matchingRecords.value.slice(0, 20))
+
+async function applyRecordRange() {
+  const form = recordFilterForm.value
+  const start = form?.querySelector<HTMLInputElement>('#record-start-date')
+  const end = form?.querySelector<HTMLInputElement>('#record-end-date')
+  const errors: typeof dateErrors.value = {}
+  if (start?.validity.badInput || start?.validity.rangeOverflow) errors.start = '请输入完整有效的开始日期。'
+  if (end?.validity.badInput || end?.validity.rangeOverflow) errors.end = '请输入完整有效的结束日期。'
+  if (!errors.start && !errors.end && startDate.value && endDate.value && startDate.value > endDate.value) {
+    errors.end = '结束日期不能早于开始日期。'
+  }
+  dateErrors.value = errors
+  if (errors.start || errors.end) {
+    await nextTick()
+    const invalidField = errors.start ? start : end
+    invalidField?.focus()
+    return
+  }
+  recordRange.value = { start: startDate.value, end: endDate.value }
+}
+
+function clearRecordRange() {
+  recordFilterForm.value?.reset()
+  startDate.value = ''
+  endDate.value = ''
+  dateErrors.value = {}
+  recordRange.value = { start: '', end: '' }
+}
+
 const maxWeek = computed(()=>Math.max(60,...summary.value.week.map(x=>x.seconds)))
 watch(()=>state.value.timer.status,(status,previous)=>{
   if (status === 'finished' && previous === 'running') announcement.value = state.value.mode === 'focus' ? '本次专注完成，收获一颗番茄。休息一下吧。' : '休息结束，可以开始下一次专注了。'
@@ -71,7 +120,27 @@ function saveSettings() { if (action('settings',{settings:{...draft.value}})) se
             <h3>最近七天</h3><ul class="pom-week" aria-label="最近七天专注分钟数"><li v-for="day in summary.week" :key="day.day"><span>{{ day.day.slice(5).replace('-','/') }}</span><span class="pom-bar" aria-hidden="true"><i :style="{width:`${day.seconds/maxWeek*100}%`}"/></span><span>{{ minutes(day.seconds) }} 分</span></li></ul><p class="sf-help">按北京时间归属完成日期，统计基于保留记录。</p>
           </SfPanel>
           <SfPanel title="你的番茄小田" class="pom-harvest"><TomatoGarden/><div class="pom-harvest-body"><span class="sf-help">累计收获</span><p class="pom-harvest-count">{{ summary.totalCompleted }}<span>颗番茄</span></p><p class="sf-help">{{ summary.totalCompleted ? '一颗颗收获，都是你认真留下的时间。' : '第一颗番茄，从眼前这次专注开始。' }}<br>每完成一次专注收获一颗；休息和重置不计入。</p></div></SfPanel>
-          <SfPanel title="专注记录" class="pom-records"><template #actions><span class="sf-help">最近 {{ Math.min(20,state.records.length) }} 条</span></template><p v-if="!state.records.length" class="pom-empty">还没有完成记录。完成一次专注后，会在这里留下足迹。</p><ol v-else class="pom-record-list" aria-label="专注记录"><li v-for="record in state.records.slice(0,20)" :key="record.id"><div><strong>{{ record.taskTitle }}</strong><time :datetime="new Date(record.completedAt).toISOString()">{{ timeFormat.format(record.completedAt) }}</time></div><span>{{ minutes(record.durationSeconds) }} 分钟<span class="sf-help"> · +1 颗番茄</span></span></li></ol><template #footer><p class="sf-help">记录与任务保存在当前浏览器。保留最近 2000 次完成记录，累计收获持续保留。请在同一标签页使用。</p></template></SfPanel>
+          <SfPanel id="focus-records" title="专注记录" class="pom-records">
+            <template #actions>
+              <span v-if="!isRecordRangeActive" class="sf-help">最近 {{ displayedRecords.length }} 条</span>
+            </template>
+            <form ref="recordFilterForm" class="pom-record-filter" novalidate @submit.prevent="applyRecordRange">
+              <SfDateInput id="record-start-date" v-model="startDate" label="开始日期" max="9999-12-31" :error="dateErrors.start" />
+              <SfDateInput id="record-end-date" v-model="endDate" label="结束日期" max="9999-12-31" :error="dateErrors.end" />
+              <div class="pom-record-filter-actions">
+                <SfButton type="submit">筛选记录</SfButton>
+                <SfButton variant="quiet" @click="clearRecordRange">清空日期</SfButton>
+              </div>
+              <p class="sf-help pom-record-filter-help">按北京时间筛选，包含首尾日期。留空表示该端不限。</p>
+            </form>
+            <p v-if="isRecordRangeActive" class="sf-help" aria-live="polite">
+              {{ recordRange.start || '不限开始' }} 至 {{ recordRange.end || '不限结束' }} · 共 {{ matchingRecords.length }} 条<span v-if="matchingRecords.length > displayedRecords.length">，显示最近 {{ displayedRecords.length }} 条</span>
+            </p>
+            <p v-if="!state.records.length" class="pom-empty">还没有完成记录。完成一次专注后，会在这里留下足迹。</p>
+            <p v-else-if="!displayedRecords.length" class="pom-empty">这段日期内没有专注记录。</p>
+            <ol v-else class="pom-record-list" aria-label="专注记录"><li v-for="record in displayedRecords" :key="record.id"><div><strong>{{ record.taskTitle }}</strong><time :datetime="new Date(record.completedAt).toISOString()">{{ timeFormat.format(record.completedAt) }}</time></div><span>{{ minutes(record.durationSeconds) }} 分钟<span class="sf-help"> · +1 颗番茄</span></span></li></ol>
+            <template #footer><p class="sf-help">记录与任务保存在当前浏览器。保留最近 2000 次完成记录，累计收获持续保留。请在同一标签页使用。</p></template>
+          </SfPanel>
         </div>
       </main>
       <footer class="pom-footer">慢一点，也在向前。<span>番茄小田 · MEADOW PIXEL</span></footer>

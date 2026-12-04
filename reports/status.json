@@ -102,7 +102,7 @@
     },
     {
       "phase": "10",
-      "status": "Verified date input passed human review in P09; Stable criteria and production registration remain open",
+      "status": "Second consumer Pomodoro verified in tests and browser; second business human review and Stable release checks remain open",
       "passed": false,
       "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
     }
@@ -253,6 +253,13 @@
           "previewSha256": "1bf62d66b5f47ea1b672803cb523d89db088ab615ad1ae8e0cfc0e68a9c53507",
           "report": "reports/2026-12-04-P10-TASK-DATE-INTEGRATION.md#人工验收记录"
         }
+      },
+      "secondBusinessPreview": {
+        "status": "ready-for-human-review",
+        "report": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md",
+        "preview": "pomodoro-date-filter-review.html",
+        "sha256": "ef4f88c03937538e69acfd77f7227b2870e9e2f17427fcbf4705a62d5ba0a0f7",
+        "physicalTouch": "not-run"
       }
     }
   },
@@ -297,11 +304,11 @@
     "canonicalStyleVersion": "0.1.0-candidate.6",
     "secondBusinessStyleVersion": "0.1.0-candidate.6",
     "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
-    "testsPassed": 87,
+    "testsPassed": 88,
     "componentLibraryRuntimeBytesIdentical": true,
     "phase": "P10",
-    "latestSubtask": "P09 business preview with date input and pixel note passed human review",
-    "latestReport": "reports/2026-12-04-P10-TASK-DATE-INTEGRATION.md",
+    "latestSubtask": "Pomodoro history date filter verified and submitted for human review",
+    "latestReport": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
     "browserVerificationStatus": "P09 15/15 in scoped browsers; broader coverage pending"
   }

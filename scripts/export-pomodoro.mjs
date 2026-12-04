@@ -15,5 +15,6 @@ const licenses = ['node_modules/vue/LICENSE',`${fontDir}/OFL.txt`,...readdirSync
 html = html.replace('</head>',`<!-- THIRD PARTY NOTICES\n${licenses.map(path=>`${path}\n${readFileSync(path,'utf8')}`).join('\n\n').replaceAll('-->','-- >')}\n--></head>`)
 assert.ok(!/<(?:script[^>]*src|link[^>]*href)=/.test(html),'External runtime reference remains')
 assert.ok(html.includes('data:font/woff2;base64,'),'Font was not embedded')
-writeFileSync('pomodoro.html',html)
-console.log(`Exported pomodoro.html (${Buffer.byteLength(html)} bytes): independent app, embedded font, retained notices; browser persistence varies for file URLs.`)
+const output = process.argv[2] ?? 'pomodoro.html'
+writeFileSync(output,html)
+console.log(`Exported ${output} (${Buffer.byteLength(html)} bytes): independent app, embedded font, retained notices; browser persistence varies for file URLs.`)

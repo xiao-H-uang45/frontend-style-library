@@ -82,3 +82,5 @@ Safari 权限已验证。学习任务弹窗的 Option+Tab 可遍历各控件，�
 证据见 2026-12-04-P09-CANDIDATE6-MATRIX.md。
 
 P10 日期组件业务接入与兼容证据见 2026-12-04-P10-TASK-DATE-INTEGRATION.md。
+
+P10 日期组件第二业务复用见 2026-12-04-P10-POMODORO-DATE-REUSE.md。

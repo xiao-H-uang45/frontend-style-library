@@ -90,3 +90,43 @@ it('quota errors show a warning and keep the running session usable',async()=>{
   await vi.advanceTimersByTimeAsync(1000);expect(w.get('[role="timer"]').text()).toBe('24:59')
   await button(w,'暂停').trigger('click');expect(button(w,'继续计时').exists()).toBe(true)
 })
+
+it('filters all retained records by inclusive Beijing dates without writing the snapshot', async () => {
+  const sample = (id: string, taskTitle: string, iso: string) => {
+    const completedAt = Date.parse(iso)
+    return { id, taskTitle, taskId: null, startedAt: completedAt - 60000, completedAt, durationSeconds: 60 }
+  }
+  const records = [
+    ...Array.from({ length: 20 }, (_, i) => sample(`recent-${i}`, `近期记录 ${i + 1}`, '2026-12-04T04:00:00Z')),
+    sample('midnight', '北京时间零点', '2026-12-02T16:00:00Z'),
+    sample('previous', '北京时间前一天', '2026-12-02T15:59:59Z'),
+  ]
+  const saved = JSON.stringify({ ...createState(), records, totals: { completed: 22, focusSeconds: 1320 } })
+  window.localStorage.setItem(STORAGE_KEY, saved)
+  const w = render()
+  const start = w.get('#record-start-date')
+  const end = w.get('#record-end-date')
+  const form = w.get('.pom-record-filter')
+  expect(w.findAll('.pom-record-list li')).toHaveLength(20)
+  await start.setValue('2026-12-03')
+  await end.setValue('2026-12-03')
+  await form.trigger('submit')
+  expect(w.findAll('.pom-record-list strong').map(item => item.text())).toEqual(['北京时间零点'])
+
+  await end.setValue('2026-12-02')
+  await form.trigger('submit')
+  expect(w.text()).toContain('结束日期不能早于开始日期。')
+  expect(w.findAll('.pom-record-list strong').map(item => item.text())).toEqual(['北京时间零点'])
+
+  await start.setValue('')
+  await form.trigger('submit')
+  expect(w.findAll('.pom-record-list strong').map(item => item.text())).toEqual(['北京时间前一天'])
+  await start.setValue('2026-12-05')
+  await end.setValue('')
+  await form.trigger('submit')
+  expect(w.get('.pom-records .pom-empty').text()).toBe('这段日期内没有专注记录。')
+  await button(w, '清空日期').trigger('click')
+  expect(w.findAll('.pom-record-list li')).toHaveLength(20)
+  expect(window.localStorage.getItem(STORAGE_KEY)).toBe(saved)
+  expect(w.get('[role="timer"]').text()).toBe('25:00')
+})

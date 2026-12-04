@@ -2,8 +2,8 @@
   "id": "gameboy-reading-exploration",
   "version": "0.1.0",
   "updated": "2026-12-05",
-  "status": "Draft",
-  "phase": "cross-business-visual-review",
+  "status": "Verified",
+  "phase": "cross-business-visual-accepted",
   "goal": "以同一阅读记录业务比较明显不同的 Game Boy 复古方向",
   "inputs": {
     "request": "request.json",
@@ -88,7 +88,7 @@
     {
       "id": "engineering",
       "goal": "确认后建设正式风格资产",
-      "status": "independent-reuse-browser-smoke-passed",
+      "status": "verified",
       "tasks": [
         "canonical Tokens 与规范",
         "正式组件与状态",
@@ -105,11 +105,11 @@
       "evidence": [
         "reports/BROWSER-REVIEW.md: D＋C 合成样板",
         "reports/BROWSER-REVIEW.md: Vue 组件化样板",
-        "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md"
+        "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md",
+        "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md#人工验收"
       ],
       "unresolved": [
-        "两个业务的组件化页面人工视觉验收",
-        "正式发行"
+        "Stable 发行验收和兼容性范围"
       ]
     }
   ],

@@ -67,6 +67,15 @@
         "blocking issues prevent promotion",
         "deprecation includes migration"
       ]
+    },
+    {
+      "id": "night-handheld-builder-consumer-cycle",
+      "type": "independent-agent",
+      "input": "D+C reading style and separate evening-training requirements",
+      "status": "verified",
+      "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md",
+      "consumption": "apps/night-handheld-training/consumption-report.json",
+      "styleVersion": "0.1.0-implemented.3"
     }
   ],
   "formatValidation": {

@@ -6,21 +6,29 @@
       "id": "NightHandheldFrame",
       "path": "styles/night-handheld/components/NightHandheldFrame.vue",
       "version": "0.1.0-implemented.3",
-      "status": "Implemented",
+      "status": "Verified",
       "layer": "components",
       "usage": "styles/night-handheld/USAGE.md",
       "preview": "apps/night-handheld-review/index.html",
-      "sha256": "9605a98ca1ba75e31a32bf0303a46f9fc710be6e7ae7255c79009c587ccda99f"
+      "sha256": "9605a98ca1ba75e31a32bf0303a46f9fc710be6e7ae7255c79009c587ccda99f",
+      "evidence": {
+        "assessment": "reports/night-handheld-verified-assessment.json",
+        "report": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md"
+      }
     },
     {
       "id": "NightMilestone",
       "path": "styles/night-handheld/components/NightMilestone.vue",
       "version": "0.1.0-implemented.1",
-      "status": "Implemented",
+      "status": "Verified",
       "layer": "components",
       "usage": "styles/night-handheld/USAGE.md",
       "preview": "apps/night-handheld-review/index.html",
-      "sha256": "9048e7a5c0a8a97b0d9fbd43b68e8cd56456e1ae4bf5342db810f0715b0364e5"
+      "sha256": "9048e7a5c0a8a97b0d9fbd43b68e8cd56456e1ae4bf5342db810f0715b0364e5",
+      "evidence": {
+        "assessment": "reports/night-handheld-verified-assessment.json",
+        "report": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 # V1 当前可用范围
 
-更新：2026-12-04。工程 0.4.1-engineering.1；主库为 Meadow 0.1.0-candidate.7，学习任务示例继续使用已验收的 candidate.6。用户已确认主视觉及两个业务的原始视觉基线。当前保持 Candidate、productionReady=false，不宣称整个 V1 或 P09 完成。
+更新：2026-12-05。工程 0.4.1-engineering.1；主库为 Meadow 0.1.0-candidate.7，学习任务示例继续使用已验收的 candidate.6。用户已确认主视觉及两个业务的原始视觉基线。当前保持 Candidate、productionReady=false，不宣称整个 V1 或 P09 完成。
 
 ## 阶段与入口
 
@@ -10,7 +10,7 @@
 | P04–P05 | styles/pixel-art、component-workbench.html、十类组件和 Tokens | 独立构建、SSR 及通用工程测试；主库/工作台/番茄钟/TS 测试严格检查 |
 | P06 | 授权字体和原创业务美术 | manifest、哈希、许可；不是全种类素材包 |
 | P07 | pomodoro.html、examples/pomodoro | 功能、存档、统计、桌面/移动与人工验收 |
-| P08 | skills/style-builder、skills/style-consumer | 项目内独立调用；个人目录安装、桌面发现及新会话消费检查通过 |
+| P08 | skills/style-builder、skills/style-consumer | 个人安装和新会话调用通过；夜读掌机完成独立复用和人工验收，已登记 Verified |
 | P09 | task-manager.html、examples/task-manager | 独立会话开发、7/7 复用、19 项业务测试、15/15 关键场景、严格 JS/TS/Vue 检查、隔离安装及构建 |
 | P10 | 日期输入候选、生命周期流程 | 日期输入走通 Draft→Candidate→Implemented→Verified→Stable，并已导出 |
 
@@ -34,9 +34,10 @@
 | P05 / P09 | 更多组件、浏览器与设备 | 两页已验证双向焦点循环；任务页完成 15/15 冻结场景。真机触控待补 |
 | P05 / P09 | 跨平台安装 | 其他操作系统、Node 版本和真正新机器另行运行 |
 | P01 / P02 | 部分来源与第三方包实跑 | 取得证据或明确终止采用 |
-| P08 | 新风格完整生产 | D＋C 原型已验收。night-handheld 0.1.0-implemented.3 在阅读与训练两页统一机身，完成同视口浏览器对照。两页待人工视觉验收。见 reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md |
 
 当前无新审美选择阻塞。普通技术补测继续由 AI 处理，子任务通过不会自动升级整个阶段或 Verified/Stable。
+
+夜读掌机风格包可按已验证范围复用。正式发行仍需兼容性证据与发行验收，见 reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md。
 
 ## 新项目调用
 

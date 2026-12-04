@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "milestone": "two-business-pages-human-accepted",
   "overall": "in-progress",
   "phases": [
@@ -80,9 +80,21 @@
     },
     {
       "phase": "08",
-      "status": "project-scoped workflows independently exercised; personal installation not completed",
+      "status": "verified-with-independent-style-build-and-reuse",
       "passed": true,
-      "scope": "project-file invocation and behavior; not global personal skill installation"
+      "scope": "Project and personal skill invocation, independent construction and reuse of night-handheld, and human acceptance of the shared shell in the two validation applications.",
+      "nightHandheldAcceptance": {
+        "date": "2026-12-05",
+        "source": "current-conversation",
+        "quote": "验收通过",
+        "scope": "visual acceptance of the unified hardware shell shown in the reading and training examples",
+        "version": "0.1.0-implemented.3",
+        "artifacts": [
+          "apps/night-handheld-review/index.html",
+          "apps/night-handheld-training/index.html"
+        ],
+        "report": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md"
+      }
     },
     {
       "phase": "09",

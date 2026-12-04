@@ -154,7 +154,7 @@
     },
     {
       "id": "night-handheld",
-      "status": "Implemented",
+      "status": "Verified",
       "version": "0.1.0-implemented.3",
       "directionConfirmed": true,
       "productionReady": false,
@@ -164,13 +164,13 @@
           "id": "NightHandheldFrame",
           "path": "styles/night-handheld/components/NightHandheldFrame.vue",
           "version": "0.1.0-implemented.3",
-          "status": "Implemented"
+          "status": "Verified"
         },
         {
           "id": "NightMilestone",
           "path": "styles/night-handheld/components/NightMilestone.vue",
           "version": "0.1.0-implemented.1",
-          "status": "Implemented"
+          "status": "Verified"
         }
       ],
       "design": "styles/night-handheld/DESIGN.md",
@@ -179,14 +179,27 @@
       "preview": "apps/night-handheld-review/index.html",
       "humanVisualAcceptance": {
         "date": "2026-12-05",
-        "scope": "D+C static prototype only",
-        "path": "reports/skill-runs/builder-reading/examples/reading-candidates/handheld-night.html"
+        "source": "current-conversation",
+        "quote": "验收通过",
+        "scope": "visual acceptance of the unified hardware shell shown in the reading and training examples",
+        "version": "0.1.0-implemented.3",
+        "artifacts": [
+          "apps/night-handheld-review/index.html",
+          "apps/night-handheld-training/index.html"
+        ],
+        "report": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md",
+        "previousPrototype": {
+          "date": "2026-12-05",
+          "scope": "D+C static prototype only",
+          "path": "reports/skill-runs/builder-reading/examples/reading-candidates/handheld-night.html"
+        }
       },
       "validation": {
         "crossProject": "independent-implementation-and-browser-smoke-passed",
         "readingBaseline": "scoped-browser-comparison-passed",
-        "humanComponentVisualAcceptance": "pending",
-        "report": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md"
+        "humanComponentVisualAcceptance": "accepted",
+        "report": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md",
+        "lifecycleAssessment": "reports/night-handheld-verified-assessment.json"
       }
     }
   ],
@@ -205,7 +218,7 @@
       "path": "skills/style-builder",
       "status": "Implemented",
       "projectInvocationVerified": true,
-      "personalInstalled": false
+      "personalInstalled": true
     },
     {
       "id": "style-consumer",
@@ -213,7 +226,7 @@
       "path": "skills/style-consumer",
       "status": "Implemented",
       "projectInvocationVerified": true,
-      "personalInstalled": false,
+      "personalInstalled": true,
       "revision": "clarify style id versus variant after isolated run",
       "independentRunVersion": "0.1.0; 0.1.1 only clarifies id versus variant after the observed call failure"
     }

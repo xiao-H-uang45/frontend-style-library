@@ -1,0 +1,49 @@
+{
+  "evidence": {
+    "interactionTests": {
+      "status": "passed",
+      "reference": "apps/night-handheld-training/consumption-report.json#interactions"
+    },
+    "tokenAudit": {
+      "status": "passed",
+      "reference": "apps/night-handheld-training/consumption-report.json#tokenAudit"
+    },
+    "visualAudit": {
+      "status": "passed",
+      "reference": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md#统一机身外观"
+    },
+    "humanAcceptance": {
+      "status": "passed",
+      "reference": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md#人工验收"
+    }
+  },
+  "assessment": [
+    {
+      "asset": "night-handheld",
+      "version": "0.1.0-implemented.3",
+      "from": "Implemented",
+      "to": "Verified",
+      "allowed": true,
+      "problems": [],
+      "scope": "policy assessment only; callers must inspect actual evidence files before changing a production index"
+    },
+    {
+      "asset": "NightHandheldFrame",
+      "version": "0.1.0-implemented.3",
+      "from": "Implemented",
+      "to": "Verified",
+      "allowed": true,
+      "problems": [],
+      "scope": "policy assessment only; callers must inspect actual evidence files before changing a production index"
+    },
+    {
+      "asset": "NightMilestone",
+      "version": "0.1.0-implemented.1",
+      "from": "Implemented",
+      "to": "Verified",
+      "allowed": true,
+      "problems": [],
+      "scope": "policy assessment only; callers must inspect actual evidence files before changing a production index"
+    }
+  ]
+}

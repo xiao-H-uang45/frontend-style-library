@@ -4,7 +4,7 @@
   "consumedStyle": {
     "id": "night-handheld",
     "version": "0.1.0-implemented.3",
-    "status": "Implemented"
+    "status": "Verified"
   },
   "plan": "apps/night-handheld-training/consumption-plan.json",
   "components": [
@@ -282,7 +282,19 @@
       }
     ],
     "issues": [],
-    "humanAcceptance": "pending"
+    "humanAcceptance": "passed",
+    "humanAcceptanceEvidence": {
+      "date": "2026-12-05",
+      "source": "current-conversation",
+      "quote": "验收通过",
+      "scope": "visual acceptance of the unified hardware shell shown in the reading and training examples",
+      "version": "0.1.0-implemented.3",
+      "artifacts": [
+        "apps/night-handheld-review/index.html",
+        "apps/night-handheld-training/index.html"
+      ],
+      "report": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md"
+    }
   },
   "businessOnly": [
     "当日计划与训练表单编排",
@@ -303,7 +315,6 @@
     }
   ],
   "limitations": [
-    "组件化业务的人工作品视觉验收待确认；风格的方向确认适用于既有 D+C 静态样板。",
     "浏览器截图用于当场检查，未保存为证据文件。",
     "日期隔离、损坏数据与存储失败路径通过自动化测试；实时跨午夜和浏览器的数字键盘未实测。",
     "训练记录保存在当前浏览器和站点源的 localStorage，换设备或清除站点存储时记录不随行。"

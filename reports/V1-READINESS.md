@@ -7,7 +7,7 @@
 | 阶段 | 当前可用资产 | 证据和边界 |
 | --- | --- | --- |
 | P01–P03 | pixel-style-board.html、六类候选及 Meadow 确认 | 原始来源、反馈、人工确认；部分研究资源仍有缺口 |
-| P04–P05 | styles/pixel-art、component-workbench.html、九类组件和 Tokens | 独立构建、SSR、64 项通用工程测试；主库/工作台/番茄钟/TS 测试严格检查 |
+| P04–P05 | styles/pixel-art、component-workbench.html、十类组件和 Tokens | 独立构建、SSR 及通用工程测试；主库/工作台/番茄钟/TS 测试严格检查 |
 | P06 | 授权字体和原创业务美术 | manifest、哈希、许可；不是全种类素材包 |
 | P07 | pomodoro.html、examples/pomodoro | 功能、存档、统计、桌面/移动与人工验收 |
 | P08 | skills/style-builder、skills/style-consumer | 项目内独立调用；个人目录安装未完成 |
@@ -36,7 +36,6 @@
 | P08 | 个人技能目录安装 | 写入、身份、同步及实际安装验证成功 |
 | P01 / P02 | 部分来源与第三方包实跑 | 取得证据或明确终止采用 |
 | P08 | 新风格完整生产 | builder 仅验证到研究/候选/审美闸门，第二正式风格未完成 |
-| P10 | 日期输入候选晋升 | 两个业务与 iQOO 13 真机验收通过，SfDateInput 0.1.0 已晋升 Stable；见 2026-12-04-P10-MOBILE-QA.md |
 
 当前无新审美选择阻塞。普通技术补测继续由 AI 处理，子任务通过不会自动升级整个阶段或 Verified/Stable。
 
@@ -71,3 +70,5 @@ P10 日期组件业务接入与兼容证据见 2026-12-04-P10-TASK-DATE-INTEGRAT
 P10 日期组件第二业务复用见 2026-12-04-P10-POMODORO-DATE-REUSE.md。
 
 P10 真机复测包已准备并通过文件完整性及本机 HTTP 校验。iQOO 13 自带浏览器触控验收通过，见 2026-12-04-P10-MOBILE-QA.md。
+
+P08 消费脚本已在独立解压目录复跑，能核对 Stable 组件状态及已登记的源码哈希。个人全局安装尚未完成。

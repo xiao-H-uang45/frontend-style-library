@@ -12,8 +12,16 @@
         "unknown style fails",
         "version mismatch fails",
         "tampered or unlicensed asset fails",
-        "symlink escape fails"
-      ]
+        "symlink escape fails",
+        "stable component registered source hash matches",
+        "registry and index lifecycle statuses agree",
+        "CLI works from a symbolic script path"
+      ],
+      "latestPortableRun": {
+        "result": "passed",
+        "scope": "Unpacked V1 archive in a macOS /tmp directory, checked Meadow candidate.7 and SfDateInput Stable, and rejected a tampered component and a whole-package Stable request.",
+        "testsPassed": 11
+      }
     },
     {
       "id": "builder-unconfirmed-reading",

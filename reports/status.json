@@ -286,6 +286,12 @@
           "scope": "Task manager due date and Pomodoro date-range filter; OS and browser version unreported"
         }
       }
+    },
+    "styleConsumerPortable": {
+      "status": "passed",
+      "checks": 11,
+      "report": "reports/skill-test-cases.json",
+      "personalInstallation": "not-installed"
     }
   },
   "userFeedback": {

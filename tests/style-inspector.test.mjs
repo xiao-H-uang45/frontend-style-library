@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, symlinkSyn
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
+import { spawnSync } from 'node:child_process'
 import { inspectStyle } from '../skills/style-consumer/scripts/inspect-style.mjs'
 const fixture=()=>{
   const root=mkdtempSync(join(tmpdir(),'style-contract-'))
@@ -48,4 +49,42 @@ test('missing material license evidence fails instead of silently assuming permi
 test('a relative asset path cannot escape the supplied library through a symlink',()=>{
   const f=fixture(),outside=mkdtempSync(join(tmpdir(),'outside-style-'))
   try{writeFileSync(join(outside,'secret.vue'),'private');rmSync(join(f.root,'styles/demo/button.vue'));symlinkSync(join(outside,'secret.vue'),join(f.root,'styles/demo/button.vue'));assert.throws(()=>inspectStyle(f.root,'demo'),/escapes/)}finally{f.dispose();rmSync(outside,{recursive:true,force:true})}
+})
+
+test('consumer catches a mismatched component lifecycle status', () => {
+  const f = fixture()
+  try {
+    f.save('styles/demo/component-index.json', { version:'1.0.0', components:[
+      { id:'SfButton', path:'styles/demo/button.vue', version:'1.0.0', status:'Stable' },
+    ] })
+    assert.throws(() => inspectStyle(f.root, 'demo'), /Component index disagrees: SfButton/)
+  } finally { f.dispose() }
+})
+
+test('consumer requires a verified source hash for a stable component', () => {
+  const f = fixture()
+  try {
+    const registry = JSON.parse(readFileSync(join(f.root, 'registry.json')))
+    const component = registry.styles[0].components[0]
+    component.status = 'Stable'
+    f.save('registry.json', registry)
+    f.save('styles/demo/component-index.json', { version:'1.0.0', components:[component] })
+    assert.throws(() => inspectStyle(f.root, 'demo'), /Component hash mismatch: SfButton/)
+    component.sha256 = createHash('sha256').update('fixture').digest('hex')
+    f.save('styles/demo/component-index.json', { version:'1.0.0', components:[component] })
+    assert.equal(inspectStyle(f.root, 'demo').components[0].sha256, component.sha256)
+    f.save('styles/demo/button.vue', 'modified')
+    assert.throws(() => inspectStyle(f.root, 'demo'), /Component hash mismatch: SfButton/)
+  } finally { f.dispose() }
+})
+
+test('CLI runs when launched through a symbolic path', () => {
+  const f = fixture()
+  try {
+    const link = join(f.root, 'inspect-style.mjs')
+    symlinkSync(join(process.cwd(), 'skills/style-consumer/scripts/inspect-style.mjs'), link, 'file')
+    const cli = spawnSync(process.execPath, [link, f.root, 'demo'], { encoding: 'utf8' })
+    assert.equal(cli.status, 0, cli.stderr)
+    assert.equal(JSON.parse(cli.stdout).components[0].id, 'SfButton')
+  } finally { f.dispose() }
 })

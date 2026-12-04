@@ -5,7 +5,7 @@
     {
       "id": "SfDateInput",
       "version": "0.1.0-candidate.1",
-      "status": "Candidate",
+      "status": "Implemented",
       "path": "styles/pixel-art/candidates/date-input.json"
     }
   ]

@@ -1,11 +1,11 @@
 {
   "id": "SfDateInput",
   "version": "0.1.0-candidate.1",
-  "status": "Candidate",
+  "status": "Implemented",
   "originBusiness": "independent learning task manager",
-  "implementation": null,
+  "implementation": "styles/pixel-art/candidates/SfDateInput.vue",
   "proposal": "复用现有输入框规范与 label/error 接口，为可选到期日期提供类型化原生日期输入；当前业务以 SfInput 文本日期和严格日历校验完成需求。",
-  "scope": "candidate proposal only; no production component registered",
+  "scope": "isolated candidate implementation submitted for human review; productionRegistered=false",
   "evidence": {
     "origin": {
       "status": "passed",
@@ -18,25 +18,51 @@
     "duplicateAudit": {
       "status": "passed",
       "reference": "styles/pixel-art/components/SfInput.vue: supported type union excludes date; component-index.json contains no date picker"
+    },
+    "source": {
+      "status": "passed",
+      "reference": "styles/pixel-art/candidates/SfDateInput.vue"
+    },
+    "api": {
+      "status": "passed",
+      "reference": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md#接口与技术决定"
+    },
+    "independentPreview": {
+      "status": "passed",
+      "reference": "apps/date-input-review/index.html; scripts/export-date-input-review.mjs"
+    },
+    "licenseAudit": {
+      "status": "passed",
+      "reference": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md#接口与技术决定"
+    },
+    "interactionTests": {
+      "status": "passed",
+      "reference": "tests/date-input.spec.ts; reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
+    },
+    "tokenAudit": {
+      "status": "passed",
+      "reference": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
+    },
+    "visualAudit": {
+      "status": "passed",
+      "reference": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md#已验证证据"
+    },
+    "humanAcceptance": {
+      "status": "pending",
+      "reference": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md#审核方式"
     }
   },
   "openIssues": [
     {
       "blocking": true,
-      "reason": "no independent implementation, calendar semantics, keyboard/mobile tests or human visual acceptance"
+      "reason": "Awaiting human review of this version and preview hash."
     },
     {
-      "blocking": true,
-      "reason": "must define timezone/date-only semantics and min/max validation before implementation"
+      "blocking": false,
+      "reason": "Physical mobile picker and reuse in a consuming project remain unverified."
     }
   ],
-  "requirementsBeforeImplementation": [
-    "retain existing input tokens and associations",
-    "separate date-only validation from visual rendering",
-    "define empty value, validation errors and disabled/required states",
-    "do not mutate existing SfInput during consumer work"
-  ],
-  "license": "not applicable to unimplemented proposal; implementation provenance must be audited separately",
+  "license": "Project-authored adaptation of existing field markup; review HTML includes the Vue MIT notice and no third-party artwork or font bytes.",
   "history": [
     {
       "from": "Draft",
@@ -44,6 +70,13 @@
       "date": "2026-12-03",
       "assessment": "reports/date-input-candidate-assessment.json",
       "audit": "origin need, existing SfInput type union and full component index inspected; future reuse is a hypothesis"
+    },
+    {
+      "from": "Candidate",
+      "to": "Implemented",
+      "date": "2026-12-04",
+      "assessment": "reports/date-input-implemented-assessment.json",
+      "audit": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
     }
   ]
 }

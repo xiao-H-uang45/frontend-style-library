@@ -102,8 +102,9 @@
     },
     {
       "phase": "10",
-      "status": "candidate intake and promotion refusal demonstrated; no unverified production registration",
-      "passed": false
+      "status": "Date input advanced to Implemented in isolated candidate catalog; current human review pending",
+      "passed": false,
+      "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
     }
   ],
   "gates": {
@@ -217,6 +218,17 @@
       "backgroundIsolation": "task manager search field behind modal tested in in-app browser",
       "dialogMotionReport": "reports/2026-12-04-P05-P09-DIALOG-MOTION.md",
       "taskManagerBusinessMatrix": "reports/2026-12-04-P09-CANDIDATE6-MATRIX.md"
+    },
+    "dateInputCandidate": {
+      "status": "ready-for-human-review",
+      "browserScope": [
+        "ChatGPT in-app desktop 1280 and narrow 390",
+        "desktop Safari date entry and validation"
+      ],
+      "rootTestsPassed": 67,
+      "physicalTouch": "not-run",
+      "productionRegistered": false,
+      "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
     }
   },
   "userFeedback": {
@@ -260,11 +272,11 @@
     "canonicalStyleVersion": "0.1.0-candidate.6",
     "secondBusinessStyleVersion": "0.1.0-candidate.6",
     "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
-    "testsPassed": 83,
+    "testsPassed": 86,
     "componentLibraryRuntimeBytesIdentical": true,
-    "phase": "P09",
-    "latestSubtask": "P09 candidate.6 frozen scenarios passed",
-    "latestReport": "reports/2026-12-04-P09-CANDIDATE6-MATRIX.md",
+    "phase": "P10",
+    "latestSubtask": "date input candidate implemented and submitted for human review",
+    "latestReport": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
     "browserVerificationStatus": "P09 15/15 in scoped browsers; broader coverage pending"
   }

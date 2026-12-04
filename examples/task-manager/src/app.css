@@ -56,8 +56,54 @@ html,body,#app{margin:0;min-height:100%}
 .study-app .course-summary h3{font-size:inherit;font-weight:var(--sf-font-weight-strong);overflow-wrap:anywhere;min-width:0}
 .study-app .course-summary>span{flex-shrink:0;color:var(--sf-color-muted)}
 .study-app .course-list .sf-progress__heading{position:absolute;width:0;height:0;overflow:hidden;clip-path:inset(50%)}
-.study-app .study-note{padding:var(--sf-space-5);border-left:var(--sf-border-width) solid var(--sf-color-border);font-size:var(--sf-font-size-sm)}
-.study-app .study-note>.muted{margin-top:var(--sf-space-3)}
+.study-app .study-note {
+  position: relative;
+  isolation: isolate;
+  padding: var(--sf-space-5);
+  padding-block-end: var(--sf-space-6);
+  font-size: var(--sf-font-size-sm);
+  filter: drop-shadow(var(--sf-shadow-hard));
+}
+.study-app .study-note::before,
+.study-app .study-note::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+.study-app .study-note::before {
+  z-index: -1;
+  inset: 0;
+  background: color-mix(in srgb, var(--sf-color-surface) 70%, var(--sf-art-soil));
+  clip-path: polygon(
+    var(--sf-space-pixel) 0, 100% 0, 100% calc(100% - var(--sf-space-4)),
+    calc(100% - var(--sf-space-1)) calc(100% - var(--sf-space-4)),
+    calc(100% - var(--sf-space-1)) calc(100% - var(--sf-space-3)),
+    calc(100% - var(--sf-space-2)) calc(100% - var(--sf-space-3)),
+    calc(100% - var(--sf-space-2)) calc(100% - var(--sf-space-2)),
+    calc(100% - var(--sf-space-3)) calc(100% - var(--sf-space-2)),
+    calc(100% - var(--sf-space-3)) calc(100% - var(--sf-space-1)),
+    calc(100% - var(--sf-space-4)) calc(100% - var(--sf-space-1)),
+    calc(100% - var(--sf-space-4)) 100%, 0 100%, 0 var(--sf-space-pixel),
+    var(--sf-space-pixel) var(--sf-space-pixel)
+  );
+}
+.study-app .study-note::after {
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  width: var(--sf-space-4);
+  height: var(--sf-space-4);
+  background: var(--sf-art-soil);
+  clip-path: polygon(
+    0 0, var(--sf-space-3) 0, var(--sf-space-3) var(--sf-space-1),
+    var(--sf-space-2) var(--sf-space-1), var(--sf-space-2) var(--sf-space-2),
+    var(--sf-space-1) var(--sf-space-2), var(--sf-space-1) var(--sf-space-3),
+    0 var(--sf-space-3)
+  );
+}
+.study-app .study-note__closing {
+  margin-top: var(--sf-space-3);
+  color: var(--sf-color-text);
+}
 .study-app .storage-note{font-size:var(--sf-font-size-xs);color:var(--sf-color-muted);padding:0 var(--sf-space-5)}
 .study-app .app-footer{display:flex;justify-content:space-between;gap:var(--sf-space-4);margin-top:var(--sf-space-10);padding:var(--sf-space-6) 0;border-top:var(--sf-border-width) solid var(--sf-color-border-subtle);font-size:var(--sf-font-size-xs);color:var(--sf-color-muted)}
 .study-app .task-form{display:grid;gap:var(--sf-space-5)}

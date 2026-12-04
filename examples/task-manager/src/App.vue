@@ -167,7 +167,11 @@ onBeforeUnmount(() => { clearInterval(dateTimer); document.removeEventListener('
               <p v-if="!courses.length" class="muted course-empty">添加任务后，这里会按课程整理你的学习进度。</p>
               <ul v-else class="course-list"><li v-for="row in courses" :key="row.course"><div class="course-summary"><h3>{{ row.course }}</h3><span>{{ row.completed }}/{{ row.total }}</span></div><SfProgress :label="`${row.course}完成进度`" :value="row.completed" :max="row.total" :show-value="false" /></li></ul>
             </SfPanel>
-            <div class="study-note"><p class="eyebrow">给学习留一点余地</p><p>把“学完一门课”拆成<br>“读一节、练一题、记一页”。</p><p class="muted">小而清晰的目标，更容易开始。</p></div>
+            <section class="study-note" aria-labelledby="study-note-title">
+              <h3 id="study-note-title" class="eyebrow">给学习留一点余地</h3>
+              <p>把“学完一门课”拆成<br>“读一节、练一题、记一页”。</p>
+              <p class="study-note__closing">小而清晰的目标，更容易开始。</p>
+            </section>
             <p class="storage-note">任务保存在当前浏览器中。<br>清理浏览器数据会移除记录。</p>
           </aside>
         </div>

@@ -683,7 +683,7 @@
     "status": "ready-for-human-review",
     "report": "reports/2026-12-04-P10-TASK-DATE-INTEGRATION.md",
     "preview": "task-manager-date-review.html",
-    "sha256": "f7b368fc25ea5e87a4483d112e5ca194a4fd8d6c60fde5794093f4376e21e1e7",
+    "sha256": "1bf62d66b5f47ea1b672803cb523d89db088ab615ad1ae8e0cfc0e68a9c53507",
     "testsPassed": 20,
     "physicalTouch": "not-run",
     "candidate": {
@@ -696,7 +696,7 @@
     },
     "providedFilesUnchanged": 33,
     "frozenReuse": "7/7",
-    "tokens": "239/239",
+    "tokens": "245/245",
     "existingApprovalAppliesToPreview": false
   }
 }

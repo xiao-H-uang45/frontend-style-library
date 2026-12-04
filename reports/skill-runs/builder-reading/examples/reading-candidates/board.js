@@ -49,7 +49,7 @@
       input.focus(); input.select();
     });
   });
-  document.querySelector('#preference-form').addEventListener('submit', event => {
+  document.querySelector('#preference-form')?.addEventListener('submit', event => {
     event.preventDefault();
     const preferences = Object.fromEntries(new FormData(event.currentTarget).entries());
     const payload = { schemaVersion: 1, exploration: 'gameboy-reading', version: '0.2.0', mainVisualConfirmed: false, purpose: 'preference-record-only', preferences };

@@ -3,14 +3,15 @@
   "version": "0.1.0",
   "updated": "2026-12-05",
   "status": "Draft",
-  "phase": "visual-review",
+  "phase": "combined-sample-review",
   "goal": "以同一阅读记录业务比较明显不同的 Game Boy 复古方向",
   "inputs": {
     "request": "request.json",
     "userReferences": [],
-    "mainVisualConfirmed": false,
+    "mainVisualConfirmed": true,
     "stack": "buildless HTML/CSS/JavaScript",
-    "writeScope": "."
+    "writeScope": ".",
+    "selectedDirection": "D 彩屏掌机，适量加入 C 夜读冒险"
   },
   "constraints": [
     "不发布",
@@ -69,7 +70,7 @@
     {
       "id": "visual-gate",
       "goal": "用户明确主视觉及边界",
-      "status": "awaiting-user-review",
+      "status": "direction-confirmed",
       "tasks": [
         "收集喜欢/一般/不喜欢",
         "明确密度、游戏化和中文正文偏好"
@@ -78,25 +79,31 @@
         "reports/BROWSER-REVIEW.md"
       ],
       "passCondition": "用户明确确认目标方向与适用范围",
-      "evidence": [],
+      "evidence": [
+        "2026-12-05 用户确认方向；偏好记录指定 D 的掌机效果加 C 的内容元素"
+      ],
       "unresolved": [
-        "暂无确认；投票或导出不等于确认"
+        "D＋C 合成样板的视觉验收待用户反馈"
       ]
     },
     {
       "id": "engineering",
       "goal": "确认后建设正式风格资产",
-      "status": "blocked",
+      "status": "combined-prototype-browser-checked",
       "tasks": [
         "canonical Tokens 与规范",
         "正式组件与状态",
         "第二业务独立验证"
       ],
-      "deliverables": [],
+      "deliverables": [
+        "examples/reading-candidates/handheld-night.html"
+      ],
       "passCondition": "依赖主视觉确认及执行授权",
-      "evidence": [],
+      "evidence": [
+        "reports/BROWSER-REVIEW.md: D＋C 合成样板"
+      ],
       "unresolved": [
-        "本次范围止于候选，不提前工程化"
+        "设计规范、正式组件、跨业务验证及风格包注册"
       ]
     }
   ],
@@ -113,7 +120,8 @@
     "examples/reading-candidates/board.js",
     "reports/PHASE-REPORT.md",
     "reports/verification.json",
-    "reports/BROWSER-REVIEW.md"
+    "reports/BROWSER-REVIEW.md",
+    "examples/reading-candidates/handheld-night.html"
   ],
   "prototypeVersion": "0.2.0"
 }

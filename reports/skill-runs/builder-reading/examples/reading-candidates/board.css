@@ -92,3 +92,58 @@
 @media (max-width:450px) {
   .e-title { margin: 38px 0 30px; }
 }
+
+.night-review {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 470px);
+  gap: clamp(28px, 7vw, 100px);
+  justify-content: center;
+  align-items: start;
+  padding-block: clamp(30px, 6vw, 78px);
+}
+.night-review .night-intro { padding-top: clamp(0px, 5vw, 80px); }
+.night-review h1 { margin: 0 0 8px; }
+.night-intro .lead { color: #4146a6; font-weight: 700; margin-bottom: 24px; }
+.night-intro p { margin-bottom: 18px; }
+.night-review-note { border-left: 2px solid #555bbd; padding-left: 13px; color: var(--muted); font-size: 14px; }
+.night-device { min-height: 0; }
+.night-device .lcd { padding: clamp(12px, 3vw, 20px); min-height: 0; }
+.night-device .lcd-head { font: 600 12px var(--font); }
+.night-landscape { margin: 12px 0 16px; height: 102px; }
+.night-post-office {
+  position: absolute;
+  left: 24px;
+  bottom: 11px;
+  width: 42px;
+  height: 32px;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  background: #a4556c;
+  border-top: 5px solid #e3a2ac;
+  box-shadow: 4px 4px 0 #2a233b;
+}
+.night-post-office i { width: 6px; height: 9px; background: #fde1a8; }
+.night-book h2 { font-size: clamp(24px, 4vw, 30px); margin: 0 0 12px; }
+.night-book p { font-size: 12px; color: #69587d; margin: 0 0 2px; }
+.night-device progress { margin-bottom: 7px; }
+.night-today { font-size: 12px; margin-bottom: 14px; }
+.night-milestone {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin-top: 17px;
+  padding: 8px 10px;
+  background: #ebddf2;
+  border-left: 3px solid #80709f;
+  font-size: 12px;
+}
+.night-milestone > span { font-size: 19px; color: #695286; }
+.night-milestone p { font-size: 11px; margin: 0; color: #5c4d6e; }
+@media (max-width: 720px) {
+  .night-review { grid-template-columns: minmax(0, 470px); }
+  .night-review .night-intro { padding-top: 0; }
+  .night-intro .lead { margin-bottom: 12px; }
+  .night-intro p:last-child { margin-bottom: 0; }
+}

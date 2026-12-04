@@ -10,17 +10,17 @@
       "tokens": null,
       "components": "styles/gameboy-reading-exploration/component-index.json",
       "assets": "styles/gameboy-reading-exploration/assets-manifest.json",
-      "preview": "examples/reading-candidates/index.html",
+      "preview": "examples/reading-candidates/handheld-night.html",
       "acceptance": {
-        "scope": "三方向研究候选；不是正式风格包",
-        "report": "reports/PHASE-REPORT.md",
-        "visualConfirmed": false,
-        "runtimeVerified": false,
+        "scope": "六套候选及 D＋C 合成样板；已确认方向",
+        "report": "reports/BROWSER-REVIEW.md",
+        "visualConfirmed": true,
+        "runtimeVerified": true,
         "reuseVerified": false
       },
       "limitations": [
         "无 canonical tokens 或生产组件",
-        "未运行浏览器/桌面/移动视觉验收",
+        "合成样板通过桌面、窄屏和关键操作检查；最终视觉验收与跨业务复用待做",
         "不得按生产消费规范使用"
       ]
     }

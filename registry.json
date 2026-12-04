@@ -151,6 +151,40 @@
         "independentTaskManagerUpgradedTo": "0.1.0-candidate.5",
         "consumerUpgradeReport": "reports/2026-12-03-P09-STRICT-TYPES.md"
       }
+    },
+    {
+      "id": "night-handheld",
+      "status": "Implemented",
+      "version": "0.1.0-implemented.1",
+      "directionConfirmed": true,
+      "productionReady": false,
+      "path": "styles/night-handheld",
+      "components": [
+        {
+          "id": "NightHandheldFrame",
+          "path": "styles/night-handheld/components/NightHandheldFrame.vue",
+          "version": "0.1.0-implemented.1",
+          "status": "Implemented"
+        },
+        {
+          "id": "NightMilestone",
+          "path": "styles/night-handheld/components/NightMilestone.vue",
+          "version": "0.1.0-implemented.1",
+          "status": "Implemented"
+        }
+      ],
+      "design": "styles/night-handheld/DESIGN.md",
+      "tokens": "styles/night-handheld/tokens.json",
+      "assets": [],
+      "preview": "apps/night-handheld-review/index.html",
+      "humanVisualAcceptance": {
+        "date": "2026-12-05",
+        "scope": "D+C static prototype only",
+        "path": "reports/skill-runs/builder-reading/examples/reading-candidates/handheld-night.html"
+      },
+      "validation": {
+        "crossProject": "pending"
+      }
     }
   ],
   "lifecycle": [

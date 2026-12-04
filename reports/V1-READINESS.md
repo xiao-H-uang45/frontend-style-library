@@ -34,7 +34,7 @@
 | P05 / P09 | 更多组件、浏览器与设备 | 两页已验证双向焦点循环；任务页完成 15/15 冻结场景。真机触控待补 |
 | P05 / P09 | 跨平台安装 | 其他操作系统、Node 版本和真正新机器另行运行 |
 | P01 / P02 | 部分来源与第三方包实跑 | 取得证据或明确终止采用 |
-| P08 | 新风格完整生产 | 已选 D＋C，夜读掌机合成样板已完成浏览器冒烟，待视觉验收及正式工程化。见 reports/skill-runs/builder-reading/reports/BROWSER-REVIEW.md |
+| P08 | 新风格完整生产 | D＋C 原型已获视觉验收。night-handheld 0.1.0-implemented.1 的首个 Vue 样板已通过构建及浏览器关键操作，待人工核对组件版及第二业务复用验证。见 reports/skill-runs/builder-reading/reports/BROWSER-REVIEW.md |
 
 当前无新审美选择阻塞。普通技术补测继续由 AI 处理，子任务通过不会自动升级整个阶段或 Verified/Stable。
 

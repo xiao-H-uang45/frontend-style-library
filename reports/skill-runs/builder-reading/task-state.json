@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "updated": "2026-12-05",
   "status": "Draft",
-  "phase": "combined-sample-review",
+  "phase": "componentized-sample-review",
   "goal": "以同一阅读记录业务比较明显不同的 Game Boy 复古方向",
   "inputs": {
     "request": "request.json",
@@ -70,7 +70,7 @@
     {
       "id": "visual-gate",
       "goal": "用户明确主视觉及边界",
-      "status": "direction-confirmed",
+      "status": "combined-prototype-user-accepted",
       "tasks": [
         "收集喜欢/一般/不喜欢",
         "明确密度、游戏化和中文正文偏好"
@@ -80,30 +80,34 @@
       ],
       "passCondition": "用户明确确认目标方向与适用范围",
       "evidence": [
-        "2026-12-05 用户确认方向；偏好记录指定 D 的掌机效果加 C 的内容元素"
+        "2026-12-05 用户确认方向；偏好记录指定 D 的掌机效果加 C 的内容元素",
+        "2026-12-05 用户在 D＋C 夜读掌机样板页回复验收通过"
       ],
-      "unresolved": [
-        "D＋C 合成样板的视觉验收待用户反馈"
-      ]
+      "unresolved": []
     },
     {
       "id": "engineering",
       "goal": "确认后建设正式风格资产",
-      "status": "combined-prototype-browser-checked",
+      "status": "first-business-implemented",
       "tasks": [
         "canonical Tokens 与规范",
         "正式组件与状态",
         "第二业务独立验证"
       ],
       "deliverables": [
-        "examples/reading-candidates/handheld-night.html"
+        "styles/night-handheld/DESIGN.md",
+        "styles/night-handheld/tokens.json",
+        "styles/night-handheld/index.ts",
+        "apps/night-handheld-review/index.html"
       ],
       "passCondition": "依赖主视觉确认及执行授权",
       "evidence": [
-        "reports/BROWSER-REVIEW.md: D＋C 合成样板"
+        "reports/BROWSER-REVIEW.md: D＋C 合成样板",
+        "reports/BROWSER-REVIEW.md: Vue 组件化样板"
       ],
       "unresolved": [
-        "设计规范、正式组件、跨业务验证及风格包注册"
+        "组件化版人工视觉核对",
+        "第二业务独立验证和正式发行"
       ]
     }
   ],
@@ -121,7 +125,11 @@
     "reports/PHASE-REPORT.md",
     "reports/verification.json",
     "reports/BROWSER-REVIEW.md",
-    "examples/reading-candidates/handheld-night.html"
+    "examples/reading-candidates/handheld-night.html",
+    "styles/night-handheld/DESIGN.md",
+    "styles/night-handheld/tokens.json",
+    "styles/night-handheld/index.ts",
+    "apps/night-handheld-review/index.html"
   ],
   "prototypeVersion": "0.2.0"
 }

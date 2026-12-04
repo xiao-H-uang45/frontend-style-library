@@ -1,0 +1,96 @@
+:where(.sf-theme-night-handheld).nh-frame {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  background: var(--nh-shell);
+  color: var(--nh-ink);
+  border: var(--nh-border-strong) solid var(--nh-shell-edge);
+  border-radius: var(--nh-shell-radius);
+  padding: var(--nh-shell-padding);
+  box-shadow: var(--nh-shell-shadow);
+  font: var(--nh-text) / var(--nh-line) var(--nh-font);
+}
+
+.nh-frame :where(*, *::before, *::after) { box-sizing: border-box; }
+
+:where(.sf-theme-night-handheld) .nh-screen {
+  background: var(--nh-paper);
+  border: var(--nh-bezel-width) solid var(--nh-bezel);
+  padding: var(--nh-screen-padding);
+  box-shadow: var(--nh-screen-shadow);
+  overflow-wrap: anywhere;
+}
+
+:where(.sf-theme-night-handheld) :is(.nh-marking, .nh-footer) {
+  color: var(--nh-shell-label);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nh-space-2);
+  font: 700 var(--nh-micro) var(--nh-font-mono);
+  letter-spacing: var(--nh-tracking);
+}
+
+:where(.sf-theme-night-handheld) .nh-marking { margin-block-end: var(--nh-space-4); }
+:where(.sf-theme-night-handheld) .nh-footer { margin-block-start: var(--nh-space-5); }
+
+:where(.sf-theme-night-handheld) .nh-milestone {
+  display: flex;
+  align-items: center;
+  gap: var(--nh-space-2);
+  background: var(--nh-milestone-bg);
+  border-inline-start: var(--nh-milestone-edge) solid var(--nh-milestone-border);
+  padding: var(--nh-space-1) var(--nh-space-2);
+  font-size: var(--nh-text);
+}
+
+:where(.sf-theme-night-handheld) .nh-milestone-icon {
+  color: var(--nh-milestone-icon);
+  font-size: var(--nh-symbol);
+}
+
+:where(.sf-theme-night-handheld) .nh-milestone p {
+  color: var(--nh-muted);
+  font-size: var(--nh-small);
+  margin: 0;
+}
+
+:where(.sf-theme-night-handheld) :focus-visible {
+  outline: var(--nh-border-strong) solid var(--nh-focus);
+  outline-offset: var(--nh-border-strong);
+}
+
+:where(.sf-theme-night-handheld) .sf-button {
+  font: 700 var(--nh-text) var(--nh-font);
+  min-block-size: var(--nh-target);
+  padding: var(--nh-space-1) var(--nh-space-2);
+  border: var(--nh-border-strong) solid var(--nh-action);
+  background: var(--nh-action);
+  color: var(--nh-action-label);
+  cursor: pointer;
+}
+
+:where(.sf-theme-night-handheld) .sf-button[data-variant="secondary"] {
+  background: var(--nh-paper);
+  color: var(--nh-action);
+}
+
+:where(.sf-theme-night-handheld) .sf-progress__heading {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nh-space-1);
+}
+
+:where(.sf-theme-night-handheld) .sf-progress__bar {
+  appearance: none;
+  border: var(--nh-border-strong) solid var(--nh-progress-edge);
+  padding: var(--nh-border-strong);
+  inline-size: 100%;
+  block-size: var(--nh-progress-size);
+  display: block;
+  background: var(--nh-progress-track);
+  margin-block: var(--nh-space-1);
+}
+
+:where(.sf-theme-night-handheld) .sf-progress__bar::-webkit-progress-bar { background: var(--nh-progress-track); }
+:where(.sf-theme-night-handheld) .sf-progress__bar::-webkit-progress-value { background: var(--nh-progress-fill); }
+:where(.sf-theme-night-handheld) .sf-progress__bar::-moz-progress-bar { background: var(--nh-progress-fill); }

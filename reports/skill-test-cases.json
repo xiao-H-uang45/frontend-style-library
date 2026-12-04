@@ -76,6 +76,15 @@
   },
   "personalInstallation": {
     "status": "not-installed",
-    "reason": "personal directory write was denied; authenticated fallback checkout could not be opened; project-scoped deliverables retained"
+    "reason": "Managed workspace denied creating the first link in the Codex user skill directory.",
+    "target": "~/.agents/skills",
+    "latestAttempt": {
+      "date": "2026-12-04",
+      "method": "Link the version-controlled skill directories from the Codex user skill directory.",
+      "writeResult": "Operation not permitted; no links installed",
+      "cleanProjectDiscovery": "Blocked before skills/list because the local Codex app server could not open its SQLite state under ~/.codex.",
+      "inspectorResult": "Passed against Meadow 0.1.0-candidate.7 and the registered Stable SfDateInput source hash.",
+      "acceptance": "Discover both skills from an unrelated project in local Codex and complete a minimal style-consumer reuse run."
+    }
   }
 }

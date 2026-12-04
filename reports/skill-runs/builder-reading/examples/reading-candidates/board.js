@@ -52,7 +52,7 @@
   document.querySelector('#preference-form').addEventListener('submit', event => {
     event.preventDefault();
     const preferences = Object.fromEntries(new FormData(event.currentTarget).entries());
-    const payload = { schemaVersion: 1, exploration: 'gameboy-reading', version: '0.1.0', mainVisualConfirmed: false, purpose: 'preference-record-only', preferences };
+    const payload = { schemaVersion: 1, exploration: 'gameboy-reading', version: '0.2.0', mainVisualConfirmed: false, purpose: 'preference-record-only', preferences };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a'); link.href = url; link.download = 'reading-visual-preferences.json';

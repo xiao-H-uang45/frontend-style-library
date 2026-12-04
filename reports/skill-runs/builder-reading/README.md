@@ -1,6 +1,6 @@
 # 读档：Game Boy 阅读记录方向探索
 
-直接打开 [候选对比板](examples/reading-candidates/index.html)，无需安装或运行服务。A 原生液晶、B 卡带书架、C 夜读冒险使用相同业务数据，提供独立页数演示和偏好 JSON 下载。所有图片形态由本地 CSS 与普通字符绘制，无在线依赖。
+直接打开 [候选对比板](examples/reading-candidates/index.html)，无需安装或运行服务。A 原生液晶、B 卡带书架、C 夜读冒险、D 彩屏掌机、E 编辑书刊、F 撞色工作台使用相同业务数据，提供独立页数演示和偏好 JSON 下载。所有图片形态由本地 CSS 与普通字符绘制，无在线依赖。
 
 本次状态为 **Draft / 研究与候选**。主视觉未确认，已停在审美闸门。没有建设正式组件或宣称完成桌面 / 移动视觉验收。
 
@@ -10,4 +10,4 @@
 - [任务状态](task-state.json)：阶段依赖、通过条件、证据与阻塞。
 - [方向简报](styles/gameboy-reading-exploration/DIRECTION-BRIEF.md)：候选假设与技术边界。
 
-2026-12-04 已用内置浏览器验证桌面、窄屏及关键记录交互。人工确认、下载文件内容、file URL 与移动真机仍待验。见 [人工审核报告](reports/BROWSER-REVIEW.md)。
+2026-12-04 至 05 已用内置浏览器验证桌面、窄屏及关键记录交互。人工确认、下载文件内容、file URL 与移动真机仍待验。见 [人工审核报告](reports/BROWSER-REVIEW.md)。

@@ -1,7 +1,7 @@
 {
   "id": "gameboy-reading-exploration",
   "version": "0.1.0",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "status": "Draft",
   "phase": "visual-review",
   "goal": "以同一阅读记录业务比较明显不同的 Game Boy 复古方向",
@@ -44,10 +44,10 @@
     },
     {
       "id": "candidates",
-      "goal": "同业务三方向可浏览比较",
+      "goal": "同业务六方向可浏览比较",
       "status": "browser-smoke-passed",
       "tasks": [
-        "自主实现三种候选",
+        "自主实现六种候选，包含同机身彩屏与两个非掌机排版方向",
         "提供轻交互与偏好导出",
         "进行静态和纯函数检查"
       ],
@@ -56,7 +56,7 @@
       ],
       "passCondition": "候选区别涉及布局、组件形态及游戏化；离线可打开；无外部依赖",
       "evidence": [
-        "examples/reading-candidates/index.html: A/B/C 同业务对比",
+        "examples/reading-candidates/index.html: A–F 同业务对比",
         "board.js: 页码与偏好导出演示",
         "reports/PHASE-REPORT.md: 语法、静态检查、纯函数 10/10",
         "reports/BROWSER-REVIEW.md"
@@ -114,5 +114,6 @@
     "reports/PHASE-REPORT.md",
     "reports/verification.json",
     "reports/BROWSER-REVIEW.md"
-  ]
+  ],
+  "prototypeVersion": "0.2.0"
 }

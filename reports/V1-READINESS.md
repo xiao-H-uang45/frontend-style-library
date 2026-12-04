@@ -1,6 +1,6 @@
 # V1 当前可用范围
 
-更新：2026-12-03。工程 0.4.1-engineering.1；主库和学习任务示例均使用 Meadow 0.1.0-candidate.5。用户已确认主视觉及两个业务的原始视觉基线。当前保持 Candidate、productionReady=false，不宣称整个 V1 或 P09 完成。
+更新：2026-12-03。工程 0.4.1-engineering.1；主库为 Meadow 0.1.0-candidate.6，学习任务示例仍使用 0.1.0-candidate.5。用户已确认主视觉及两个业务的原始视觉基线。当前保持 Candidate、productionReady=false，不宣称整个 V1 或 P09 完成。
 
 ## 阶段与入口
 
@@ -53,3 +53,7 @@
 ## P05 / P09 · 2026-12-04 Safari 复验
 
 Safari 权限已验证。学习任务弹窗的 Option+Tab 可遍历各控件，末尾继续按键未直接回到首按钮；键盘打开后 Escape 可返回触发按钮。仍待完整焦点循环、反向路径、背景交互及开启减少动效后的验证。前次 Safari 权限阻塞为历史记录。详见 2026-12-04-P05-P09-SAFARI.md。
+
+## P05 · 弹窗首尾修正
+
+番茄钟设置在内置浏览器和 Safari 通过双向首尾循环与 Escape 焦点返回，主库为 candidate.6。P09 冻结示例仍为 candidate.5。完整背景隔离与实际减少动效仍待验证。详见 2026-12-04-P05-DIALOG-FOCUS.md。

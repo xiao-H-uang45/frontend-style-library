@@ -81,6 +81,25 @@ describe('candidate component contracts in jsdom (not browser acceptance)', () =
     expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
     expect(wrapper.get('dialog').attributes('open')).toBeUndefined(); expect(document.activeElement).toBe(trigger)
   })
+  it('wraps dialog focus at both ends and skips a disabled footer control', async () => {
+    const wrapper = render(SfDialog, {
+      props: { title: '设置', open: true },
+      slots: { footer: '<button id="save">保存</button><button disabled>禁用</button>' }
+    })
+    await nextTick()
+    const first = wrapper.get<HTMLButtonElement>('.sf-dialog__close').element
+    const last = wrapper.get<HTMLButtonElement>('#save').element
+    // jsdom cannot measure visibility, so only the boundary handler is tested here.
+    for (const button of [first, last]) {
+      Object.defineProperty(button, 'checkVisibility', { value: () => true })
+    }
+
+    first.focus()
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }))
+    expect(document.activeElement).toBe(last)
+    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
+    expect(document.activeElement).toBe(first)
+  })
   it('dialog reports unsupported platform instead of pretending to provide a modal', async () => {
     const method=HTMLDialogElement.prototype.showModal
     try {

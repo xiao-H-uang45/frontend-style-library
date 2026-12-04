@@ -1,6 +1,6 @@
 # 候选组件使用说明
 
-当前风格包为 0.1.0-candidate.5；Button 类型契约为 candidate.5，五个其他基础组件为 candidate.2，Input/Select 为 candidate.4，TimerDisplay 为 candidate.3，以 component-index.json 为准。用户已验收视觉基线及完整番茄业务页面；当前状态保持 Candidate，不作为 Stable 资产发布。
+当前风格包为 0.1.0-candidate.6；Dialog 为 candidate.6，Button 为 candidate.5，四个其他基础组件为 candidate.2，Input/Select 为 candidate.4，TimerDisplay 为 candidate.3，以 component-index.json 为准。用户已验收视觉基线及完整番茄业务页面；当前状态保持 Candidate，不作为 Stable 资产发布。
 
 ```vue
 <script setup lang="ts">

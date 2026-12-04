@@ -1,5 +1,9 @@
 # 变更记录
 
+## 0.1.0-candidate.6 · 2026-12-04
+
+SfDialog 按 Tab 或 Shift+Tab 跨过首尾时，焦点回到弹窗另一端。中间控件顺序和背景隔离继续由原生模态处理。番茄钟设置已在内置浏览器和 Safari 验证；任务示例及既有验收 HTML 保留各自原版本。
+
 ## 0.1.0-candidate.5 · 2026-12-03
 
 SfButton 补齐原生 ButtonHTMLAttributes 的公开类型，使用 @vue-ignore 维持原生属性透传的运行语义；未新增运行时 props。Tokens 数值、CSS、交互与视觉不变。严格 Vue/TypeScript 检查及同依赖构建比较见 TYPECHECK-INSTALL 报告。第二业务仍冻结使用 candidate.4，不自动改 vendor 或覆盖历史消费证据。

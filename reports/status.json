@@ -122,7 +122,7 @@
     "dataIntegrity": "passed",
     "unitTests": {
       "nodePassed": 39,
-      "domPassed": 24,
+      "domPassed": 25,
       "failed": 0,
       "browserCasesPassed": 0
     },
@@ -211,7 +211,8 @@
       "nativeAppInspection": "denied by computer-use safety policy",
       "automaticApprovalReviewRejected": false,
       "safariReport": "reports/2026-12-04-P05-P09-SAFARI.md",
-      "strictFocusCycle": "not-passed; Safari AX targets at boundary were page and dialog container"
+      "strictFocusCycle": "passed in current Pomodoro settings on Safari and in-app browser; P09 pinned example pending upgrade",
+      "dialogFocusFixReport": "reports/2026-12-04-P05-DIALOG-FOCUS.md"
     }
   },
   "userFeedback": {
@@ -253,14 +254,14 @@
   },
   "latestEngineering": {
     "version": "0.4.1-engineering.1",
-    "canonicalStyleVersion": "0.1.0-candidate.5",
+    "canonicalStyleVersion": "0.1.0-candidate.6",
     "secondBusinessStyleVersion": "0.1.0-candidate.5",
     "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
-    "testsPassed": 82,
+    "testsPassed": 83,
     "componentLibraryRuntimeBytesIdentical": true,
     "phase": "P09",
     "latestSubtask": "strict consumer typecheck passed",
-    "latestReport": "reports/2026-12-03-P09-STRICT-TYPES.md",
+    "latestReport": "reports/2026-12-04-P05-DIALOG-FOCUS.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
     "browserVerificationStatus": "partial; Safari permission resolved"
   }

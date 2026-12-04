@@ -10,7 +10,7 @@
 | P04–P05 | styles/pixel-art、component-workbench.html、十类组件和 Tokens | 独立构建、SSR 及通用工程测试；主库/工作台/番茄钟/TS 测试严格检查 |
 | P06 | 授权字体和原创业务美术 | manifest、哈希、许可；不是全种类素材包 |
 | P07 | pomodoro.html、examples/pomodoro | 功能、存档、统计、桌面/移动与人工验收 |
-| P08 | skills/style-builder、skills/style-consumer | 项目内独立调用；个人目录安装未完成 |
+| P08 | skills/style-builder、skills/style-consumer | 项目内独立调用；个人目录安装及桌面环境发现通过，独立项目 Codex 调用待验 |
 | P09 | task-manager.html、examples/task-manager | 独立会话开发、7/7 复用、19 项业务测试、15/15 关键场景、严格 JS/TS/Vue 检查、隔离安装及构建 |
 | P10 | 日期输入候选、生命周期流程 | 日期输入走通 Draft→Candidate→Implemented→Verified→Stable，并已导出 |
 
@@ -33,7 +33,7 @@
 | P05 / P09 | 减少动效覆盖 | Safari 已验证两页按钮；扩大组件或平台时分别验证 |
 | P05 / P09 | 更多组件、浏览器与设备 | 两页已验证双向焦点循环；任务页完成 15/15 冻结场景。真机触控待补 |
 | P05 / P09 | 跨平台安装 | 其他操作系统、Node 版本和真正新机器另行运行 |
-| P08 | 个人技能目录安装 | 写入、身份、同步及实际安装验证成功 |
+| P08 | 从其他项目调用个人技能 | 在无关项目的独立本地 Codex 会话调用 `$style-consumer` |
 | P01 / P02 | 部分来源与第三方包实跑 | 取得证据或明确终止采用 |
 | P08 | 新风格完整生产 | builder 仅验证到研究/候选/审美闸门，第二正式风格未完成 |
 
@@ -71,4 +71,4 @@ P10 日期组件第二业务复用见 2026-12-04-P10-POMODORO-DATE-REUSE.md。
 
 P10 真机复测包已准备并通过文件完整性及本机 HTTP 校验。iQOO 13 自带浏览器触控验收通过，见 2026-12-04-P10-MOBILE-QA.md。
 
-P08 消费脚本已在独立解压目录复跑，能核对 Stable 组件状态及已登记的源码哈希。个人全局安装尚未完成。
+P08 两份技能已链接到用户目录，Codex 桌面环境检出两项安装。独立 Git 目录通过已安装路径运行消费脚本并复用稳定日期组件，构建和 jsdom 日期交互通过。当前受管理终端无法启动第二个本地 Codex 服务，独立项目中的模型调用仍待验。详见 skill-test-cases.json。

@@ -75,16 +75,15 @@
     "bundledQuickValidator": "attempted; not completed because PyYAML is unavailable"
   },
   "personalInstallation": {
-    "status": "not-installed",
-    "reason": "Managed workspace denied creating the first link in the Codex user skill directory.",
+    "status": "installed-and-discovered-in-desktop-environment",
     "target": "~/.agents/skills",
     "latestAttempt": {
       "date": "2026-12-04",
-      "method": "Link the version-controlled skill directories from the Codex user skill directory.",
-      "writeResult": "Operation not permitted; no links installed",
-      "cleanProjectDiscovery": "Blocked before skills/list because the local Codex app server could not open its SQLite state under ~/.codex.",
-      "inspectorResult": "Passed against Meadow 0.1.0-candidate.7 and the registered Stable SfDateInput source hash.",
-      "acceptance": "Discover both skills from an unrelated project in local Codex and complete a minimal style-consumer reuse run."
+      "method": "User created links to both version-controlled skill directories from a local Mac terminal.",
+      "discovery": "Codex desktop environment reports both skill installation roots under ~/.agents/skills.",
+      "inspectorResult": "Ran via the installed consumer path from a separate Git project. Validated Meadow 0.1.0-candidate.7 and SfDateInput 0.1.0 (Stable).",
+      "componentSmoke": "A fresh Vue booking sample reused the unmodified SfDateInput and shared CSS. Vite production build passed. The built bundle passed label association, required attribute and date update checks in jsdom.",
+      "cleanProjectCodexInvocation": "Pending. Managed shell could not start a secondary local Codex app server (Operation not permitted), so the independent model invocation from an unrelated project was not observed."
     }
   }
 }

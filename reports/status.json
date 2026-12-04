@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "milestone": "two-business-pages-human-accepted",
   "overall": "in-progress",
   "phases": [
@@ -86,7 +86,7 @@
     },
     {
       "phase": "09",
-      "status": "strict consumer JS/TS and isolated install/build passed; historical human visual baseline accepted; motion and browser release checks remain",
+      "status": "15/15 frozen scenarios passed on candidate.6; original human visual acceptance retained; current release remains Candidate",
       "passed": false,
       "acceptanceEvidence": {
         "date": "2026-12-03",
@@ -98,7 +98,7 @@
         "scope": "human acceptance of the corrected learning-task page and select alignment after delivery; unrun release checks remain unverified",
         "originalArtifact": "task-manager.html"
       },
-      "releaseChecks": "Dialog keyboard and sampled reduced motion passed; see reports/2026-12-04-P05-P09-DIALOG-MOTION.md"
+      "releaseChecks": "reports/2026-12-04-P09-CANDIDATE6-MATRIX.md"
     },
     {
       "phase": "10",
@@ -141,7 +141,7 @@
       "checkJs": false,
       "excluded": "Root JS internals still unchecked; second business covered by separate P09 strict/checkJs configuration"
     },
-    "browserInteractions": "scoped Pomodoro checks passed; native focus-cycle follow-up pending",
+    "browserInteractions": "Both example dialogs passed scoped browser keyboard checks; task manager passed its 15 frozen scenarios.",
     "responsiveScreenshots": "Pomodoro desktop1280 and mobile390 captured",
     "humanVisualAcceptance": "Pomodoro and corrected task manager accepted in their recorded versions/scopes",
     "tokenAudit": {
@@ -175,7 +175,7 @@
       "businessTestsPassed": 19,
       "applicableKindsReused": "7/7",
       "tokenAudit": "238/238 eligible app+shared CSS and SVG statements",
-      "frozenCriticalCases": "14/15 fully evidenced; reduced-motion portion remains",
+      "frozenCriticalCases": "15/15 in the scoped browser checks",
       "humanAcceptance": "passed",
       "report": "reports/2026-12-03-CROSS-PROJECT.md",
       "strictTypecheck": {
@@ -186,7 +186,8 @@
         "report": "reports/2026-12-03-P09-STRICT-TYPES.md"
       },
       "initialProvidedAssetsUnchanged": 33,
-      "controlledUpgrade": "candidate.5 to candidate.6; verified hashes for 33 supplied files, 8 updated"
+      "controlledUpgrade": "candidate.5 to candidate.6; verified hashes for 33 supplied files, 8 updated",
+      "currentMatrix": "reports/2026-12-04-P09-CANDIDATE6-MATRIX.md"
     },
     "engineeringFollowup": {
       "report": "reports/2026-12-03-ENGINEERING-FOLLOWUP.md",
@@ -214,7 +215,8 @@
       "strictFocusCycle": "passed for both examples in Safari and in-app browser",
       "dialogFocusFixReport": "reports/2026-12-04-P05-DIALOG-FOCUS.md",
       "backgroundIsolation": "task manager search field behind modal tested in in-app browser",
-      "dialogMotionReport": "reports/2026-12-04-P05-P09-DIALOG-MOTION.md"
+      "dialogMotionReport": "reports/2026-12-04-P05-P09-DIALOG-MOTION.md",
+      "taskManagerBusinessMatrix": "reports/2026-12-04-P09-CANDIDATE6-MATRIX.md"
     }
   },
   "userFeedback": {
@@ -246,8 +248,7 @@
     "state": "usable-candidate",
     "stable": false,
     "remaining": [
-      "reduced-motion activation",
-      "complete keyboard cycle and cross-browser checks",
+      "broader component and browser coverage, including physical mobile touch",
       "personal Skill installation",
       "remaining source/third-party runtime research gaps",
       "other-platform/Node-version installation checks"
@@ -262,9 +263,9 @@
     "testsPassed": 83,
     "componentLibraryRuntimeBytesIdentical": true,
     "phase": "P09",
-    "latestSubtask": "strict consumer typecheck passed",
-    "latestReport": "reports/2026-12-04-P05-P09-DIALOG-MOTION.md",
+    "latestSubtask": "P09 candidate.6 frozen scenarios passed",
+    "latestReport": "reports/2026-12-04-P09-CANDIDATE6-MATRIX.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
-    "browserVerificationStatus": "partial; Safari permission resolved"
+    "browserVerificationStatus": "P09 15/15 in scoped browsers; broader coverage pending"
   }
 }

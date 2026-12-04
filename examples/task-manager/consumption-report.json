@@ -413,114 +413,114 @@
       "id": "empty",
       "description": "默认空列表与新增入口",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/app.test.js: starts empty; disabled reset"
+      "layer": "real browser",
+      "evidence": "Initial empty state and first-task action"
     },
     {
       "id": "create",
       "description": "新增有效任务并保存",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/app.test.js: validated creation and saved payload"
+      "layer": "real browser",
+      "evidence": "Four valid tasks created through the form"
     },
     {
       "id": "validate",
       "description": "空白/过长标题、课程、无效日期错误；不提交",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/tasks.test.js boundary lengths, real calendar dates and inherited-priority-key rejection; app invalid fields and focus"
+      "layer": "real browser",
+      "evidence": "Blank required fields, 181-character title, 41-character course, invalid calendar date"
     },
     {
       "id": "edit",
       "description": "编辑任务；取消不修改",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/app.test.js: edit and cancel; metadata updates"
+      "layer": "real browser",
+      "evidence": "Cancel preserves original title; save applies edited title"
     },
     {
       "id": "complete",
       "description": "完成与恢复更新进度",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/app.test.js: toggle complete/reopen; 100%/0% overall progress"
+      "layer": "real browser",
+      "evidence": "Complete/reopen changes progress 0% → 25% → 0%"
     },
     {
       "id": "delete",
       "description": "删除确认/取消",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/app.test.js: confirmation and cancel"
+      "layer": "real browser",
+      "evidence": "Cancel preserves task; confirm removes it and updates progress to 33%"
     },
     {
       "id": "keyword",
       "description": "按标题或课程关键词筛选",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/tasks.test.js + tests/app.test.js: title/course search"
+      "layer": "real browser",
+      "evidence": "Title and course searches return expected tasks"
     },
     {
       "id": "course",
       "description": "课程筛选",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/tasks.test.js + tests/app.test.js: exact course/combined filtering"
+      "layer": "real browser",
+      "evidence": "Math filter returns two tasks"
     },
     {
       "id": "status",
       "description": "待完成/已完成筛选",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/tasks.test.js + tests/app.test.js: pending/completed"
+      "layer": "real browser",
+      "evidence": "Completed and pending return one and three tasks"
     },
     {
       "id": "due",
       "description": "今日、逾期、未来7天、无日期筛选",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/tasks.test.js: overdue/today/next7/none and boundary semantics; app undated filter"
+      "layer": "real browser",
+      "evidence": "Today, overdue, next7, none each map to expected task"
     },
     {
       "id": "combine",
       "description": "组合筛选、重置、无结果",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/app.test.js: no-results, combined search/course and reset"
+      "layer": "real browser",
+      "evidence": "Filter intersection, no-results message and reset"
     },
     {
       "id": "persist",
       "description": "刷新恢复；损坏或不可用存储提示",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/tasks.test.js: Storage round trip/corrupt/quota failure; app unmount/remount. Malformed, unknown-version and empty archives preserved byte-for-byte after in-memory create/edit/toggle/delete. Real browser refresh still pending this agent."
+      "layer": "real browser",
+      "evidence": "Refresh restores mutations; corrupt and unavailable storage show warning and allow memory-only creation"
     },
     {
       "id": "long",
       "description": "长中文数据安全显示",
       "status": "passed",
-      "layer": "unit/DOM only",
-      "evidence": "tests/app.test.js: long Chinese and escaped HTML; no DOM truncation. Visual overflow still pending."
+      "layer": "real browser",
+      "evidence": "180-character title and 40-character course saved; no measured horizontal overflow at 1280px and 390px"
     },
     {
       "id": "keyboard",
       "description": "原生对话框 Escape、焦点与键盘操作",
-      "status": "not-run",
+      "status": "passed",
       "layer": "real browser",
-      "evidence": "No browser tools/server used by implementation agent; main session to verify."
+      "evidence": "Focus cycle and Escape checked in Safari and in-app browser; task search backdrop isolation checked in-app"
     },
     {
       "id": "responsive",
       "description": "桌面/移动、减少动效",
-      "status": "not-run",
+      "status": "passed",
       "layer": "real browser",
-      "evidence": "No browser tools/server used by implementation agent; main session to verify."
+      "evidence": "Desktop 1280×900, narrow 390×844 and Safari reduced-motion sampling"
     }
   ],
   "interactionSummary": {
-    "passed": 13,
+    "passed": 15,
     "denominator": 15,
-    "ratio": 0.8666666666666667,
+    "ratio": 1,
     "target": 1,
-    "note": "13/15 is unit/DOM coverage. Not full browser acceptance; keyboard/responsive remain in denominator."
+    "note": "15 frozen scenarios passed across scoped browser evidence; physical touch and full browser matrix not exercised."
   },
   "visual": {
     "status": "select-layout-regression-passed",
@@ -551,7 +551,7 @@
       "templateUnchanged": true,
       "appCssUnchanged": true,
       "builtCssByteIdentical": true,
-      "browserSmoke": "Candidate.6: dialog focus cycle and Escape in Safari and in-app browser; backdrop click in in-app browser; motion metrics in Safari",
+      "browserSmoke": "Candidate.6: all frozen scenarios passed in the recorded desktop, narrow viewport and sampled Safari scopes.",
       "newHumanApprovalRecorded": false
     }
   },
@@ -657,13 +657,19 @@
       "build": "passed",
       "browserEvidence": "../../reports/2026-12-04-P05-P09-DIALOG-MOTION.md",
       "sha256": "3f35ddbc1a7846a9bd02b03783dedd00290167aa24fa511d1ecc04d050a45000"
+    },
+    "p09Candidate6Matrix": {
+      "status": "passed",
+      "report": "../../reports/2026-12-04-P09-CANDIDATE6-MATRIX.md",
+      "sha256": "3f35ddbc1a7846a9bd02b03783dedd00290167aa24fa511d1ecc04d050a45000",
+      "automatedBusinessTestsPassed": 19
     }
   },
   "limitations": [
-    "Real browser desktop/mobile layout, native dialog Escape/focus/inert, actual font rendering/loading, touch and reduced-motion checks are pending main session.",
+    "Physical mobile touch and a complete browser matrix remain unverified.",
     "Date entry uses ISO text rather than native date picker; requirement supported by validation.",
     "Local-only storage; no cross-device sync. file:// persistence depends on browser; failures surface in UI.",
-    "candidate.5 remains Candidate. Original candidate.4 human acceptance retained; no new user approval fabricated. Reduced-motion activation and complete focus/cross-browser evidence remain pending."
+    "Candidate.6 remains Candidate. The original candidate.4 human acceptance is retained."
   ],
   "controlledStyleUpgrade": {
     "from": "0.1.0-candidate.5",

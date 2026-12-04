@@ -1,20 +1,20 @@
 # V1 当前可用范围
 
-更新：2026-12-03。工程 0.4.1-engineering.1；主库及当前学习任务示例使用 Meadow 0.1.0-candidate.6。用户已确认主视觉及两个业务的原始视觉基线。当前保持 Candidate、productionReady=false，不宣称整个 V1 或 P09 完成。
+更新：2026-12-04。工程 0.4.1-engineering.1；主库及当前学习任务示例使用 Meadow 0.1.0-candidate.6。用户已确认主视觉及两个业务的原始视觉基线。当前保持 Candidate、productionReady=false，不宣称整个 V1 或 P09 完成。
 
 ## 阶段与入口
 
 | 阶段 | 当前可用资产 | 证据和边界 |
 | --- | --- | --- |
 | P01–P03 | pixel-style-board.html、六类候选及 Meadow 确认 | 原始来源、反馈、人工确认；部分研究资源仍有缺口 |
-| P04–P05 | styles/pixel-art、component-workbench.html、九类组件和 Tokens | 独立构建、SSR、63 项通用工程测试；主库/工作台/番茄钟/TS 测试严格检查 |
+| P04–P05 | styles/pixel-art、component-workbench.html、九类组件和 Tokens | 独立构建、SSR、64 项通用工程测试；主库/工作台/番茄钟/TS 测试严格检查 |
 | P06 | 授权字体和原创业务美术 | manifest、哈希、许可；不是全种类素材包 |
 | P07 | pomodoro.html、examples/pomodoro | 功能、存档、统计、桌面/移动与人工验收 |
 | P08 | skills/style-builder、skills/style-consumer | 项目内独立调用；个人目录安装未完成 |
-| P09 | task-manager.html、examples/task-manager | 独立会话开发、7/7 复用、19 项业务测试、严格 JS/TS/Vue 检查、隔离安装及构建 |
+| P09 | task-manager.html、examples/task-manager | 独立会话开发、7/7 复用、19 项业务测试、15/15 关键场景、严格 JS/TS/Vue 检查、隔离安装及构建 |
 | P10 | 日期输入候选、生命周期流程 | Draft→Candidate 和缺证据晋升拒绝；未实现候选组件 |
 
-## P09 最新子任务验收
+## P09 · 12 月 3 日严格类型子项（历史记录）
 
 详见 2026-12-03-P09-STRICT-TYPES.md。本子任务完成，P09 整体未完成。
 
@@ -31,7 +31,7 @@
 | 阶段 | 缺口 | 通过条件 |
 | --- | --- | --- |
 | P05 / P09 | 减少动效覆盖 | Safari 已验证两页按钮；扩大组件或平台时分别验证 |
-| P05 / P09 | 完整焦点循环、背景隔离、多浏览器 | 两页已验证双向循环；任务页覆盖一次真实背景点击 |
+| P05 / P09 | 更多组件、浏览器与设备 | 两页已验证双向焦点循环；任务页完成 15/15 冻结场景。真机触控待补 |
 | P05 / P09 | 跨平台安装 | 其他操作系统、Node 版本和真正新机器另行运行 |
 | P08 | 个人技能目录安装 | 写入、身份、同步及实际安装验证成功 |
 | P01 / P02 | 部分来源与第三方包实跑 | 取得证据或明确终止采用 |
@@ -46,7 +46,7 @@
 
 任务见 TASKS.md。近期报告：TYPECHECK-INSTALL、P09-STRICT-TYPES、SELECT-ALIGNMENT、CROSS-PROJECT。早期依赖不可获取、第二业务未严格检查或仍固定 candidate.4 的描述是历史状态，以后续证据及本文件为准。
 
-## P05 / P09 最新阻塞节点
+## P05 / P09 · 12 月 3 日浏览器阻塞（已解除）
 
 见 2026-12-03-P05-P09-BROWSER-BLOCKERS.md：已确认末尾 Tab 时文档失焦，而不是仅凭 BODY 推断背景获焦。具体宿主控件未观察。Safari 控制因电脑操作权限未授予而失败；当前浏览器仅提供 visibility/viewport，没有媒体模拟，实际减少动效条件仍为 false。生产组件、业务 HTML 均未改，阶段不记完整通过。需要可操作的第二浏览器与实际减少动效测试条件后继续。
 
@@ -61,3 +61,7 @@ Safari 权限已验证。学习任务弹窗的 Option+Tab 可遍历各控件，�
 ## P05 / P09 · 弹窗与减少动态效果
 
 学习任务已升级至 candidate.6，严格类型检查、19 项测试和导出通过。两个浏览器验证双向键盘循环和 Escape，内置浏览器验证任务页背景搜索框隔离。Safari 对两个交付页实测按钮过渡 0.1s → 0s → 0.1s。详见 2026-12-04-P05-P09-DIALOG-MOTION.md。
+
+## P09 · candidate.6 关键场景
+
+15/15 冻结场景通过。桌面 1280×900 和窄屏 390×844 的长中文任务无横向溢出。Safari 证据覆盖同一构建的弹窗键盘和抽样减少动效。原人工视觉验收保留在 candidate.4 档案，当前风格包仍为 Candidate。详见 2026-12-04-P09-CANDIDATE6-MATRIX.md。

@@ -15,6 +15,10 @@ for(const path of ['styles/pixel-art/components.css','examples/pomodoro/pomodoro
     if(!eligible.test(d.prop)) return
     const entry={path,line:d.source.start.line,property:d.prop,value:d.value}
     if(exempt.test(d.value)) {exemptions.push({...entry,reason:'structural zero, inheritance or transparent paint'});return}
+    if(d.prop === 'clip-path' && ['.pom-tomato-icon::before','.pom-tomato-icon::after'].includes(d.parent.selector)) {
+      exemptions.push({...entry,reason:'pixel tomato drawing geometry; color uses declared art tokens'})
+      return
+    }
     declarations.push({...entry,tokenized:d.value.includes('var(--sf-')})
     assert.ok(d.value.includes('var(--sf-'),`${path}:${entry.line}: design declaration needs token: ${d.value}`)
     assert.ok(!/#[a-f0-9]{3,8}\b|\b\d+(\.\d+)?(px|rem|ms)\b/i.test(d.value),`${path}:${entry.line}: literal design value`)

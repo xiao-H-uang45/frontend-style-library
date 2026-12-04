@@ -4,9 +4,11 @@ import { SfButton, SfPanel, SfInput, SfCheckbox, SfSelect, SfProgress, SfTabs, S
 import SfDateInput from '../../styles/pixel-art/candidates/SfDateInput.vue'
 import { dayKey } from './core/model.mjs'
 import TomatoGarden from './TomatoGarden.vue'
+import TomatoCount from './TomatoCount.vue'
 import { usePomodoro } from './usePomodoro'
 const {state,warning,error,summary,action,id} = usePomodoro()
-const title = ref(''), settingsOpen = ref(false), confirmOpen = ref(false), announcement = ref('')
+const title = ref(''), settingsOpen = ref(false), confirmOpen = ref(false)
+const announcement = ref<'focus' | 'rest' | null>(null)
 const modes = [{value:'focus',label:'专注'},{value:'short',label:'短休息'},{value:'long',label:'长休息'}]
 const modeName = computed(()=>modes.find(x=>x.value === state.value.mode)!.label)
 const selected = computed(()=>state.value.session?.taskTitle || state.value.tasks.find(x=>x.id === state.value.activeTaskId)?.title || '自由专注')
@@ -65,8 +67,8 @@ function clearRecordRange() {
 
 const maxWeek = computed(()=>Math.max(60,...summary.value.week.map(x=>x.seconds)))
 watch(()=>state.value.timer.status,(status,previous)=>{
-  if (status === 'finished' && previous === 'running') announcement.value = state.value.mode === 'focus' ? '本次专注完成，收获一颗番茄。休息一下吧。' : '休息结束，可以开始下一次专注了。'
-  else if (status === 'running') announcement.value = ''
+  if (status === 'finished' && previous === 'running') announcement.value = state.value.mode === 'focus' ? 'focus' : 'rest'
+  else if (status === 'running') announcement.value = null
 })
 function addTask() { if (action('task-add',{id:id(),title:title.value})) title.value = '' }
 function request(type: string, mode?: string) {
@@ -92,10 +94,10 @@ function saveSettings() { if (action('settings',{settings:{...draft.value}})) se
     <div class="pom-shell">
       <header class="pom-header"><a href="#main" class="pom-brand"><span aria-hidden="true" class="pom-mark">▦</span><span>番茄小田<small>TOMATO GROVE</small></span></a><SfButton variant="secondary" @click="openSettings">计时设置</SfButton></header>
       <main id="main">
-        <section class="pom-intro" aria-labelledby="welcome-title"><div><p class="pom-eyebrow">留一小块时间，给自己。</p><h1 id="welcome-title">专注一会儿，<br>种下一点好时光。</h1><p class="sf-help">先做好眼前的一件事。每完成一次专注，<br>就给你的小田添一颗番茄。</p></div><div class="pom-landscape"><TomatoGarden/><div><span>一块小田，一个目标。</span><span class="pom-pixel">GROW SLOWLY</span></div></div></section>
+        <section class="pom-intro" aria-labelledby="welcome-title"><div><p class="pom-eyebrow">留一小块时间，给自己。</p><h1 id="welcome-title">专注一会儿，<br>种下一点好时光。</h1><p class="sf-help">先做好眼前的一件事。<br>完成专注后，你的小田就会结出番茄。</p></div><div class="pom-landscape"><TomatoGarden/><div><span>一块小田，一个目标。</span><span class="pom-pixel">GROW SLOWLY</span></div></div></section>
         <p v-if="warning" role="alert" class="pom-warning">{{ warning }}</p>
         <p v-if="error" role="alert" class="sf-error pom-notice">{{ error }}</p>
-        <p role="status" aria-live="polite" class="pom-announcement">{{ announcement }}</p>
+        <p role="status" aria-live="polite" class="pom-announcement"><template v-if="announcement === 'focus'">本次专注完成，收获 <TomatoCount :count="1" />。休息一下吧。</template><template v-else-if="announcement === 'rest'">休息结束，可以开始下一次专注了。</template></p>
         <div class="pom-grid">
           <SfPanel title="眼前的专注" class="pom-clock">
             <SfTabs :model-value="state.mode" label="计时模式" :items="modes" @update:model-value="request('mode',$event)">
@@ -106,7 +108,7 @@ function saveSettings() { if (action('settings',{settings:{...draft.value}})) se
             </SfTimerDisplay>
             <div class="pom-current"><span class="sf-help">{{ state.session ? '本次任务' : '选定任务' }}</span><strong>{{ state.mode === 'focus' ? selected : '好好休息' }}</strong><span v-if="state.session && state.mode === 'focus'" class="sf-help">本次任务已锁定，专注完成后可切换。</span></div>
             <SfProgress label="今日专注目标" :value="summary.todayCount" :max="state.settings.dailyGoal" :show-value="false"/><p class="sf-help pom-goal">{{ summary.todayCount }} / {{ state.settings.dailyGoal }} 次{{ summary.todayCount >= state.settings.dailyGoal ? ' · 今天的小目标完成了' : ' · 每次前进一点' }}</p>
-            <template #footer><div class="pom-inline-stats"><span>今日专注 <strong>{{ minutes(summary.todaySeconds) }}</strong> 分钟</span><span>今日收获 <strong>{{ summary.todayCount }}</strong> 颗</span></div></template>
+            <template #footer><div class="pom-inline-stats"><span>今日专注 <strong>{{ minutes(summary.todaySeconds) }}</strong> 分钟</span><span>今日收获 <TomatoCount :count="summary.todayCount" /></span></div></template>
           </SfPanel>
           <SfPanel title="这次，只做一件事" class="pom-task-panel">
             <template #actions><span class="sf-help">今日完成 {{ summary.todayTasks }} 项</span></template>
@@ -119,12 +121,12 @@ function saveSettings() { if (action('settings',{settings:{...draft.value}})) se
             <dl class="pom-stat-grid"><div><dt>今日专注</dt><dd>{{ minutes(summary.todaySeconds) }}<span>分钟</span></dd></div><div><dt>累计专注</dt><dd>{{ minutes(summary.totalSeconds) }}<span>分钟</span></dd></div></dl>
             <h3>最近七天</h3><ul class="pom-week" aria-label="最近七天专注分钟数"><li v-for="day in summary.week" :key="day.day"><span>{{ day.day.slice(5).replace('-','/') }}</span><span class="pom-bar" aria-hidden="true"><i :style="{width:`${day.seconds/maxWeek*100}%`}"/></span><span>{{ minutes(day.seconds) }} 分</span></li></ul><p class="sf-help">按北京时间归属完成日期，统计基于保留记录。</p>
           </SfPanel>
-          <SfPanel title="你的番茄小田" class="pom-harvest"><TomatoGarden/><div class="pom-harvest-body"><span class="sf-help">累计收获</span><p class="pom-harvest-count">{{ summary.totalCompleted }}<span>颗番茄</span></p><p class="sf-help">{{ summary.totalCompleted ? '一颗颗收获，都是你认真留下的时间。' : '第一颗番茄，从眼前这次专注开始。' }}<br>每完成一次专注收获一颗；休息和重置不计入。</p></div></SfPanel>
-          <SfPanel id="focus-records" title="专注记录" class="pom-records">
+          <SfPanel title="你的番茄小田" class="pom-harvest"><TomatoGarden/><div class="pom-harvest-body"><span class="sf-help">累计收获</span><p class="pom-harvest-count"><TomatoCount :count="summary.totalCompleted" /></p><p class="sf-help">{{ summary.totalCompleted ? '一颗颗收获，都是你认真留下的时间。' : '第一颗番茄，从眼前这次专注开始。' }}<br>完成专注才计入收获。</p></div></SfPanel>
+          <SfPanel title="专注记录" class="pom-records">
             <template #actions>
               <span v-if="!isRecordRangeActive" class="sf-help">最近 {{ displayedRecords.length }} 条</span>
             </template>
-            <form ref="recordFilterForm" class="pom-record-filter" novalidate @submit.prevent="applyRecordRange">
+            <form id="focus-records" ref="recordFilterForm" class="pom-record-filter" novalidate @submit.prevent="applyRecordRange">
               <SfDateInput id="record-start-date" v-model="startDate" label="开始日期" max="9999-12-31" :error="dateErrors.start" />
               <SfDateInput id="record-end-date" v-model="endDate" label="结束日期" max="9999-12-31" :error="dateErrors.end" />
               <div class="pom-record-filter-actions">
@@ -138,7 +140,7 @@ function saveSettings() { if (action('settings',{settings:{...draft.value}})) se
             </p>
             <p v-if="!state.records.length" class="pom-empty">还没有完成记录。完成一次专注后，会在这里留下足迹。</p>
             <p v-else-if="!displayedRecords.length" class="pom-empty">这段日期内没有专注记录。</p>
-            <ol v-else class="pom-record-list" aria-label="专注记录"><li v-for="record in displayedRecords" :key="record.id"><div><strong>{{ record.taskTitle }}</strong><time :datetime="new Date(record.completedAt).toISOString()">{{ timeFormat.format(record.completedAt) }}</time></div><span>{{ minutes(record.durationSeconds) }} 分钟<span class="sf-help"> · +1 颗番茄</span></span></li></ol>
+            <ol v-else class="pom-record-list" aria-label="专注记录"><li v-for="record in displayedRecords" :key="record.id"><div><strong>{{ record.taskTitle }}</strong><time :datetime="new Date(record.completedAt).toISOString()">{{ timeFormat.format(record.completedAt) }}</time></div><span class="pom-record-reward">{{ minutes(record.durationSeconds) }} 分钟 <TomatoCount :count="1" /></span></li></ol>
             <template #footer><p class="sf-help">记录与任务保存在当前浏览器。保留最近 2000 次完成记录，累计收获持续保留。请在同一标签页使用。</p></template>
           </SfPanel>
         </div>

@@ -258,7 +258,7 @@
         "status": "ready-for-human-review",
         "report": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md",
         "preview": "pomodoro-date-filter-review.html",
-        "sha256": "ef4f88c03937538e69acfd77f7227b2870e9e2f17427fcbf4705a62d5ba0a0f7",
+        "sha256": "c04b0cd82406ea0fcc89cf23bfb027b0850182df6f2537de746e97bd44b9364c",
         "physicalTouch": "not-run"
       }
     }

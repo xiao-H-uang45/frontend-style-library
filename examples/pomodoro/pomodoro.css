@@ -32,7 +32,7 @@ html,body,#app{margin:0;min-height:100%}
 .pom-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sf-space-4);padding-bottom:var(--sf-space-5)}
 .pom-stat-grid dt{color:var(--sf-color-muted);font-size:var(--sf-font-size-sm)}
 .pom-stat-grid dd,.pom-harvest-count{font-size:var(--sf-font-size-heading);font-weight:var(--sf-font-weight-strong);color:var(--sf-color-timer)}
-.pom-stat-grid dd span,.pom-harvest-count span{font-size:var(--sf-font-size-sm);color:var(--sf-color-muted);font-weight:var(--sf-font-weight-normal);margin-left:var(--sf-space-2)}
+.pom-stat-grid dd span{font-size:var(--sf-font-size-sm);color:var(--sf-color-muted);font-weight:var(--sf-font-weight-normal);margin-left:var(--sf-space-2)}
 .pom-stats-panel h3{font-size:var(--sf-font-size-body);font-weight:var(--sf-font-weight-strong)}
 .pom-week{list-style:none;padding:0;margin:var(--sf-space-3) 0 var(--sf-space-4);display:grid;gap:var(--sf-space-2)}
 .pom-week li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--sf-space-3);align-items:center;font-size:var(--sf-font-size-xs);color:var(--sf-color-muted)}
@@ -41,6 +41,52 @@ html,body,#app{margin:0;min-height:100%}
 .pom-harvest .sf-panel__body{padding:0}
 .pom-harvest-body{padding:var(--sf-space-5);border-top:var(--sf-border-width) solid var(--sf-color-border-subtle)}
 .pom-harvest-count{margin:var(--sf-space-1) 0 var(--sf-space-3)!important}
+.pom-tomato-count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-1);
+  vertical-align: middle;
+}
+.pom-tomato-number { font-weight: var(--sf-font-weight-strong); }
+.pom-tomato-times { color: var(--sf-color-muted); font-size: var(--sf-font-size-sm); }
+.pom-tomato-icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--sf-space-4);
+  block-size: var(--sf-space-4);
+}
+.pom-harvest-count .pom-tomato-icon {
+  inline-size: var(--sf-space-6);
+  block-size: var(--sf-space-6);
+}
+.pom-tomato-icon::before,
+.pom-tomato-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pom-tomato-icon::before {
+  background:
+    linear-gradient(var(--sf-art-fruit-highlight) 0 0) 28% 50% / 16% 12% no-repeat,
+    linear-gradient(135deg, var(--sf-art-fruit-light) 48%, var(--sf-art-fruit) 48% 76%, var(--sf-art-outline) 76%);
+  clip-path: polygon(
+    25% 25%, 75% 25%, 75% 37.5%, 87.5% 37.5%, 87.5% 50%, 100% 50%,
+    100% 75%, 87.5% 75%, 87.5% 87.5%, 75% 87.5%, 75% 100%, 25% 100%,
+    25% 87.5%, 12.5% 87.5%, 12.5% 75%, 0 75%, 0 50%, 12.5% 50%,
+    12.5% 37.5%, 25% 37.5%
+  );
+}
+.pom-tomato-icon::after {
+  background: var(--sf-art-leaf);
+  clip-path: polygon(
+    50% 0, 62.5% 0, 62.5% 25%, 75% 25%, 75% 12.5%, 87.5% 12.5%,
+    87.5% 25%, 75% 25%, 75% 37.5%, 62.5% 37.5%, 62.5% 50%, 50% 50%,
+    50% 37.5%, 25% 37.5%, 25% 25%, 12.5% 25%, 12.5% 12.5%, 25% 12.5%,
+    25% 25%, 50% 25%
+  );
+}
+.pom-record-reward { display: inline-flex; align-items: center; gap: var(--sf-space-3); }
 .pom-records{grid-column:1/-1}
 .pom-record-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:var(--sf-space-3);align-items:end;margin-bottom:var(--sf-space-4)}
 .pom-record-filter-actions{display:flex;flex-wrap:wrap;gap:var(--sf-space-2)}

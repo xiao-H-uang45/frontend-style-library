@@ -1,6 +1,6 @@
 # 候选组件使用说明
 
-当前风格包为 0.1.0-candidate.6；Dialog 为 candidate.6，Button 为 candidate.5，四个其他基础组件为 candidate.2，Input/Select 为 candidate.4，TimerDisplay 为 candidate.3，以 component-index.json 为准。用户已验收视觉基线及完整番茄业务页面；当前状态保持 Candidate，不作为 Stable 资产发布。
+当前风格包为 0.1.0-candidate.7；Dialog 为 candidate.6，Button 为 candidate.5，四个其他基础组件为 candidate.2，Input/Select 为 candidate.4，TimerDisplay 为 candidate.3，以 component-index.json 为准。用户已验收视觉基线及完整番茄业务页面；风格包状态为 Candidate，SfDateInput 组件单独为 Stable。
 
 ```vue
 <script setup lang="ts">
@@ -27,6 +27,7 @@ const task = ref('')
 | SfButton | variant=primary（secondary/quiet/danger）；size=medium；type=button；disabled/loading=false | click(MouseEvent)；默认文本插槽 | loading 同时禁用；不执行业务或生成奖励 |
 | SfPanel | title 可选；as=section（article/div） | 默认、actions、footer 插槽 | 只负责结构与容器样式，标题与区块关联 |
 | SfInput | v-model string，label 必填；help/error；disabled/required；type=text（email/password/search） | update:modelValue(string) | 中文输入由 Vue 原生 v-model 处理；错误与帮助关联到控件 |
+| SfDateInput | v-model string（YYYY-MM-DD 或空字符串）；label 必填；id/name、min/max、help/error、disabled/required 可选 | update:modelValue(string) | 原生日期选择。浏览器决定日期显示和弹窗；应用负责日期范围、存档及业务校验。 |
 | SfCheckbox | v-model boolean，label 必填；disabled；v-model:indeterminate boolean | update:modelValue(boolean)、update:indeterminate(false) | 用户改变选项时清除 mixed 并通知父组件；外部也可控制 |
 | SfSelect | v-model string，label、options[{value,label,disabled?}]；placeholder/error/disabled | update:modelValue(string) | 原生 select，未实现可搜索组合框 |
 | SfProgress | label 必填；value 可不传；max=100；showValue=true | 无事件 | value 不传为不确定进度；有限值裁剪到 0..max |

@@ -102,17 +102,17 @@
     },
     {
       "phase": "10",
-      "status": "Date input reuse passed human acceptance in both example businesses; physical mobile compatibility remains open",
-      "passed": false,
-      "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
+      "status": "Date input promoted to Stable and exported by Meadow candidate.7 after two business reviews and iQOO 13 physical QA",
+      "passed": true,
+      "report": "reports/2026-12-04-P10-MOBILE-QA.md"
     }
   ],
   "gates": {
     "visualDirectionConfirmed": true,
     "galleryBrowserVerified": false,
     "thirdPartyRuntimeVerified": false,
-    "productionAssetsRegistered": 0,
-    "candidateAssetsRegistered": 1,
+    "productionAssetsRegistered": 1,
+    "candidateAssetsRegistered": 0,
     "humanVisualBaselineAccepted": true,
     "humanPomodoroAccepted": true,
     "humanTaskManagerAccepted": true
@@ -220,14 +220,14 @@
       "taskManagerBusinessMatrix": "reports/2026-12-04-P09-CANDIDATE6-MATRIX.md"
     },
     "dateInputCandidate": {
-      "status": "verified",
+      "status": "stable",
       "browserScope": [
         "ChatGPT in-app desktop 1280 and narrow 390",
         "desktop Safari date entry and validation"
       ],
       "rootTestsPassed": 67,
-      "physicalTouch": "not-run",
-      "productionRegistered": false,
+      "physicalTouch": "passed on iQOO 13 built-in browser (user reported)",
+      "productionRegistered": true,
       "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md",
       "humanAcceptance": {
         "status": "passed",
@@ -243,7 +243,7 @@
         "preview": "task-manager-date-review.html",
         "sha256": "1bf62d66b5f47ea1b672803cb523d89db088ab615ad1ae8e0cfc0e68a9c53507",
         "testsPassed": 20,
-        "physicalTouch": "not-run",
+        "physicalTouch": "passed on iQOO 13 built-in browser (user reported)",
         "humanAcceptance": {
           "status": "passed",
           "date": "2026-12-04",
@@ -259,7 +259,7 @@
         "report": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md",
         "preview": "pomodoro-date-filter-review.html",
         "sha256": "c04b0cd82406ea0fcc89cf23bfb027b0850182df6f2537de746e97bd44b9364c",
-        "physicalTouch": "not-run",
+        "physicalTouch": "passed on iQOO 13 built-in browser (user reported)",
         "humanAcceptance": {
           "status": "passed",
           "date": "2026-12-04",
@@ -271,11 +271,20 @@
         }
       },
       "mobileQa": {
-        "status": "ready-for-device-test",
+        "status": "passed",
         "report": "reports/2026-12-04-P10-MOBILE-QA.md",
         "artifact": "frontend-style-library-p10-mobile-qa.zip",
         "reviewBuildsHashVerified": 3,
-        "physicalTouch": "not-run"
+        "physicalTouch": "passed",
+        "acceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-04-P10-MOBILE-QA.md#真机人工验收结果",
+          "device": "iQOO 13",
+          "browser": "手机自带浏览器",
+          "date": "2026-12-04",
+          "source": "user-reported physical device acceptance",
+          "scope": "Task manager due date and Pomodoro date-range filter; OS and browser version unreported"
+        }
       }
     }
   },
@@ -317,13 +326,13 @@
   },
   "latestEngineering": {
     "version": "0.4.1-engineering.1",
-    "canonicalStyleVersion": "0.1.0-candidate.6",
+    "canonicalStyleVersion": "0.1.0-candidate.7",
     "secondBusinessStyleVersion": "0.1.0-candidate.6",
     "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
     "testsPassed": 88,
-    "componentLibraryRuntimeBytesIdentical": true,
+    "componentLibraryRuntimeBytesIdentical": false,
     "phase": "P10",
-    "latestSubtask": "Prepared hash-verified physical mobile QA package",
+    "latestSubtask": "SfDateInput 0.1.0 published to the style library entry",
     "latestReport": "reports/2026-12-04-P10-MOBILE-QA.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
     "browserVerificationStatus": "P09 15/15 in scoped browsers; broader coverage pending"

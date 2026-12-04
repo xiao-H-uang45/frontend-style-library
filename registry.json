@@ -6,7 +6,7 @@
     {
       "id": "pixel-art",
       "status": "Candidate",
-      "version": "0.1.0-candidate.6",
+      "version": "0.1.0-candidate.7",
       "directionConfirmed": true,
       "productionReady": false,
       "path": "styles/pixel-art",
@@ -64,6 +64,12 @@
           "path": "styles/pixel-art/blocks/SfTimerDisplay.vue",
           "version": "0.1.0-candidate.3",
           "status": "Implemented"
+        },
+        {
+          "id": "SfDateInput",
+          "path": "styles/pixel-art/components/SfDateInput.vue",
+          "version": "0.1.0",
+          "status": "Stable"
         }
       ],
       "assets": [
@@ -113,14 +119,7 @@
         "crossProject": "two different business pages rendered and human accepted; unrun release checks remain",
         "humanTaskManagerAccepted": true
       },
-      "candidates": [
-        {
-          "id": "SfDateInput",
-          "path": "styles/pixel-art/candidates/date-input.json",
-          "status": "Verified",
-          "productionRegistered": false
-        }
-      ],
+      "candidates": [],
       "humanTaskManagerAcceptance": {
         "date": "2026-12-03",
         "source": "current-conversation",

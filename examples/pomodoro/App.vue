@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { SfButton, SfPanel, SfInput, SfCheckbox, SfSelect, SfProgress, SfTabs, SfDialog, SfTimerDisplay } from '../../styles/pixel-art'
-import SfDateInput from '../../styles/pixel-art/candidates/SfDateInput.vue'
+import { SfDateInput, SfButton, SfPanel, SfInput, SfCheckbox, SfSelect, SfProgress, SfTabs, SfDialog, SfTimerDisplay } from '../../styles/pixel-art'
 import { dayKey } from './core/model.mjs'
 import TomatoGarden from './TomatoGarden.vue'
 import TomatoCount from './TomatoCount.vue'

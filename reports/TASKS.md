@@ -14,7 +14,7 @@
 | P07 | 标准番茄钟完整交互与响应式 | 开始/暂停/重置、长短休息、任务/记录/统计/资源；桌面和移动截图、视觉报告 | P05/P06 | 已实现，46 项测试通过，桌面/移动已截图，用户已回复“验收通过” |
 | P08 | builder/consumer 两个职责分离 Skill | SKILL.md、调用示例、测试用例、实跑记录；读取 skill-creator 并完成 Git 同步 | 流程和工程资产经过验证 | 项目内两份规范已完成，独立验证中；个人安装受限 |
 | P09 | 第二个业务项目：学习任务管理器 | 独立会话仅读资产完成开发，复用率/Token 覆盖/交互/视觉报告 | P07/P08 | candidate.6 通过 19 项测试与 15/15 冻结场景；candidate.4 人工基线已通过；当前版本保持 Candidate |
-| P10 | 候选回流及版本流程 | Draft→Candidate→Implemented→Verified→Stable；破坏变更、迁移、弃用记录；走通一例 | P09 | 日期能力已走通 Draft→Candidate→Implemented→Verified，人工验收通过，学习任务管理器与番茄钟接入已通过人工验收，Stable 待真机兼容性验证；证据见 2026-12-04-P10-DATE-INPUT-REVIEW.md |
+| P10 | 候选回流及版本流程 | Draft→Candidate→Implemented→Verified→Stable；破坏变更、迁移、弃用记录；走通一例 | P09 | 日期输入已走通 Draft→Candidate→Implemented→Verified→Stable，完成跨业务及 iQOO 13 真机验收；证据见 2026-12-04-P10-MOBILE-QA.md |
 
 ## P09 指标口径（初始目标）
 

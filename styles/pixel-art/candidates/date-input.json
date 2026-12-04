@@ -1,11 +1,11 @@
 {
   "id": "SfDateInput",
   "version": "0.1.0-candidate.1",
-  "status": "Verified",
+  "status": "Stable",
   "originBusiness": "independent learning task manager",
-  "implementation": "styles/pixel-art/candidates/SfDateInput.vue",
+  "implementation": "styles/pixel-art/components/SfDateInput.vue",
   "proposal": "复用现有输入框规范与 label/error 接口，为可选到期日期提供类型化原生日期输入；当前业务以 SfInput 文本日期和严格日历校验完成需求。",
-  "scope": "Verified with human acceptance in standalone, P09 task manager and Pomodoro reviews; productionRegistered=false",
+  "scope": "Stable component 0.1.0 through the Meadow candidate package; certified on recorded surfaces",
   "evidence": {
     "origin": {
       "status": "passed",
@@ -21,7 +21,7 @@
     },
     "source": {
       "status": "passed",
-      "reference": "styles/pixel-art/candidates/SfDateInput.vue"
+      "reference": "styles/pixel-art/components/SfDateInput.vue"
     },
     "api": {
       "status": "passed",
@@ -60,9 +60,13 @@
       "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md"
     },
     "compatibility": {
-      "status": "pending",
-      "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md",
-      "scope": "desktop records filter verified; physical mobile picker remains open"
+      "status": "passed",
+      "reference": "reports/2026-12-04-P10-MOBILE-QA.md#真机人工验收结果",
+      "device": "iQOO 13",
+      "browser": "手机自带浏览器",
+      "date": "2026-12-04",
+      "source": "user-reported physical device acceptance",
+      "scope": "Task manager due date and Pomodoro date-range filter; OS and browser version unreported"
     },
     "releaseAcceptance": {
       "status": "passed",
@@ -74,12 +78,7 @@
       "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md#人工验收记录"
     }
   },
-  "openIssues": [
-    {
-      "blocking": false,
-      "reason": "Physical mobile picker compatibility remains open."
-    }
-  ],
+  "openIssues": [],
   "license": "Project-authored adaptation of existing field markup; review HTML includes the Vue MIT notice and no third-party artwork or font bytes.",
   "history": [
     {
@@ -102,6 +101,19 @@
       "date": "2026-12-04",
       "assessment": "reports/date-input-verified-assessment.json",
       "audit": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
+    },
+    {
+      "from": "Verified",
+      "to": "Stable",
+      "date": "2026-12-04",
+      "assessment": "reports/date-input-stable-assessment.json",
+      "audit": "reports/2026-12-04-P10-MOBILE-QA.md"
     }
-  ]
+  ],
+  "release": {
+    "version": "0.1.0",
+    "styleVersion": "0.1.0-candidate.7",
+    "path": "styles/pixel-art/components/SfDateInput.vue",
+    "sha256": "7405d7e3f39e079eb631b22d44568b5701f3c2e6793ee18d97dc07b22ec03d4e"
+  }
 }

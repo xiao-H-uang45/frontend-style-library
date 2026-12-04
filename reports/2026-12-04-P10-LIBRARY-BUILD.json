@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-04",
+  "result": "passed",
+  "exportedComponents": [
+    "SfButton",
+    "SfCheckbox",
+    "SfDateInput",
+    "SfDialog",
+    "SfInput",
+    "SfPanel",
+    "SfProgress",
+    "SfSelect",
+    "SfTabs",
+    "SfTimerDisplay"
+  ],
+  "runtimeExternals": [
+    "vue"
+  ],
+  "checks": [
+    "independent ESM library build",
+    "no gallery/reference/business timer dependency",
+    "SSR import and composition"
+  ],
+  "browserRenderingVerified": false,
+  "crossProjectReuseVerified": false
+}

@@ -21,7 +21,10 @@ const fixture=()=>{
 test('inspector resolves the real library read-only and returns exact component versions/hashes',()=>{
   const before=readFileSync('registry.json')
   const result=inspectStyle('.','pixel-art')
-  assert.equal(result.components.length,9);assert.equal(result.style.version,'0.1.0-candidate.6')
+  assert.equal(result.components.length,10);assert.equal(result.style.version,'0.1.0-candidate.7')
+  const dateInput = result.components.find(component => component.id === 'SfDateInput')
+  assert.equal(dateInput.status, 'Stable')
+  assert.equal(dateInput.version, '0.1.0')
   assert.equal(result.style.acceptance.quote,'验收通过')
   for(const component of result.components)assert.match(component.sha256,/^[a-f0-9]{64}$/)
   assert.deepEqual(readFileSync('registry.json'),before)

@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import SfDateInput from '../styles/pixel-art/candidates/SfDateInput.vue'
+import { SfDateInput } from '../styles/pixel-art'
 
-describe('SfDateInput candidate', () => {
+describe('SfDateInput', () => {
   it('preserves date-only strings and emits an explicit empty value', async () => {
     const wrapper = mount(SfDateInput, { props: { label: '到期日期', modelValue: '' } })
     const input = wrapper.get('input')

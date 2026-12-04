@@ -1,6 +1,6 @@
 # V1 当前可用范围
 
-更新：2026-12-04。工程 0.4.1-engineering.1；主库及当前学习任务示例使用 Meadow 0.1.0-candidate.6。用户已确认主视觉及两个业务的原始视觉基线。当前保持 Candidate、productionReady=false，不宣称整个 V1 或 P09 完成。
+更新：2026-12-04。工程 0.4.1-engineering.1；主库为 Meadow 0.1.0-candidate.7，学习任务示例继续使用已验收的 candidate.6。用户已确认主视觉及两个业务的原始视觉基线。当前保持 Candidate、productionReady=false，不宣称整个 V1 或 P09 完成。
 
 ## 阶段与入口
 
@@ -12,7 +12,7 @@
 | P07 | pomodoro.html、examples/pomodoro | 功能、存档、统计、桌面/移动与人工验收 |
 | P08 | skills/style-builder、skills/style-consumer | 项目内独立调用；个人目录安装未完成 |
 | P09 | task-manager.html、examples/task-manager | 独立会话开发、7/7 复用、19 项业务测试、15/15 关键场景、严格 JS/TS/Vue 检查、隔离安装及构建 |
-| P10 | 日期输入候选、生命周期流程 | 日期输入走通 Draft→Candidate→Implemented→Verified，独立预览已通过人工审核 |
+| P10 | 日期输入候选、生命周期流程 | 日期输入走通 Draft→Candidate→Implemented→Verified→Stable，并已导出 |
 
 ## P09 · 12 月 3 日严格类型子项（历史记录）
 
@@ -36,7 +36,7 @@
 | P08 | 个人技能目录安装 | 写入、身份、同步及实际安装验证成功 |
 | P01 / P02 | 部分来源与第三方包实跑 | 取得证据或明确终止采用 |
 | P08 | 新风格完整生产 | builder 仅验证到研究/候选/审美闸门，第二正式风格未完成 |
-| P10 | 日期输入候选晋升 | 人工审核已通过；业务页人工验收已通过，番茄钟已通过工程验证和人工验收，移动真机待验证；见 2026-12-04-P10-DATE-INPUT-REVIEW.md |
+| P10 | 日期输入候选晋升 | 两个业务与 iQOO 13 真机验收通过，SfDateInput 0.1.0 已晋升 Stable；见 2026-12-04-P10-MOBILE-QA.md |
 
 当前无新审美选择阻塞。普通技术补测继续由 AI 处理，子任务通过不会自动升级整个阶段或 Verified/Stable。
 
@@ -70,4 +70,4 @@ P10 日期组件业务接入与兼容证据见 2026-12-04-P10-TASK-DATE-INTEGRAT
 
 P10 日期组件第二业务复用见 2026-12-04-P10-POMODORO-DATE-REUSE.md。
 
-P10 真机复测包已准备并通过文件完整性及本机 HTTP 校验。手机触控结果待录入，见 2026-12-04-P10-MOBILE-QA.md。
+P10 真机复测包已准备并通过文件完整性及本机 HTTP 校验。iQOO 13 自带浏览器触控验收通过，见 2026-12-04-P10-MOBILE-QA.md。

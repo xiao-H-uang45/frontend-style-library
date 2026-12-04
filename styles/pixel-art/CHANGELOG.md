@@ -1,5 +1,9 @@
 # 变更记录
 
+## 0.1.0-candidate.7 · 2026-12-04
+
+独立发布 SfDateInput 0.1.0 Stable。公开入口为 `SfDateInput` 命名导出；组件源码与通过真机验收的实现字节一致，其他组件及 Token 值继承 candidate.6。
+
 ## 0.1.0-candidate.6 · 2026-12-04
 
 SfDialog 按 Tab 或 Shift+Tab 跨过首尾时，焦点回到弹窗另一端。中间控件顺序和背景隔离继续由原生模态处理。番茄钟设置已在内置浏览器和 Safari 验证；任务示例及既有验收 HTML 保留各自原版本。

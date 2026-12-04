@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import SfDateInput from '../../styles/pixel-art/candidates/SfDateInput.vue'
+import { SfDateInput } from '../../styles/pixel-art'
 import SfInput from '../../styles/pixel-art/components/SfInput.vue'
 import SfButton from '../../styles/pixel-art/components/SfButton.vue'
 import SfPanel from '../../styles/pixel-art/components/SfPanel.vue'

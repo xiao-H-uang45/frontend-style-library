@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "styleId": "pixel-art",
   "variant": "meadow",
-  "version": "0.1.0-candidate.6",
+  "version": "0.1.0-candidate.7",
   "productionReady": false,
   "components": [
     {
@@ -181,6 +181,26 @@
       "browserVerified": false,
       "usage": "styles/pixel-art/USAGE.md",
       "preview": "component-workbench.html"
+    },
+    {
+      "id": "SfDateInput",
+      "path": "styles/pixel-art/components/SfDateInput.vue",
+      "version": "0.1.0",
+      "status": "Stable",
+      "name": "Date input",
+      "layer": "components",
+      "source": "workspace-authored native date field",
+      "reuseStrategy": "原生控件 / Vue",
+      "dependencies": [],
+      "browserVerified": true,
+      "sha256": "7405d7e3f39e079eb631b22d44568b5701f3c2e6793ee18d97dc07b22ec03d4e",
+      "evidence": {
+        "lifecycle": "styles/pixel-art/candidates/date-input.json",
+        "assessment": "reports/date-input-stable-assessment.json",
+        "browser": "reports/2026-12-04-P10-MOBILE-QA.md"
+      },
+      "usage": "styles/pixel-art/USAGE.md",
+      "preview": "apps/date-input-review/index.html"
     }
   ]
 }

@@ -1,12 +1,5 @@
 {
   "schemaVersion": 1,
   "productionRegistered": false,
-  "candidates": [
-    {
-      "id": "SfDateInput",
-      "version": "0.1.0-candidate.1",
-      "status": "Verified",
-      "path": "styles/pixel-art/candidates/date-input.json"
-    }
-  ]
+  "candidates": []
 }

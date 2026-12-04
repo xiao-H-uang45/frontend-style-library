@@ -269,6 +269,13 @@
           "previewSha256": "c04b0cd82406ea0fcc89cf23bfb027b0850182df6f2537de746e97bd44b9364c",
           "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md#人工验收记录"
         }
+      },
+      "mobileQa": {
+        "status": "ready-for-device-test",
+        "report": "reports/2026-12-04-P10-MOBILE-QA.md",
+        "artifact": "frontend-style-library-p10-mobile-qa.zip",
+        "reviewBuildsHashVerified": 3,
+        "physicalTouch": "not-run"
       }
     }
   },
@@ -316,8 +323,8 @@
     "testsPassed": 88,
     "componentLibraryRuntimeBytesIdentical": true,
     "phase": "P10",
-    "latestSubtask": "Pomodoro date range and pixel tomato preview passed human review",
-    "latestReport": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md",
+    "latestSubtask": "Prepared hash-verified physical mobile QA package",
+    "latestReport": "reports/2026-12-04-P10-MOBILE-QA.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
     "browserVerificationStatus": "P09 15/15 in scoped browsers; broader coverage pending"
   }

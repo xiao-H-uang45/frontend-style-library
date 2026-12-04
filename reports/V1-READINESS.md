@@ -69,3 +69,5 @@ Safari 权限已验证。学习任务弹窗的 Option+Tab 可遍历各控件，�
 P10 日期组件业务接入与兼容证据见 2026-12-04-P10-TASK-DATE-INTEGRATION.md。
 
 P10 日期组件第二业务复用见 2026-12-04-P10-POMODORO-DATE-REUSE.md。
+
+P10 真机复测包已准备并通过文件完整性及本机 HTTP 校验。手机触控结果待录入，见 2026-12-04-P10-MOBILE-QA.md。

@@ -39,6 +39,7 @@ function validate(event: Event) {
 
     <div class="review-grid">
       <SfPanel title="必填与日期范围">
+        <template #actions><span class="review-pin" aria-hidden="true"></span></template>
         <form novalidate @submit.prevent="validate">
           <SfDateInput
             v-model="requiredDate"
@@ -59,6 +60,7 @@ function validate(event: Event) {
         </form>
       </SfPanel>
       <SfPanel title="选填、禁用与文本框对照">
+        <template #actions><span class="review-pin" aria-hidden="true"></span></template>
         <div class="review-stack">
           <SfInput v-model="textExample" label="任务名称" />
           <SfDateInput v-model="optionalDate" label="提醒日期（选填）" />
@@ -87,6 +89,28 @@ h1 { margin-block: var(--sf-space-2); }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--sf-control-height) * 7)), 1fr));
   gap: var(--sf-space-5);
   align-items: start;
+}
+.review-pin {
+  position: relative;
+  display: block;
+  width: var(--sf-space-8);
+  height: var(--sf-space-8);
+  pointer-events: none;
+}
+.review-pin::before,
+.review-pin::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+/* A stair-stepped diagonal keeps the pixel edges crisp at the native size. */
+.review-pin::before {
+  background: var(--sf-color-text);
+  clip-path: polygon(12.5% 87.5%, 18.75% 87.5%, 18.75% 81.25%, 25% 81.25%, 25% 75%, 31.25% 75%, 31.25% 68.75%, 37.5% 68.75%, 37.5% 62.5%, 50% 62.5%, 50% 75%, 43.75% 75%, 43.75% 81.25%, 37.5% 81.25%, 37.5% 87.5%, 31.25% 87.5%, 31.25% 93.75%, 18.75% 93.75%, 18.75% 100%, 12.5% 100%);
+}
+.review-pin::after {
+  background: linear-gradient(135deg, var(--sf-color-error) 56%, var(--sf-color-warning) 56%);
+  clip-path: polygon(62.5% 0, 87.5% 0, 87.5% 6.25%, 93.75% 6.25%, 93.75% 12.5%, 100% 12.5%, 100% 31.25%, 93.75% 31.25%, 93.75% 37.5%, 87.5% 37.5%, 87.5% 43.75%, 68.75% 43.75%, 68.75% 56.25%, 62.5% 56.25%, 62.5% 62.5%, 50% 62.5%, 50% 75%, 37.5% 75%, 37.5% 68.75%, 25% 68.75%, 25% 56.25%, 18.75% 56.25%, 18.75% 43.75%, 31.25% 43.75%, 31.25% 50%, 37.5% 50%, 37.5% 43.75%, 43.75% 43.75%, 43.75% 37.5%, 50% 37.5%, 50% 31.25%, 43.75% 31.25%, 43.75% 12.5%, 50% 12.5%, 50% 6.25%, 62.5% 6.25%);
 }
 .review-stack, form { display: grid; gap: var(--sf-space-4); }
 .review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sf-space-3); }

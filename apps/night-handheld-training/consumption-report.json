@@ -3,18 +3,18 @@
   "business": "晚间运动训练记录",
   "consumedStyle": {
     "id": "night-handheld",
-    "version": "0.1.0-implemented.2",
+    "version": "0.1.0-implemented.3",
     "status": "Implemented"
   },
   "plan": "apps/night-handheld-training/consumption-plan.json",
   "components": [
     {
       "id": "NightHandheldFrame",
-      "version": "0.1.0-implemented.1",
+      "version": "0.1.0-implemented.3",
       "sourcePath": "styles/night-handheld/components/NightHandheldFrame.vue",
       "consumedPath": "styles/night-handheld/components/NightHandheldFrame.vue",
       "consumer": "apps/night-handheld-training/TrainingApp.vue",
-      "sha256": "39116f2c1eb40c7a2473d9e307e54c8597d2c174e7d2cbbfaab0cf24495603d3"
+      "sha256": "9605a98ca1ba75e31a32bf0303a46f9fc710be6e7ae7255c79009c587ccda99f"
     },
     {
       "id": "NightMilestone",
@@ -65,11 +65,11 @@
     },
     {
       "path": "styles/night-handheld/tokens.css",
-      "sha256": "86d089ebbe1350f7ba35873afbf2c208261e28c1782e6f8abbfb4536a292d0c1"
+      "sha256": "322e03d839d1f40c1679714684dfcb69de90a0df2420d6194a481c899f3d9ec4"
     },
     {
       "path": "styles/night-handheld/components.css",
-      "sha256": "a112c00a8ace9a3828f9a36ef1fc3c5f356493898b391a1adec349c768fc23ab"
+      "sha256": "1ea4b5fe2ee61792640d82a72b419f2ea67c5fc8e20471480d97161c4a6d17ad"
     }
   ],
   "reuse": {
@@ -201,7 +201,7 @@
       "kind": "dom",
       "status": "passed",
       "evidence": "apps/night-handheld-training/training-app.test.ts",
-      "tests": 8
+      "tests": 9
     },
     {
       "kind": "browser",
@@ -273,6 +273,12 @@
         "id": "reduced-motion-emulation",
         "method": "browser",
         "status": "not-run"
+      },
+      {
+        "id": "shared-handheld-shell",
+        "method": "browser",
+        "status": "passed",
+        "evidence": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md § 统一机身外观"
       }
     ],
     "issues": [],

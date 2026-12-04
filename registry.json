@@ -155,7 +155,7 @@
     {
       "id": "night-handheld",
       "status": "Implemented",
-      "version": "0.1.0-implemented.2",
+      "version": "0.1.0-implemented.3",
       "directionConfirmed": true,
       "productionReady": false,
       "path": "styles/night-handheld",
@@ -163,7 +163,7 @@
         {
           "id": "NightHandheldFrame",
           "path": "styles/night-handheld/components/NightHandheldFrame.vue",
-          "version": "0.1.0-implemented.1",
+          "version": "0.1.0-implemented.3",
           "status": "Implemented"
         },
         {

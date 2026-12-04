@@ -1,6 +1,8 @@
 :where(.sf-theme-night-handheld).nh-frame {
   box-sizing: border-box;
+  inline-size: 100%;
   min-inline-size: 0;
+  max-inline-size: var(--nh-frame-max);
   background: var(--nh-shell);
   color: var(--nh-ink);
   border: var(--nh-border-strong) solid var(--nh-shell-edge);
@@ -32,6 +34,30 @@
 
 :where(.sf-theme-night-handheld) .nh-marking { margin-block-end: var(--nh-space-4); }
 :where(.sf-theme-night-handheld) .nh-footer { margin-block-start: var(--nh-space-5); }
+:where(.sf-theme-night-handheld) .nh-power { color: var(--nh-night-window); }
+
+:where(.sf-theme-night-handheld) .nh-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--nh-space-2);
+}
+
+:where(.sf-theme-night-handheld) .nh-switch {
+  inline-size: var(--nh-switch-width);
+  block-size: var(--nh-micro);
+  background: var(--nh-milestone-bg);
+  border-radius: var(--nh-switch-radius);
+  transform: rotate(var(--nh-switch-angle));
+}
+
+:where(.sf-theme-night-handheld) .nh-key {
+  inline-size: var(--nh-space-5);
+  block-size: var(--nh-space-5);
+  border-radius: 50%;
+  background: var(--nh-night-window);
+}
+
+:where(.sf-theme-night-handheld) .nh-key-alt { background: var(--nh-night-roof); }
 
 :where(.sf-theme-night-handheld) .nh-milestone {
   display: flex;
@@ -68,6 +94,8 @@
   color: var(--nh-action-label);
   cursor: pointer;
 }
+
+:where(.sf-theme-night-handheld) .sf-button[data-variant="primary"] { box-shadow: var(--nh-action-shadow); }
 
 :where(.sf-theme-night-handheld) .sf-button[data-variant="secondary"] {
   background: var(--nh-paper);

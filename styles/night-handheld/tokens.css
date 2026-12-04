@@ -53,4 +53,8 @@
   --nh-border-fine: 1px;
   --nh-night-scene-edge: #504560;
   --nh-action-shadow: 3px 3px 0 #c9b2d7;
+  --nh-frame-max: 470px;
+  --nh-switch-width: 28px;
+  --nh-switch-radius: 4px;
+  --nh-switch-angle: -20deg;
 }

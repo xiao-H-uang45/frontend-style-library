@@ -6,13 +6,10 @@ body {
   display: grid;
   justify-content: center;
   align-content: start;
+  grid-template-columns: minmax(0, var(--nh-frame-max));
   min-block-size: 100dvh;
-  padding: var(--nh-space-5) var(--nh-space-2);
+  padding: var(--nh-space-5) var(--nh-space-4);
   background: var(--nh-milestone-bg);
-}
-
-.training-page > .nh-frame {
-  inline-size: min(100%, 36rem);
 }
 
 .training-screen {
@@ -117,6 +114,7 @@ body {
 .training-page .sf-field {
   display: grid;
   align-content: start;
+  grid-template-columns: minmax(0, var(--nh-frame-max));
   gap: var(--nh-space-1);
   min-inline-size: 0;
 }
@@ -185,7 +183,6 @@ body {
 
 @media (max-width: 30rem) {
   .training-page {
-    grid-template-columns: minmax(0, 1fr);
     padding-block: var(--nh-space-2);
   }
 

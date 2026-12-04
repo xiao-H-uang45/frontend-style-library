@@ -90,10 +90,6 @@ async function addTraining() {
 <template>
   <main class="training-page sf-theme-night-handheld">
     <NightHandheldFrame label="训练记录掌机">
-      <template #marking>
-        <span>EVENING TRAINING</span>
-        <span class="console-dots">● ● ●</span>
-      </template>
 
       <div class="training-screen">
         <header>
@@ -163,10 +159,6 @@ async function addTraining() {
         </section>
       </div>
 
-      <template #footer>
-        <span>NIGHT HANDHELD</span>
-        <span aria-hidden="true">▰ ▰ ▰</span>
-      </template>
     </NightHandheldFrame>
   </main>
 </template>

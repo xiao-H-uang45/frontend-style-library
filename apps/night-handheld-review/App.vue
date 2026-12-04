@@ -53,7 +53,6 @@ function saveReading() {
       </header>
 
       <NightHandheldFrame label="夜读掌机">
-        <template #marking><span>READING POCKET COLOR</span><span>● ON</span></template>
         <div class="screen-heading"><b>夜读存档</b><span>本周 4 天</span></div>
         <div class="reading-scene" aria-hidden="true">
           <span class="stars">·　✦　　　·　　✧</span>
@@ -80,10 +79,6 @@ function saveReading() {
         </div>
         <p v-if="notice" class="notice" role="status">{{ notice }}</p>
         <NightMilestone v-if="currentPage * 2 >= totalPages" title="半程纪念" description="已读过全书的一半" />
-        <template #footer>
-          <span>READ / SAVE</span>
-          <span class="controls"><i></i><i></i><i></i></span>
-        </template>
       </NightHandheldFrame>
     </main>
   </div>
@@ -107,7 +102,7 @@ function saveReading() {
 }
 .reading-review {
   display: grid;
-  grid-template-columns: minmax(0, 320px) minmax(0, 470px);
+  grid-template-columns: minmax(0, 320px) minmax(0, var(--nh-frame-max));
   justify-content: center;
   align-items: start;
   box-sizing: border-box;
@@ -130,16 +125,11 @@ h1 { font-size: clamp(29px, 5vw, 50px); margin: 0; }
 .book h2 { font-size: var(--nh-title); margin: 0 0 var(--nh-space-2); }
 .record-action { margin: var(--nh-space-3) 0 var(--nh-space-4); }
 .record-action :deep(button) { inline-size: 100%; }
-.record-action :deep(.sf-button[data-variant="primary"]) { box-shadow: var(--nh-action-shadow); }
 .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nh-space-1); }
 form input { display: block; inline-size: 100%; min-block-size: var(--nh-target); margin: var(--nh-space-1) 0; border: var(--nh-border-strong) solid var(--nh-progress-edge); padding: var(--nh-space-1); color: var(--nh-ink); font: inherit; }
 .notice { margin: 0 0 var(--nh-space-2); }
-.controls { display: flex; align-items: center; gap: var(--nh-space-2); }
-.controls i { border-radius: 50%; inline-size: 26px; block-size: 26px; background: var(--nh-night-window); }
-.controls i:first-child { inline-size: 28px; block-size: 9px; border-radius: 4px; background: var(--nh-milestone-bg); transform: rotate(-20deg); }
-.controls i:last-child { background: var(--nh-night-roof); }
 @media (max-width: 720px) {
-  .reading-review { grid-template-columns: minmax(0, 470px); }
+  .reading-review { grid-template-columns: minmax(0, var(--nh-frame-max)); }
   .reading-review > header { padding-top: 0; }
 }
 </style>

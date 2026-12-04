@@ -20,6 +20,15 @@ describe('training record app', () => {
     vi.restoreAllMocks()
   })
 
+  it('uses the shared console markings and keeps decorative controls out of the focus order', () => {
+    const frame = app.get('.nh-frame')
+    expect(frame.get('.nh-marking').text()).toContain('POCKET COLOR')
+    expect(frame.get('.nh-power').text()).toContain('ON')
+    expect(frame.get('.nh-footer').attributes('aria-hidden')).toBe('true')
+    expect(frame.findAll('.nh-controls .nh-key')).toHaveLength(2)
+    expect(frame.find('.nh-controls button, .nh-controls [tabindex]').exists()).toBe(false)
+  })
+
   it('shows the empty state and focuses an invalid field', async () => {
     expect(app.text()).toContain('今天还没有训练记录。')
     expect(app.get('select option[value=""]').attributes('disabled')).toBeDefined()

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0-implemented.2",
+  "version": "0.1.0-implemented.3",
   "components": [
     {
       "id": "NightHandheldFrame",
       "path": "styles/night-handheld/components/NightHandheldFrame.vue",
-      "version": "0.1.0-implemented.1",
+      "version": "0.1.0-implemented.3",
       "status": "Implemented",
       "layer": "components",
       "usage": "styles/night-handheld/USAGE.md",
       "preview": "apps/night-handheld-review/index.html",
-      "sha256": "39116f2c1eb40c7a2473d9e307e54c8597d2c174e7d2cbbfaab0cf24495603d3"
+      "sha256": "9605a98ca1ba75e31a32bf0303a46f9fc710be6e7ae7255c79009c587ccda99f"
     },
     {
       "id": "NightMilestone",

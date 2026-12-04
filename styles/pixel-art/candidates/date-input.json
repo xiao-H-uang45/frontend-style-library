@@ -1,11 +1,11 @@
 {
   "id": "SfDateInput",
   "version": "0.1.0-candidate.1",
-  "status": "Implemented",
+  "status": "Verified",
   "originBusiness": "independent learning task manager",
   "implementation": "styles/pixel-art/candidates/SfDateInput.vue",
   "proposal": "复用现有输入框规范与 label/error 接口，为可选到期日期提供类型化原生日期输入；当前业务以 SfInput 文本日期和严格日历校验完成需求。",
-  "scope": "isolated candidate implementation submitted for human review; productionRegistered=false",
+  "scope": "verified for the standalone P10 preview with recorded human approval; productionRegistered=false",
   "evidence": {
     "origin": {
       "status": "passed",
@@ -48,15 +48,15 @@
       "reference": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md#已验证证据"
     },
     "humanAcceptance": {
-      "status": "pending",
-      "reference": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md#审核方式"
+      "status": "passed",
+      "reference": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md#人工验收记录",
+      "date": "2026-12-04",
+      "quote": "验收通过",
+      "previewSha256": "b2d30b77bb8a4751f2b7cd2e86d67f0b664d86c306e89a29bfe826342eb14ae1",
+      "scope": "SfDateInput 0.1.0-candidate.1 P10 standalone preview with pixel pin contact revision"
     }
   },
   "openIssues": [
-    {
-      "blocking": true,
-      "reason": "Awaiting human review of this version and preview hash."
-    },
     {
       "blocking": false,
       "reason": "Physical mobile picker and reuse in a consuming project remain unverified."
@@ -76,6 +76,13 @@
       "to": "Implemented",
       "date": "2026-12-04",
       "assessment": "reports/date-input-implemented-assessment.json",
+      "audit": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
+    },
+    {
+      "from": "Implemented",
+      "to": "Verified",
+      "date": "2026-12-04",
+      "assessment": "reports/date-input-verified-assessment.json",
       "audit": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
     }
   ]

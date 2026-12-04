@@ -117,7 +117,7 @@
         {
           "id": "SfDateInput",
           "path": "styles/pixel-art/candidates/date-input.json",
-          "status": "Implemented",
+          "status": "Verified",
           "productionRegistered": false
         }
       ],

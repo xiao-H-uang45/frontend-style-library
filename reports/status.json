@@ -102,7 +102,7 @@
     },
     {
       "phase": "10",
-      "status": "Date input advanced to Implemented in isolated candidate catalog; current human review pending",
+      "status": "Date input passed human review and advanced to Verified in the isolated candidate catalog; Stable criteria and production registration remain open",
       "passed": false,
       "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
     }
@@ -220,7 +220,7 @@
       "taskManagerBusinessMatrix": "reports/2026-12-04-P09-CANDIDATE6-MATRIX.md"
     },
     "dateInputCandidate": {
-      "status": "ready-for-human-review",
+      "status": "verified",
       "browserScope": [
         "ChatGPT in-app desktop 1280 and narrow 390",
         "desktop Safari date entry and validation"
@@ -228,7 +228,15 @@
       "rootTestsPassed": 67,
       "physicalTouch": "not-run",
       "productionRegistered": false,
-      "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
+      "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md",
+      "humanAcceptance": {
+        "status": "passed",
+        "reference": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md#人工验收记录",
+        "date": "2026-12-04",
+        "quote": "验收通过",
+        "previewSha256": "b2d30b77bb8a4751f2b7cd2e86d67f0b664d86c306e89a29bfe826342eb14ae1",
+        "scope": "SfDateInput 0.1.0-candidate.1 P10 standalone preview with pixel pin contact revision"
+      }
     }
   },
   "userFeedback": {
@@ -275,7 +283,7 @@
     "testsPassed": 86,
     "componentLibraryRuntimeBytesIdentical": true,
     "phase": "P10",
-    "latestSubtask": "date input candidate implemented and submitted for human review",
+    "latestSubtask": "date input candidate passed human review and advanced to Verified",
     "latestReport": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
     "browserVerificationStatus": "P09 15/15 in scoped browsers; broader coverage pending"

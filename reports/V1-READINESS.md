@@ -12,7 +12,7 @@
 | P07 | pomodoro.html、examples/pomodoro | 功能、存档、统计、桌面/移动与人工验收 |
 | P08 | skills/style-builder、skills/style-consumer | 项目内独立调用；个人目录安装未完成 |
 | P09 | task-manager.html、examples/task-manager | 独立会话开发、7/7 复用、19 项业务测试、15/15 关键场景、严格 JS/TS/Vue 检查、隔离安装及构建 |
-| P10 | 日期输入候选、生命周期流程 | 日期输入走通 Draft→Candidate→Implemented，独立预览待人工审核 |
+| P10 | 日期输入候选、生命周期流程 | 日期输入走通 Draft→Candidate→Implemented→Verified，独立预览已通过人工审核 |
 
 ## P09 · 12 月 3 日严格类型子项（历史记录）
 
@@ -36,7 +36,7 @@
 | P08 | 个人技能目录安装 | 写入、身份、同步及实际安装验证成功 |
 | P01 / P02 | 部分来源与第三方包实跑 | 取得证据或明确终止采用 |
 | P08 | 新风格完整生产 | builder 仅验证到研究/候选/审美闸门，第二正式风格未完成 |
-| P10 | 日期输入候选晋升 | 工程审计已记录，待独立预览人工审核；见 2026-12-04-P10-DATE-INPUT-REVIEW.md |
+| P10 | 日期输入候选晋升 | 人工审核已通过；移动真机与业务接入待验证；见 2026-12-04-P10-DATE-INPUT-REVIEW.md |
 
 当前无新审美选择阻塞。普通技术补测继续由 AI 处理，子任务通过不会自动升级整个阶段或 Verified/Stable。
 

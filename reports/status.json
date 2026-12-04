@@ -58,7 +58,7 @@
         ],
         "scope": "user visual acceptance of pixel-corner buttons and independent timer/progress colors; does not assert automated browser, viewport, or native dialog verification"
       },
-      "releaseChecks": "blocked by browser/native-control capabilities; see reports/2026-12-03-P05-P09-BROWSER-BLOCKERS.md"
+      "releaseChecks": "Safari comparison ran; strict cycle and reduced motion remain open; see reports/2026-12-04-P05-P09-SAFARI.md"
     },
     {
       "phase": "06",
@@ -98,7 +98,7 @@
         "scope": "human acceptance of the corrected learning-task page and select alignment after delivery; unrun release checks remain unverified",
         "originalArtifact": "task-manager.html"
       },
-      "releaseChecks": "blocked by browser/native-control capabilities; see reports/2026-12-03-P05-P09-BROWSER-BLOCKERS.md"
+      "releaseChecks": "Safari comparison ran; strict cycle and reduced motion remain open; see reports/2026-12-04-P05-P09-SAFARI.md"
     },
     {
       "phase": "10",
@@ -202,14 +202,16 @@
         "P05",
         "P09"
       ],
-      "status": "blocked-by-environment",
+      "status": "partial; Safari comparison verified",
       "report": "reports/2026-12-03-P05-P09-BROWSER-BLOCKERS.md",
       "newFinding": "BODY boundary coincides with window blur and document.hasFocus=false; destination host control not observed",
       "productionChanged": false,
-      "secondBrowser": "blocked: computer-use permission not granted",
-      "reducedMotion": "blocked: no media override; current condition false",
+      "secondBrowser": "Safari 26.6.2 reached via authorized native control; task-dialog keyboard comparison executed",
+      "reducedMotion": "observed false; enabled condition not yet verified",
       "nativeAppInspection": "denied by computer-use safety policy",
-      "automaticApprovalReviewRejected": false
+      "automaticApprovalReviewRejected": false,
+      "safariReport": "reports/2026-12-04-P05-P09-SAFARI.md",
+      "strictFocusCycle": "not-passed; Safari AX targets at boundary were page and dialog container"
     }
   },
   "userFeedback": {
@@ -259,7 +261,7 @@
     "phase": "P09",
     "latestSubtask": "strict consumer typecheck passed",
     "latestReport": "reports/2026-12-03-P09-STRICT-TYPES.md",
-    "browserVerificationReport": "reports/2026-12-03-P05-P09-BROWSER-BLOCKERS.md",
-    "browserVerificationStatus": "blocked"
+    "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
+    "browserVerificationStatus": "partial; Safari permission resolved"
   }
 }

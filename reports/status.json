@@ -102,7 +102,7 @@
     },
     {
       "phase": "10",
-      "status": "Verified date input integrated into isolated P09 business preview; pending business-page human review",
+      "status": "Verified date input passed human review in P09; Stable criteria and production registration remain open",
       "passed": false,
       "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
     }
@@ -238,12 +238,21 @@
         "scope": "SfDateInput 0.1.0-candidate.1 P10 standalone preview with pixel pin contact revision"
       },
       "businessPreview": {
-        "status": "ready-for-human-review",
+        "status": "human-accepted",
         "report": "reports/2026-12-04-P10-TASK-DATE-INTEGRATION.md",
         "preview": "task-manager-date-review.html",
         "sha256": "1bf62d66b5f47ea1b672803cb523d89db088ab615ad1ae8e0cfc0e68a9c53507",
         "testsPassed": 20,
-        "physicalTouch": "not-run"
+        "physicalTouch": "not-run",
+        "humanAcceptance": {
+          "status": "passed",
+          "date": "2026-12-04",
+          "source": "current-conversation",
+          "quote": "验收通过",
+          "scope": "P09 task manager business review build with native due date and folded pixel study note",
+          "previewSha256": "1bf62d66b5f47ea1b672803cb523d89db088ab615ad1ae8e0cfc0e68a9c53507",
+          "report": "reports/2026-12-04-P10-TASK-DATE-INTEGRATION.md#人工验收记录"
+        }
       }
     }
   },
@@ -291,7 +300,7 @@
     "testsPassed": 87,
     "componentLibraryRuntimeBytesIdentical": true,
     "phase": "P10",
-    "latestSubtask": "Date input integration ready for business-page human review",
+    "latestSubtask": "P09 business preview with date input and pixel note passed human review",
     "latestReport": "reports/2026-12-04-P10-TASK-DATE-INTEGRATION.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
     "browserVerificationStatus": "P09 15/15 in scoped browsers; broader coverage pending"

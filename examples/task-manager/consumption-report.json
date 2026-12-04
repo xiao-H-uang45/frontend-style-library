@@ -680,7 +680,7 @@
     "scope": "Dialog focus boundary change with identical embedded CSS"
   },
   "dateInputIntegrationPreview": {
-    "status": "ready-for-human-review",
+    "status": "human-accepted",
     "report": "reports/2026-12-04-P10-TASK-DATE-INTEGRATION.md",
     "preview": "task-manager-date-review.html",
     "sha256": "1bf62d66b5f47ea1b672803cb523d89db088ab615ad1ae8e0cfc0e68a9c53507",
@@ -697,6 +697,15 @@
     "providedFilesUnchanged": 33,
     "frozenReuse": "7/7",
     "tokens": "245/245",
-    "existingApprovalAppliesToPreview": false
+    "existingApprovalAppliesToPreview": false,
+    "humanAcceptance": {
+      "status": "passed",
+      "date": "2026-12-04",
+      "source": "current-conversation",
+      "quote": "验收通过",
+      "scope": "P09 task manager business review build with native due date and folded pixel study note",
+      "previewSha256": "1bf62d66b5f47ea1b672803cb523d89db088ab615ad1ae8e0cfc0e68a9c53507",
+      "report": "reports/2026-12-04-P10-TASK-DATE-INTEGRATION.md#人工验收记录"
+    }
   }
 }

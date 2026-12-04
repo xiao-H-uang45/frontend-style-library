@@ -75,7 +75,7 @@
     "bundledQuickValidator": "attempted; not completed because PyYAML is unavailable"
   },
   "personalInstallation": {
-    "status": "installed-and-discovered-in-desktop-environment",
+    "status": "installed-discovered-and-consumer-invocation-accepted",
     "target": "~/.agents/skills",
     "latestAttempt": {
       "date": "2026-12-04",
@@ -83,7 +83,7 @@
       "discovery": "Codex desktop environment reports both skill installation roots under ~/.agents/skills.",
       "inspectorResult": "Ran via the installed consumer path from a separate Git project. Validated Meadow 0.1.0-candidate.7 and SfDateInput 0.1.0 (Stable).",
       "componentSmoke": "A fresh Vue booking sample reused the unmodified SfDateInput and shared CSS. Vite production build passed. The built bundle passed label association, required attribute and date update checks in jsdom.",
-      "cleanProjectCodexInvocation": "Pending. Managed shell could not start a secondary local Codex app server (Operation not permitted), so the independent model invocation from an unrelated project was not observed."
+      "cleanProjectCodexInvocation": "User ran the requested explicit $style-consumer read-only check in a separate conversation and supplied a screenshot. The response reported SfDateInput 0.1.0 (Stable), Meadow 0.1.0-candidate.7 and agreement between the registry, component index and source hash. The screenshot does not independently identify the working directory. The separate Git-project build and DOM smoke remain the isolated reuse evidence."
     }
   }
 }

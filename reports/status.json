@@ -102,7 +102,7 @@
     },
     {
       "phase": "10",
-      "status": "Second consumer Pomodoro verified in tests and browser; second business human review and Stable release checks remain open",
+      "status": "Date input reuse passed human acceptance in both example businesses; physical mobile compatibility remains open",
       "passed": false,
       "report": "reports/2026-12-04-P10-DATE-INPUT-REVIEW.md"
     }
@@ -255,11 +255,20 @@
         }
       },
       "secondBusinessPreview": {
-        "status": "ready-for-human-review",
+        "status": "human-accepted",
         "report": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md",
         "preview": "pomodoro-date-filter-review.html",
         "sha256": "c04b0cd82406ea0fcc89cf23bfb027b0850182df6f2537de746e97bd44b9364c",
-        "physicalTouch": "not-run"
+        "physicalTouch": "not-run",
+        "humanAcceptance": {
+          "status": "passed",
+          "date": "2026-12-04",
+          "source": "current-conversation",
+          "quote": "验收通过",
+          "scope": "P10 Pomodoro business preview with date range filtering and pixel tomato counts",
+          "previewSha256": "c04b0cd82406ea0fcc89cf23bfb027b0850182df6f2537de746e97bd44b9364c",
+          "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md#人工验收记录"
+        }
       }
     }
   },
@@ -307,7 +316,7 @@
     "testsPassed": 88,
     "componentLibraryRuntimeBytesIdentical": true,
     "phase": "P10",
-    "latestSubtask": "Pomodoro history date filter verified and submitted for human review",
+    "latestSubtask": "Pomodoro date range and pixel tomato preview passed human review",
     "latestReport": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md",
     "browserVerificationReport": "reports/2026-12-04-P05-P09-SAFARI.md",
     "browserVerificationStatus": "P09 15/15 in scoped browsers; broader coverage pending"

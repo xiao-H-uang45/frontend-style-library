@@ -5,8 +5,7 @@
   "to": "Stable",
   "allowed": false,
   "problems": [
-    "missing passed evidence: compatibility",
-    "missing passed evidence: releaseAcceptance"
+    "missing passed evidence: compatibility"
   ],
   "scope": "policy assessment only; callers must inspect actual evidence files before changing a production index"
 }

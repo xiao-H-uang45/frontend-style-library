@@ -5,7 +5,7 @@
   "originBusiness": "independent learning task manager",
   "implementation": "styles/pixel-art/candidates/SfDateInput.vue",
   "proposal": "复用现有输入框规范与 label/error 接口，为可选到期日期提供类型化原生日期输入；当前业务以 SfInput 文本日期和严格日历校验完成需求。",
-  "scope": "Verified in standalone and P09 reviews; second business engineering verified, human review pending; productionRegistered=false",
+  "scope": "Verified with human acceptance in standalone, P09 task manager and Pomodoro reviews; productionRegistered=false",
   "evidence": {
     "origin": {
       "status": "passed",
@@ -65,14 +65,19 @@
       "scope": "desktop records filter verified; physical mobile picker remains open"
     },
     "releaseAcceptance": {
-      "status": "pending",
-      "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md"
+      "status": "passed",
+      "date": "2026-12-04",
+      "source": "current-conversation",
+      "quote": "验收通过",
+      "scope": "P10 Pomodoro business preview with date range filtering and pixel tomato counts",
+      "previewSha256": "c04b0cd82406ea0fcc89cf23bfb027b0850182df6f2537de746e97bd44b9364c",
+      "reference": "reports/2026-12-04-P10-POMODORO-DATE-REUSE.md#人工验收记录"
     }
   },
   "openIssues": [
     {
       "blocking": false,
-      "reason": "Physical mobile picker and human review of the second business preview remain open."
+      "reason": "Physical mobile picker compatibility remains open."
     }
   ],
   "license": "Project-authored adaptation of existing field markup; review HTML includes the Vue MIT notice and no third-party artwork or font bytes.",

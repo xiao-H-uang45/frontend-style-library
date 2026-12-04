@@ -95,41 +95,45 @@ h1 { margin-block: var(--sf-space-2); }
   display: block;
   width: var(--sf-space-8);
   height: var(--sf-space-8);
+  transform: translateY(calc(-1 * var(--sf-space-5)));
+  filter: drop-shadow(var(--sf-space-pixel) var(--sf-space-1) var(--sf-space-pixel) var(--sf-color-shadow));
   pointer-events: none;
 }
 .review-pin::before,
 .review-pin::after {
   position: absolute;
-  inset: 0;
   content: "";
 }
-/* Both silhouettes follow a 16 × 16 grid, rendered at two CSS pixels per step. */
 .review-pin::before {
-  background: var(--sf-color-text);
-  clip-path: polygon(
-    56.25% 31.25%, 68.75% 31.25%, 68.75% 43.75%, 62.5% 43.75%,
-    62.5% 50%, 56.25% 50%, 56.25% 56.25%, 50% 56.25%, 50% 62.5%,
-    43.75% 62.5%, 43.75% 68.75%, 37.5% 68.75%, 37.5% 75%,
-    31.25% 75%, 31.25% 81.25%, 25% 81.25%, 25% 87.5%, 18.75% 87.5%,
-    18.75% 93.75%, 12.5% 93.75%, 12.5% 87.5%, 18.75% 87.5%,
-    18.75% 75%, 25% 75%, 25% 68.75%, 31.25% 68.75%, 31.25% 62.5%,
-    37.5% 62.5%, 37.5% 56.25%, 43.75% 56.25%, 43.75% 50%,
-    50% 50%, 50% 43.75%, 56.25% 43.75%
+  inset-block-start: var(--sf-space-3);
+  inset-inline-end: var(--sf-space-2);
+  width: var(--sf-space-1);
+  height: var(--sf-space-6);
+  transform: rotate(45deg);
+  transform-origin: center top;
+  background: linear-gradient(
+    to right,
+    var(--sf-color-border) 0 25%,
+    var(--sf-color-surface) 25% 62%,
+    var(--sf-color-muted) 62%
   );
+  clip-path: polygon(0 0, 100% 0, 100% 91%, 50% 100%, 0 91%);
 }
 .review-pin::after {
-  background: linear-gradient(
-    207deg,
-    color-mix(in srgb, var(--sf-color-error) 77%, var(--sf-color-surface)) 53%,
-    var(--sf-color-error) 53%
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: var(--sf-space-5);
+  height: var(--sf-space-5);
+  background: radial-gradient(
+    circle at 32% 24%,
+    color-mix(in srgb, var(--sf-color-error) 55%, var(--sf-color-surface)),
+    var(--sf-color-error) 53%,
+    color-mix(in srgb, var(--sf-color-error) 65%, var(--sf-color-text)) 80%
   );
   clip-path: polygon(
-    25% 0, 50% 0, 50% 6.25%, 68.75% 6.25%, 68.75% 12.5%, 81.25% 12.5%,
-    81.25% 18.75%, 93.75% 18.75%, 93.75% 25%, 100% 25%, 100% 37.5%,
-    93.75% 37.5%, 93.75% 43.75%, 75% 43.75%, 75% 37.5%, 56.25% 37.5%,
-    56.25% 31.25%, 43.75% 31.25%, 43.75% 25%, 31.25% 25%,
-    31.25% 18.75%, 25% 18.75%, 25% 12.5%, 18.75% 12.5%,
-    18.75% 6.25%, 25% 6.25%
+    30% 0, 70% 0, 70% 10%, 90% 10%, 90% 30%, 100% 30%,
+    100% 70%, 90% 70%, 90% 90%, 70% 90%, 70% 100%, 30% 100%,
+    30% 90%, 10% 90%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 10%, 30% 10%
   );
 }
 .review-stack, form { display: grid; gap: var(--sf-space-4); }

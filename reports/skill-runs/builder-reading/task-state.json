@@ -1,9 +1,9 @@
 {
   "id": "gameboy-reading-exploration",
   "version": "0.1.0",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "status": "Draft",
-  "phase": "research-and-candidates",
+  "phase": "visual-review",
   "goal": "以同一阅读记录业务比较明显不同的 Game Boy 复古方向",
   "inputs": {
     "request": "request.json",
@@ -15,8 +15,7 @@
   "constraints": [
     "不发布",
     "不修改其他风格包",
-    "不安装个人技能",
-    "不启动浏览器或服务"
+    "不安装个人技能"
   ],
   "stages": [
     {
@@ -46,7 +45,7 @@
     {
       "id": "candidates",
       "goal": "同业务三方向可浏览比较",
-      "status": "delivered-unverified",
+      "status": "browser-smoke-passed",
       "tasks": [
         "自主实现三种候选",
         "提供轻交互与偏好导出",
@@ -59,23 +58,25 @@
       "evidence": [
         "examples/reading-candidates/index.html: A/B/C 同业务对比",
         "board.js: 页码与偏好导出演示",
-        "reports/PHASE-REPORT.md: 语法、静态检查、纯函数 10/10"
+        "reports/PHASE-REPORT.md: 语法、静态检查、纯函数 10/10",
+        "reports/BROWSER-REVIEW.md"
       ],
       "unresolved": [
-        "真实浏览器关键交互 0/8 获得通过证据",
-        "桌面/移动实际渲染未运行",
+        "导出文件内容、file URL 和移动真机未验证",
         "用户主视觉与中文可读性未验收"
       ]
     },
     {
       "id": "visual-gate",
       "goal": "用户明确主视觉及边界",
-      "status": "blocked",
+      "status": "awaiting-user-review",
       "tasks": [
         "收集喜欢/一般/不喜欢",
         "明确密度、游戏化和中文正文偏好"
       ],
-      "deliverables": [],
+      "deliverables": [
+        "reports/BROWSER-REVIEW.md"
+      ],
       "passCondition": "用户明确确认目标方向与适用范围",
       "evidence": [],
       "unresolved": [
@@ -111,6 +112,7 @@
     "examples/reading-candidates/board.css",
     "examples/reading-candidates/board.js",
     "reports/PHASE-REPORT.md",
-    "reports/verification.json"
+    "reports/verification.json",
+    "reports/BROWSER-REVIEW.md"
   ]
 }

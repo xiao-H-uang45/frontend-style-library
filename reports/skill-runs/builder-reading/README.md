@@ -10,4 +10,4 @@
 - [任务状态](task-state.json)：阶段依赖、通过条件、证据与阻塞。
 - [方向简报](styles/gameboy-reading-exploration/DIRECTION-BRIEF.md)：候选假设与技术边界。
 
-未启动浏览器或服务。file:// 浏览、下载和真实移动端行为仍需在允许打开浏览器时验收。当前使用者可直接查看；不要把该候选当作已验证生产风格库。
+2026-12-04 已用内置浏览器验证桌面、窄屏及关键记录交互。人工确认、下载文件内容、file URL 与移动真机仍待验。见 [人工审核报告](reports/BROWSER-REVIEW.md)。

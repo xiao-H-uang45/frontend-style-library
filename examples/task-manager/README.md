@@ -37,3 +37,13 @@ npm run audit
 ## P09 严格检查与当前版本
 
 业务 1.0.1-typecheck.1，风格 candidate.5；`npm run typecheck` 检查 src JS 内部、TS/Vue 模板、vendor 和类型回归。`npm ci`、19 项测试及构建在独立目录通过。初始与 candidate.4 的输入/报告均保留，见 style-upgrade.json。此前 vendor 固定 candidate.4、JS 未严格检查的说明保留为历史。
+
+## P10 日期组件业务审核预览
+
+源码接入已验证的 `SfDateInput`。原本用于交付的 `task-manager.html` 保存为既有版本，业务审核构建另行导出：
+
+```sh
+npm run build -- task-manager-date-review.html
+```
+
+候选来源和业务验收边界见消费报告中的 `dateInputIntegrationPreview`。

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { SfButton, SfPanel, SfInput, SfCheckbox, SfSelect, SfProgress, SfDialog } from '../style-library/styles/pixel-art/index.ts'
+import SfDateInput from '../style-library/styles/pixel-art/candidates/SfDateInput.vue'
 import { cleanDraft, courseStats, dueState, filterTasks, localDate, priorities, priorityNames, readTasks, saveTasks, taskStats, validateTask } from './tasks.js'
 import type { Task, TaskErrors } from './types'
 
@@ -27,6 +28,7 @@ const currentId = ref('')
 const currentTask = computed(() => tasks.value.find(t => t.id === currentId.value))
 const draft = reactive({ title: '', course: '', priority: 'normal', dueDate: '' })
 const errors = ref<TaskErrors>({})
+const taskForm = ref<HTMLFormElement | null>(null)
 const dialogTitle = computed(() => mode.value === 'delete' ? '删除这项任务？' : mode.value === 'edit' ? '编辑学习任务' : '新建学习任务')
 const dialogDescription = computed(() => mode.value === 'delete' ? '删除后将同时更新学习统计，此操作无法撤销。' : '把目标拆成一件可以完成的小事。带 * 的为必填项。')
 function resetFilters() { Object.assign(filters, { keyword: '', course: '', status: 'all', due: 'all' }) }
@@ -47,11 +49,22 @@ function openEditor(task?: Task) {
   dialogOpen.value = true
 }
 function openDelete(task: Task) { mode.value = 'delete'; currentId.value = task.id; dialogOpen.value = true }
+function clearDueDate() {
+  const dateField = taskForm.value?.querySelector<HTMLInputElement>('#task-due-date')
+  // Reset the native editor even if a partial date has already emitted an empty value.
+  if (dateField) dateField.value = ''
+  draft.dueDate = ''
+  delete errors.value.dueDate
+  dateField?.focus()
+}
 async function submitTask() {
   errors.value = validateTask(draft)
+  if (taskForm.value?.querySelector<HTMLInputElement>('#task-due-date')?.validity.badInput) {
+    errors.value.dueDate = '请填写完整有效的日期，或清空日期。'
+  }
   if (Object.keys(errors.value).length) {
     await nextTick()
-    document.querySelector<HTMLElement>('dialog [aria-invalid="true"]')?.focus()
+    taskForm.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
     return
   }
   const data = cleanDraft(draft)
@@ -164,10 +177,16 @@ onBeforeUnmount(() => { clearInterval(dateTimer); document.removeEventListener('
 
     <SfDialog v-model:open="dialogOpen" :title="dialogTitle" :description="dialogDescription" @close="afterDialogClose">
       <template v-if="mode === 'delete'"><p class="delete-title">{{ currentTask?.title }}</p><p class="muted">{{ currentTask?.course }}</p></template>
-      <form v-else id="task-form" class="task-form" novalidate @submit.prevent="submitTask">
+      <form v-else id="task-form" ref="taskForm" class="task-form" novalidate @submit.prevent="submitTask">
         <SfInput id="task-title" v-model="draft.title" label="学习任务" placeholder="例如：完成第 3 章课后练习" help="写下一件具体的小目标，最多 180 个字符。" :error="errors.title" required />
         <SfInput id="task-course" v-model="draft.course" label="课程" placeholder="例如：高等数学" help="同名课程会自动归为一组，最多 40 个字符。" :error="errors.course" required />
-        <div class="form-columns"><SfSelect v-model="draft.priority" label="优先级" :options="priorities" :error="errors.priority" /><SfInput id="task-due-date" v-model="draft.dueDate" label="到期日期（可选）" placeholder="YYYY-MM-DD" help="例如 2026-12-08；留空表示暂不设日期。" :error="errors.dueDate" /></div>
+        <div class="form-columns">
+          <SfSelect v-model="draft.priority" label="优先级" :options="priorities" :error="errors.priority" />
+          <div class="date-field">
+            <SfDateInput id="task-due-date" v-model="draft.dueDate" label="到期日期（可选）" help="留空表示暂不设日期。" :error="errors.dueDate" />
+            <SfButton variant="quiet" size="small" @click="clearDueDate">清空日期</SfButton>
+          </div>
+        </div>
       </form>
       <template #footer><SfButton variant="secondary" @click="dialogOpen = false">取消</SfButton><SfButton v-if="mode === 'delete'" variant="danger" @click="deleteTask">确认删除</SfButton><SfButton v-else type="submit" form="task-form">{{ mode === 'edit' ? '保存修改' : '添加任务' }}</SfButton></template>
     </SfDialog>

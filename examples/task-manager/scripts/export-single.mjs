@@ -17,5 +17,6 @@ const licenses = [
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 html = html.replace('</body>', `<template id="third-party-licenses">${licenses.map(l => `<section><h2>${escape(l.name)}</h2><pre>${escape(l.text)}</pre></section>`).join('')}</template></body>`)
 if (/<(?:script|link)\b[^>]*(?:src|href)="(?:\.\/|\/|https?:)/i.test(html) || /url\(\s*["']?(?!data:)[^)]*\.(?:woff2?|png|svg)/i.test(html)) throw new Error('Single file still has external assets')
-fs.writeFileSync('task-manager.html', html)
-console.log(`Self-contained export: task-manager.html (${Buffer.byteLength(html)} bytes); Vue + font/upstream licenses included.`)
+const output = process.argv[2] ?? 'task-manager.html'
+fs.writeFileSync(output, html)
+console.log(`Self-contained export: ${output} (${Buffer.byteLength(html)} bytes); Vue + font/upstream licenses included.`)

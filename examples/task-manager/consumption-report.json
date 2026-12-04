@@ -678,5 +678,25 @@
     "previousReport": "consumption-report.candidate5.json",
     "initialReport": "consumption-report.initial.json",
     "scope": "Dialog focus boundary change with identical embedded CSS"
+  },
+  "dateInputIntegrationPreview": {
+    "status": "ready-for-human-review",
+    "report": "reports/2026-12-04-P10-TASK-DATE-INTEGRATION.md",
+    "preview": "task-manager-date-review.html",
+    "sha256": "f7b368fc25ea5e87a4483d112e5ca194a4fd8d6c60fde5794093f4376e21e1e7",
+    "testsPassed": 20,
+    "physicalTouch": "not-run",
+    "candidate": {
+      "id": "SfDateInput",
+      "version": "0.1.0-candidate.1",
+      "status": "Verified",
+      "source": "../../styles/pixel-art/candidates/SfDateInput.vue",
+      "consumedPath": "style-library/styles/pixel-art/candidates/SfDateInput.vue",
+      "sha256": "7405d7e3f39e079eb631b22d44568b5701f3c2e6793ee18d97dc07b22ec03d4e"
+    },
+    "providedFilesUnchanged": 33,
+    "frozenReuse": "7/7",
+    "tokens": "239/239",
+    "existingApprovalAppliesToPreview": false
   }
 }

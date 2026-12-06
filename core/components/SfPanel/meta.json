@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "SfPanel",
+  "name": "Panel",
+  "layer": "components",
+  "engine": "native",
+  "version": "2.0.0-draft.1",
+  "status": "Implemented",
+  "description": "原生 HTML 内容面板容器模具，提供标题、操作栏、正文、页脚插槽与无障碍标题语义关联。",
+  "anatomy": {
+    "component": "panel",
+    "parts": ["root", "header", "title", "actions", "body", "footer"],
+    "states": []
+  },
+  "internalDeps": [],
+  "npmDeps": {},
+  "files": [
+    "SfPanel.vue",
+    "SfPanel.css",
+    "SfPanel.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": { "status": "passed", "reference": "core/components/SfPanel/SfPanel.vue" },
+    "api": { "status": "passed", "reference": "core/components/SfPanel/SfPanel.spec.ts" },
+    "independentPreview": { "status": "passed", "reference": "workbench/App.vue" },
+    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+  }
+}

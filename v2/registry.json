@@ -27,7 +27,190 @@
         "sha256": "eb0510cd5d64249c731e337e2f1b7324218a793e3ceae50f813d97db31bb51dc"
       }
     ],
-    "components": [],
+    "components": [
+      {
+        "id": "SfButton",
+        "name": "Button",
+        "layer": "components",
+        "engine": "native",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "button",
+          "parts": [
+            "root",
+            "busy",
+            "label"
+          ],
+          "states": [
+            "idle",
+            "loading",
+            "disabled"
+          ]
+        },
+        "internalDeps": [],
+        "npmDeps": {},
+        "files": [
+          {
+            "path": "core/components/SfButton/SfButton.vue",
+            "role": "component",
+            "sha256": "02378400dfb5d5128a25501d8ec2cca39bb320960778ea0e414b92fd184a7485"
+          },
+          {
+            "path": "core/components/SfButton/SfButton.css",
+            "role": "style",
+            "sha256": "343fdb04ccdfedb43710511dc5ada16e5e0644ff855a6d89db634874aa91d954"
+          },
+          {
+            "path": "core/components/SfButton/meta.json",
+            "role": "meta",
+            "sha256": "4f9f8eccac47058151c7685dd9ad5fb8d0bd6054803c9287674a91dbf87bf7b6"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/components/SfButton/SfButton.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/components/SfButton/SfButton.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/App.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
+      },
+      {
+        "id": "SfDialog",
+        "name": "Dialog",
+        "layer": "components",
+        "engine": "reka-ui",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "dialog",
+          "parts": [
+            "root",
+            "overlay",
+            "content",
+            "header",
+            "title",
+            "description",
+            "body",
+            "footer",
+            "close"
+          ],
+          "states": [
+            "open",
+            "closed"
+          ]
+        },
+        "internalDeps": [
+          "SfButton"
+        ],
+        "npmDeps": {
+          "reka-ui": "^2.12.0"
+        },
+        "files": [
+          {
+            "path": "core/components/SfDialog/SfDialog.vue",
+            "role": "component",
+            "sha256": "257df9d726b85ef15957f6de20dae39fa1fbaed72040b46e4a66d8ac253bfb8e"
+          },
+          {
+            "path": "core/components/SfDialog/SfDialog.css",
+            "role": "style",
+            "sha256": "79c4275c339fe57884b3f6851e277d3b8c5da40b200378b7581c3b646209b17d"
+          },
+          {
+            "path": "core/components/SfDialog/meta.json",
+            "role": "meta",
+            "sha256": "28109495b90ae31e795657f100d4b1935232055702fcf9f25beca444aeed7b52"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/components/SfDialog/SfDialog.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/components/SfDialog/SfDialog.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/App.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
+      },
+      {
+        "id": "SfPanel",
+        "name": "Panel",
+        "layer": "components",
+        "engine": "native",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "panel",
+          "parts": [
+            "root",
+            "header",
+            "title",
+            "actions",
+            "body",
+            "footer"
+          ],
+          "states": []
+        },
+        "internalDeps": [],
+        "npmDeps": {},
+        "files": [
+          {
+            "path": "core/components/SfPanel/SfPanel.vue",
+            "role": "component",
+            "sha256": "97b89a7ccddda7c76e25a75221666cc2f84ec1c219c16bf8b784ea1d28894c82"
+          },
+          {
+            "path": "core/components/SfPanel/SfPanel.css",
+            "role": "style",
+            "sha256": "33deb01724bac370861a72156fa1b2e1e5a5a6f0bb42ac38dc0b1db471800067"
+          },
+          {
+            "path": "core/components/SfPanel/meta.json",
+            "role": "meta",
+            "sha256": "030fa814d98410652cf511796be1c5b1888738aca539694611106dd00efdae3d"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/components/SfPanel/SfPanel.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/components/SfPanel/SfPanel.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/App.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
+      }
+    ],
     "blocks": []
   },
   "styles": [
@@ -37,7 +220,7 @@
       "themeClass": "sf-theme sf-theme-night-handheld",
       "legacyThemeClass": "sf-theme-night-handheld",
       "version": "2.0.0-draft.1",
-      "status": "Draft",
+      "status": "Implemented",
       "directionConfirmed": true,
       "productionReady": false,
       "businessThemes": [],
@@ -51,6 +234,11 @@
           "sha256": "a4b73e221b597377fa018b477d69e7c09ecbcc8affcf21f3366350ce1b8da927"
         },
         {
+          "path": "styles/night-handheld/v2/skin.css",
+          "role": "skin",
+          "sha256": "3f6eeb4db6ae5264564b9a828608df080ca4e3570b513d589d06c9182f8a645f"
+        },
+        {
           "path": "styles/night-handheld/fonts.css",
           "role": "fonts",
           "sha256": "8451c3cb240dcfb0c8ec83df981c646b2bb0c45008155d845869397a51ddab05"
@@ -60,7 +248,7 @@
       "assets": [],
       "acceptance": {
         "v1BaselineRef": "v1.0.0",
-        "v2Stage1Note": "Stage 1 L1/L2/L3 token mapping with blueprint proposed semantic colors; pending Stage 2 multi-style workbench visual review."
+        "v2Stage2Note": "Stage 2 Implemented skin covering SfButton/SfPanel/SfDialog with proposed semantic colors; pending human visual acceptance on standalone workbench before Verified/Stable."
       },
       "validation": {}
     },
@@ -71,7 +259,7 @@
       "themeClass": "sf-theme sf-theme-pixel-art",
       "legacyThemeClass": "sf-theme-meadow",
       "version": "2.0.0-draft.1",
-      "status": "Draft",
+      "status": "Implemented",
       "directionConfirmed": true,
       "productionReady": false,
       "businessThemes": [
@@ -85,6 +273,11 @@
           "path": "styles/pixel-art/v2/tokens.css",
           "role": "tokens",
           "sha256": "3fca1f1f7e3e200ce46f6c39762c639f220af2b31ba110b2b792d14118f52058"
+        },
+        {
+          "path": "styles/pixel-art/v2/skin.css",
+          "role": "skin",
+          "sha256": "a4cf5ec9d0b63a44089d1c5370e4bc3f3b90259c25c83a1b1f87fae76e92e000"
         },
         {
           "path": "styles/pixel-art/fonts.css",
@@ -112,7 +305,7 @@
       ],
       "acceptance": {
         "v1BaselineRef": "v1.0.0",
-        "v2Stage1Note": "Stage 1 L1/L2/L3 token contract baseline only; not browser-verified or human-accepted under V2."
+        "v2Stage2Note": "Stage 2 Implemented skin covering SfButton/SfPanel/SfDialog; pending human visual acceptance on standalone workbench before Verified/Stable."
       },
       "validation": {}
     }

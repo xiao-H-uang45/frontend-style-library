@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "id": "SfDialog",
+  "name": "Dialog",
+  "layer": "components",
+  "engine": "reka-ui",
+  "version": "2.0.0-draft.1",
+  "status": "Implemented",
+  "description": "基于 Reka UI 无头原语封装的模态对话框模具，支持焦点陷阱、背景隔离、Escape 关闭、焦点恢复与 Portal 主题自动穿透。",
+  "anatomy": {
+    "component": "dialog",
+    "parts": ["root", "overlay", "content", "header", "title", "description", "body", "footer", "close"],
+    "states": ["open", "closed"]
+  },
+  "internalDeps": ["SfButton"],
+  "npmDeps": {
+    "reka-ui": "^2.12.0"
+  },
+  "files": [
+    "SfDialog.vue",
+    "SfDialog.css",
+    "SfDialog.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": { "status": "passed", "reference": "core/components/SfDialog/SfDialog.vue" },
+    "api": { "status": "passed", "reference": "core/components/SfDialog/SfDialog.spec.ts" },
+    "independentPreview": { "status": "passed", "reference": "workbench/App.vue" },
+    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+  }
+}

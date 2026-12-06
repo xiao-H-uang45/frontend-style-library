@@ -1,0 +1,114 @@
+/* Frontend Style Factory V2 Skin: pixel-art (Meadow + tomato accent)
+ * Scoped to .sf-theme-pixel-art, legacy .sf-theme-meadow, and [data-sf-portal-theme="pixel-art"].
+ */
+
+/* --- SfButton: 4px square pixel corner cutouts via dual pseudo-elements + drop-shadow filter --- */
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-part="root"] {
+  isolation: isolate;
+  --sf-comp-button-bg: var(--sf-color-accent);
+  --sf-comp-button-bg-hover: var(--sf-color-accent-hover);
+  --sf-comp-button-border: var(--sf-color-accent);
+  --sf-comp-button-text: var(--sf-color-text-on-accent);
+  border: var(--sf-border-width) solid transparent;
+  border-radius: var(--sf-radius-none);
+  background: transparent;
+  color: var(--sf-comp-button-text);
+  box-shadow: none;
+  filter: var(--sf-comp-button-shadow-filter);
+  transition: transform var(--sf-motion-fast) var(--sf-motion-easing);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-part="root"]::before,
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-part="root"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  clip-path: var(--sf-shape-button-corners);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-part="root"]::before {
+  inset: calc(-1 * var(--sf-border-width));
+  z-index: -2;
+  background: var(--sf-comp-button-border);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-part="root"]::after {
+  inset: 0;
+  z-index: -1;
+  background: var(--sf-comp-button-bg);
+  transition: background-color var(--sf-motion-fast) var(--sf-motion-easing);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-part="root"]:not(:disabled):hover {
+  background: transparent;
+  border-color: transparent;
+  --sf-comp-button-bg: var(--sf-comp-button-bg-hover);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-part="root"]:not(:disabled):active {
+  transform: translate(var(--sf-space-unit), var(--sf-space-unit));
+  filter: none;
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-variant="secondary"] {
+  --sf-comp-button-bg: var(--sf-color-surface-muted);
+  --sf-comp-button-bg-hover: var(--sf-color-surface);
+  --sf-comp-button-border: var(--sf-color-border);
+  --sf-comp-button-text: var(--sf-color-text);
+  background: transparent;
+  border-color: transparent;
+  color: var(--sf-comp-button-text);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-variant="quiet"] {
+  --sf-comp-button-bg: transparent;
+  --sf-comp-button-bg-hover: var(--sf-color-surface-muted);
+  --sf-comp-button-border: transparent;
+  --sf-comp-button-text: var(--sf-color-text);
+  background: transparent;
+  border-color: transparent;
+  color: var(--sf-comp-button-text);
+  filter: none;
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="button"][data-sf-variant="danger"] {
+  --sf-comp-button-bg: var(--sf-color-error);
+  --sf-comp-button-bg-hover: var(--sf-color-error-hover);
+  --sf-comp-button-border: var(--sf-color-error);
+  --sf-comp-button-text: var(--sf-color-text-on-accent);
+  background: transparent;
+  border-color: transparent;
+  color: var(--sf-comp-button-text);
+}
+
+/* --- SfPanel: 4px structural radius cream surface + 2px olive border + 3px hard olive shadow --- */
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="panel"][data-sf-part="root"] {
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-panel);
+  background: var(--sf-color-surface);
+  box-shadow: var(--sf-shadow-surface);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="panel"] [data-sf-part="header"] {
+  border-bottom: var(--sf-border-width) solid var(--sf-color-border-subtle);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="panel"] [data-sf-part="footer"] {
+  border-top: var(--sf-border-width) solid var(--sf-color-border-subtle);
+}
+
+/* --- SfDialog: cream modal card + olive border/hard shadow + pixel-cutout close button --- */
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="dialog"][data-sf-part="overlay"] {
+  background: var(--sf-color-overlay);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="dialog"][data-sf-part="content"] {
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-panel);
+  background: var(--sf-color-surface-elevated);
+  box-shadow: var(--sf-shadow-elevated);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="dialog"] [data-sf-part="footer"] {
+  border-top: var(--sf-border-width) solid var(--sf-color-border-subtle);
+}

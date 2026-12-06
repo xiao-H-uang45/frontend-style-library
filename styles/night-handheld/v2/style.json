@@ -3,7 +3,7 @@
   "id": "night-handheld",
   "name": "夜读掌机",
   "version": "2.0.0-draft.1",
-  "status": "Draft",
+  "status": "Implemented",
   "updatedAt": "2026-12-06",
   "directionConfirmed": true,
   "productionReady": false,
@@ -78,7 +78,7 @@
   ],
   "acceptance": {
     "v1BaselineRef": "v1.0.0",
-    "v2Stage1Note": "Stage 1 L1/L2/L3 token mapping with blueprint proposed semantic colors; pending Stage 2 multi-style workbench visual review."
+    "v2Stage2Note": "Stage 2 Implemented skin covering SfButton/SfPanel/SfDialog with proposed semantic colors; pending human visual acceptance on standalone workbench before Verified/Stable."
   },
   "validation": {}
 }

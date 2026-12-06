@@ -5,21 +5,21 @@
   "summary": {
     "requiredL1Tokens": 75,
     "stylesAudited": 2,
-    "cssFilesAudited": 2,
-    "eligibleCssDeclarations": 12,
-    "tokenizedCssDeclarations": 12,
+    "cssFilesAudited": 7,
+    "eligibleCssDeclarations": 157,
+    "tokenizedCssDeclarations": 157,
     "cssTokenCoverage": 1,
-    "codeFilesScannedForIsolation": 1,
+    "codeFilesScannedForIsolation": 4,
     "isolationViolations": 0,
-    "componentsAudited": 0,
-    "registryHashesVerified": 7,
+    "componentsAudited": 3,
+    "registryHashesVerified": 18,
     "problemCount": 0
   },
   "styles": [
     {
       "id": "night-handheld",
       "version": "2.0.0-draft.1",
-      "status": "Draft",
+      "status": "Implemented",
       "l1Count": 75,
       "l2Count": 3,
       "l3Count": 35,
@@ -143,7 +143,7 @@
     {
       "id": "pixel-art",
       "version": "2.0.0-draft.1",
-      "status": "Draft",
+      "status": "Implemented",
       "l1Count": 75,
       "l2Count": 6,
       "l3Count": 9,
@@ -327,13 +327,78 @@
       "coverage": 1,
       "exemptionsCount": 6,
       "problems": []
+    },
+    {
+      "file": "core/components/SfButton/SfButton.css",
+      "eligibleDeclarations": 34,
+      "tokenizedDeclarations": 34,
+      "coverage": 1,
+      "exemptionsCount": 5,
+      "problems": []
+    },
+    {
+      "file": "core/components/SfDialog/SfDialog.css",
+      "eligibleDeclarations": 32,
+      "tokenizedDeclarations": 32,
+      "coverage": 1,
+      "exemptionsCount": 3,
+      "problems": []
+    },
+    {
+      "file": "core/components/SfPanel/SfPanel.css",
+      "eligibleDeclarations": 18,
+      "tokenizedDeclarations": 18,
+      "coverage": 1,
+      "exemptionsCount": 2,
+      "problems": []
+    },
+    {
+      "file": "styles/night-handheld/v2/skin.css",
+      "eligibleDeclarations": 37,
+      "tokenizedDeclarations": 37,
+      "coverage": 1,
+      "exemptionsCount": 7,
+      "problems": []
+    },
+    {
+      "file": "styles/pixel-art/v2/skin.css",
+      "eligibleDeclarations": 24,
+      "tokenizedDeclarations": 24,
+      "coverage": 1,
+      "exemptionsCount": 12,
+      "problems": []
     }
   ],
   "businessIsolation": {
-    "filesScanned": 1,
+    "filesScanned": 4,
     "violations": []
   },
-  "anatomyAudit": [],
+  "anatomyAudit": [
+    {
+      "id": "SfButton",
+      "layer": "components",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
+      "id": "SfDialog",
+      "layer": "components",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
+      "id": "SfPanel",
+      "layer": "components",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    }
+  ],
   "problems": [],
   "notVerified": [
     "real browser rendering and visual appearance",

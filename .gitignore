@@ -3,6 +3,7 @@ dist/
 dist-library/
 dist-pomodoro/
 dist-task-manager/
+dist-v2/build/
 .local/
 *.log
 .DS_Store

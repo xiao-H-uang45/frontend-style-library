@@ -29,10 +29,14 @@
   "include": [
     "apps/**/*.ts",
     "apps/**/*.vue",
+    "core/**/*.ts",
+    "core/**/*.vue",
     "styles/**/*.ts",
     "styles/**/*.vue",
     "examples/pomodoro/**/*.ts",
     "examples/pomodoro/**/*.vue",
+    "workbench/**/*.ts",
+    "workbench/**/*.vue",
     "tests/**/*.ts"
   ]
 }

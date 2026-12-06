@@ -29,7 +29,10 @@
     "v2:registry": "node factory/build-registry.mjs",
     "v2:registry:check": "node factory/build-registry.mjs --check",
     "v2:audit": "node factory/audit-factory.mjs",
-    "v2:test": "node --test tests/v2-factory.test.mjs"
+    "v2:test": "node --test tests/v2-factory.test.mjs",
+    "v2:workbench:dev": "vite --config vite.v2-workbench.config.mjs --host 127.0.0.1 --port 4178 --strictPort",
+    "v2:workbench:build": "vite build --config vite.v2-workbench.config.mjs",
+    "v2:workbench:export": "npm run v2:tokens && npm run v2:registry && npm run v2:workbench:build && node workbench/export-standalone.mjs"
   },
   "dependencies": {
     "reka-ui": "2.12.0",

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "SfButton",
+  "name": "Button",
+  "layer": "components",
+  "engine": "native",
+  "version": "2.0.0-draft.1",
+  "status": "Implemented",
+  "description": "原生 HTML 按钮模具，暴露标准 data-sf-* Anatomy 钩子并由各风格 skin.css 注入具体视觉质感。",
+  "anatomy": {
+    "component": "button",
+    "parts": ["root", "busy", "label"],
+    "states": ["idle", "loading", "disabled"]
+  },
+  "internalDeps": [],
+  "npmDeps": {},
+  "files": [
+    "SfButton.vue",
+    "SfButton.css",
+    "SfButton.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": { "status": "passed", "reference": "core/components/SfButton/SfButton.vue" },
+    "api": { "status": "passed", "reference": "core/components/SfButton/SfButton.spec.ts" },
+    "independentPreview": { "status": "passed", "reference": "workbench/App.vue" },
+    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+  }
+}

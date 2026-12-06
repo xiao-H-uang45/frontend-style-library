@@ -10,6 +10,7 @@ import { buildRegistry } from '../factory/build-registry.mjs'
 import { auditFactory } from '../factory/audit-factory.mjs'
 import { scaffoldComponent } from '../factory/scaffold-component.mjs'
 import { addConsumer, diffConsumer, initConsumer, updateConsumer, verifyConsumer } from '../factory/sync-consumer.mjs'
+import { verifyStandaloneHtml } from '../workbench/export-standalone.mjs'
 
 const REPO_ROOT = resolve('.')
 
@@ -421,4 +422,157 @@ test('sync-consumer supports Monorepo subdirs, transitive deps, tamper detection
     rmSync(factorySandbox, { recursive: true, force: true })
     rmSync(consumerRoot, { recursive: true, force: true })
   }
+})
+
+test('sync-consumer real Stage 2 molds (SfButton/SfPanel/SfDialog) full Monorepo lifecycle across pixel-art and night-handheld', () => {
+  const consumerRoot = mkdtempSync(join(tmpdir(), 'sf-v2-stage2-real-'))
+  try {
+    // Prepare Monorepo layout: <consumerRoot>/apps/web/
+    const webAppDir = join(consumerRoot, 'apps/web')
+    const webTarget = join(webAppDir, 'src/vendor/style-factory')
+    const webLock = join(webAppDir, 'style-lock.json')
+    mkdirSync(webAppDir, { recursive: true })
+    writeFileSync(join(webAppDir, 'package.json'), JSON.stringify({
+      name: '@stage2/web',
+      dependencies: { vue: '3.5.33', 'reka-ui': '2.12.0' }
+    }, null, 2))
+
+    // 1. --require-stable rejects Implemented (non-Stable) Stage 2 molds and style
+    assert.throws(
+      () => initConsumer({
+        source: REPO_ROOT,
+        target: webTarget,
+        lock: webLock,
+        style: 'pixel-art',
+        components: ['SfDialog'],
+        accent: 'tomato',
+        withFonts: true,
+        requireStable: true
+      }),
+      /--require-stable rejected non-Stable/
+    )
+
+    // 2. init pixel-art with SfDialog -> auto-expands internalDeps ["SfButton"], declares reka-ui, records registrySha256
+    const initCli = runSyncCli([
+      'init',
+      '--source', REPO_ROOT,
+      '--target', webTarget,
+      '--lock', webLock,
+      '--style', 'pixel-art',
+      '--components', 'SfDialog',
+      '--accent', 'tomato',
+      '--with-fonts'
+    ])
+    assert.equal(initCli.status, 0, initCli.stderr)
+
+    const lockDoc = JSON.parse(readFileSync(webLock, 'utf8'))
+    assert.equal(lockDoc.schemaVersion, 2)
+    assert.equal(lockDoc.style.id, 'pixel-art')
+    assert.equal(lockDoc.style.status, 'Implemented')
+    assert.equal(lockDoc.style.businessTheme, 'tomato')
+    assert.ok(/^[a-f0-9]{64}$/.test(lockDoc.source.registrySha256))
+    assert.deepEqual(lockDoc.components.map(c => c.id), ['SfButton', 'SfDialog'])
+    assert.ok(lockDoc.requiredNpmDeps.vue)
+    assert.ok(lockDoc.requiredNpmDeps['reka-ui'])
+    assert.ok(lockDoc.files.some(f => f.sourcePath === 'styles/pixel-art/v2/skin.css'))
+    assert.ok(lockDoc.files.some(f => f.sourcePath === 'core/components/SfButton/SfButton.vue'))
+    assert.ok(lockDoc.files.some(f => f.sourcePath === 'core/components/SfDialog/SfDialog.vue'))
+    assert.ok(!readFileSync(webLock, 'utf8').includes(REPO_ROOT), 'Lockfile must not leak source absolute path')
+
+    const verify1 = runSyncCli(['verify', '--lock', webLock, '--json'])
+    assert.equal(verify1.status, 0, verify1.stderr)
+    assert.equal(JSON.parse(verify1.stdout).ok, true)
+
+    // 3. Simulate tampering synced SfButton.vue -> blocked by verify --json and update
+    const syncedBtnEntry = lockDoc.files.find(f => f.sourcePath === 'core/components/SfButton/SfButton.vue')
+    assert.ok(syncedBtnEntry)
+    const syncedBtnAbs = join(webAppDir, syncedBtnEntry.localPath)
+    const originalBtn = readFileSync(syncedBtnAbs, 'utf8')
+    writeFileSync(syncedBtnAbs, originalBtn + '\n<!-- consumer unauthorized edit -->\n')
+
+    const verifyTamper = runSyncCli(['verify', '--lock', webLock, '--json'])
+    assert.notEqual(verifyTamper.status, 0)
+    const tamperReport = JSON.parse(verifyTamper.stdout)
+    assert.equal(tamperReport.ok, false)
+    assert.deepEqual(tamperReport.tamperedFiles, [syncedBtnEntry.localPath])
+
+    const updateBlocked = runSyncCli(['update', '--lock', webLock, '--source', REPO_ROOT])
+    assert.notEqual(updateBlocked.status, 0)
+    assert.match(updateBlocked.stderr, /local tamper\/integrity errors/)
+
+    // 4. Restore file -> add SfPanel -> diff -> update
+    writeFileSync(syncedBtnAbs, originalBtn)
+    assert.equal(verifyConsumer({ lock: webLock }).ok, true)
+
+    const addCli = runSyncCli([
+      'add',
+      '--lock', webLock,
+      '--source', REPO_ROOT,
+      '--components', 'SfPanel'
+    ])
+    assert.equal(addCli.status, 0, addCli.stderr)
+    const afterAddLock = JSON.parse(readFileSync(webLock, 'utf8'))
+    assert.deepEqual(afterAddLock.components.map(c => c.id), ['SfButton', 'SfDialog', 'SfPanel'])
+    assert.equal(verifyConsumer({ lock: webLock }).ok, true)
+
+    const diffClean = diffConsumer({ lock: webLock, source: REPO_ROOT })
+    assert.equal(diffClean.ok, true)
+    assert.equal(diffClean.hasChanges, false)
+
+    const updateClean = updateConsumer({ lock: webLock, source: REPO_ROOT })
+    assert.equal(updateClean.ok, true)
+    assert.equal(verifyConsumer({ lock: webLock }).ok, true)
+
+    // 5. Also sync night-handheld style into a second Monorepo app (apps/handheld/)
+    const handheldAppDir = join(consumerRoot, 'apps/handheld')
+    const handheldTarget = join(handheldAppDir, 'src/vendor/style-factory')
+    const handheldLock = join(handheldAppDir, 'style-lock.json')
+    mkdirSync(handheldAppDir, { recursive: true })
+    writeFileSync(join(handheldAppDir, 'package.json'), JSON.stringify({
+      name: '@stage2/handheld',
+      dependencies: { vue: '3.5.33', 'reka-ui': '2.12.0' }
+    }, null, 2))
+
+    assert.throws(
+      () => initConsumer({
+        source: REPO_ROOT,
+        target: handheldTarget,
+        lock: handheldLock,
+        style: 'night-handheld',
+        components: ['SfButton', 'SfPanel', 'SfDialog'],
+        requireStable: true
+      }),
+      /--require-stable rejected non-Stable/
+    )
+
+    const initNight = runSyncCli([
+      'init',
+      '--source', REPO_ROOT,
+      '--target', handheldTarget,
+      '--lock', handheldLock,
+      '--style', 'night-handheld',
+      '--components', 'SfButton,SfPanel,SfDialog',
+      '--no-fonts'
+    ])
+    assert.equal(initNight.status, 0, initNight.stderr)
+    const nightLockDoc = JSON.parse(readFileSync(handheldLock, 'utf8'))
+    assert.equal(nightLockDoc.style.id, 'night-handheld')
+    assert.equal(nightLockDoc.style.status, 'Implemented')
+    assert.ok(nightLockDoc.files.some(f => f.sourcePath === 'styles/night-handheld/v2/skin.css'))
+    assert.deepEqual(nightLockDoc.components.map(c => c.id), ['SfButton', 'SfDialog', 'SfPanel'])
+
+    const verifyNight = runSyncCli(['verify', '--lock', handheldLock, '--json'])
+    assert.equal(verifyNight.status, 0, verifyNight.stderr)
+    assert.equal(JSON.parse(verifyNight.stdout).ok, true)
+  } finally {
+    rmSync(consumerRoot, { recursive: true, force: true })
+  }
+})
+
+test('standalone offline V2 workbench HTML satisfies zero external links, embedded font, and complete third-party notices', () => {
+  const standalonePath = join(REPO_ROOT, 'dist-v2/workbench-standalone.html')
+  assert.ok(existsSync(standalonePath), 'dist-v2/workbench-standalone.html must exist')
+  const html = readFileSync(standalonePath, 'utf8')
+  const check = verifyStandaloneHtml(html)
+  assert.equal(check.ok, true, check.problems.join('\n'))
 })

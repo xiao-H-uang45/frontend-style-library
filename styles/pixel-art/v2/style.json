@@ -4,7 +4,7 @@
   "name": "Meadow · 田园像素",
   "variant": "meadow",
   "version": "2.0.0-draft.1",
-  "status": "Draft",
+  "status": "Implemented",
   "updatedAt": "2026-12-06",
   "directionConfirmed": true,
   "productionReady": false,
@@ -32,7 +32,7 @@
   },
   "acceptance": {
     "v1BaselineRef": "v1.0.0",
-    "v2Stage1Note": "Stage 1 L1/L2/L3 token contract baseline only; not browser-verified or human-accepted under V2."
+    "v2Stage2Note": "Stage 2 Implemented skin covering SfButton/SfPanel/SfDialog; pending human visual acceptance on standalone workbench before Verified/Stable."
   },
   "validation": {}
 }

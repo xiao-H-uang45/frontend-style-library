@@ -41,6 +41,7 @@ export function discoverStyles(rootDir = '.') {
 
     if (existsSync(v2StyleFile)) {
       const configDir = join(styleDir, 'v2')
+      const extensionsDirs = [join(configDir, 'extensions'), join(styleDir, 'extensions')].filter(dir => existsSync(dir))
       discovered.push({
         id,
         styleDir,
@@ -62,11 +63,11 @@ export function discoverStyles(rootDir = '.') {
         assetsManifestFile: existsSync(join(styleDir, 'assets-manifest.json'))
           ? join(styleDir, 'assets-manifest.json')
           : null,
-        extensionsDir: existsSync(join(styleDir, 'extensions'))
-          ? join(styleDir, 'extensions')
-          : null
+        extensionsDir: extensionsDirs[0] || null,
+        extensionsDirs
       })
     } else if (existsSync(directStyleFile)) {
+      const extensionsDirs = existsSync(join(styleDir, 'extensions')) ? [join(styleDir, 'extensions')] : []
       discovered.push({
         id,
         styleDir,
@@ -84,9 +85,8 @@ export function discoverStyles(rootDir = '.') {
         assetsManifestFile: existsSync(join(styleDir, 'assets-manifest.json'))
           ? join(styleDir, 'assets-manifest.json')
           : null,
-        extensionsDir: existsSync(join(styleDir, 'extensions'))
-          ? join(styleDir, 'extensions')
-          : null
+        extensionsDir: extensionsDirs[0] || null,
+        extensionsDirs
       })
     }
   }

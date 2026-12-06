@@ -8,6 +8,7 @@ import { isAbsolute, join, resolve } from 'node:path'
 import { buildTokens } from '../factory/build-tokens.mjs'
 import { buildRegistry } from '../factory/build-registry.mjs'
 import { auditFactory } from '../factory/audit-factory.mjs'
+import { contrastRatio, parseColor } from '../factory/lib/contrast.mjs'
 import { scaffoldComponent } from '../factory/scaffold-component.mjs'
 import { addConsumer, diffConsumer, initConsumer, updateConsumer, verifyConsumer } from '../factory/sync-consumer.mjs'
 import { verifyStandaloneHtml } from '../workbench/export-standalone.mjs'
@@ -31,7 +32,8 @@ function createTempFactorySandbox() {
     'styles/night-handheld/DESIGN.md',
     'styles/night-handheld/USAGE.md',
     'styles/night-handheld/fonts.css',
-    'styles/night-handheld/assets-manifest.json'
+    'styles/night-handheld/assets-manifest.json',
+    'styles/soft-aura/v2'
   ]) {
     cpSync(join(REPO_ROOT, rel), join(dir, rel), { recursive: true })
   }
@@ -65,10 +67,10 @@ test('core token-schema contract defines exactly 75 required L1 tokens and hard 
   }
 })
 
-test('build-tokens generates and verifies both styles with Portal, accent, reduced-motion, and legacy aliases', () => {
+test('build-tokens generates and verifies all three styles with Portal, accent, reduced-motion, and legacy aliases', () => {
   const res = buildTokens({ root: REPO_ROOT, check: true })
   assert.equal(res.ok, true)
-  assert.equal(res.styles.length, 2)
+  assert.equal(res.styles.length, 3)
   for (const s of res.styles) {
     assert.equal(s.l1Count, 75)
   }
@@ -87,6 +89,14 @@ test('build-tokens generates and verifies both styles with Portal, accent, reduc
   assert.ok(nightCss.includes(':where([data-sf-portal-theme="night-handheld"])'))
   assert.ok(nightCss.includes('--nh-paper: var(--sf-color-surface);'))
   assert.ok(nightCss.includes('@media (prefers-reduced-motion: reduce)'))
+
+  const softCss = readFileSync(join(REPO_ROOT, 'styles/soft-aura/v2/tokens.css'), 'utf8')
+  assert.ok(!/:root\b/.test(softCss))
+  assert.ok(softCss.includes(':where(.sf-theme.sf-theme-soft-aura)'))
+  assert.ok(softCss.includes(':where([data-sf-portal-theme="soft-aura"])'))
+  assert.ok(softCss.includes('[data-sf-accent="coral"]'))
+  assert.ok(softCss.includes('cubic-bezier(0.22, 1, 0.36, 1)'))
+  assert.ok(softCss.includes('@media (prefers-reduced-motion: reduce)'))
 })
 
 test('build-tokens detects drift, missing L1 keys, <44px control height, forbidden business overrides, and unknown var()', () => {
@@ -137,17 +147,26 @@ test('build-tokens detects drift, missing L1 keys, <44px control height, forbidd
   }
 })
 
-test('build-registry verifies real V2 registry, SHA-256 hashes, non-Stable Stage 1 status, and catches circular deps', () => {
+test('build-registry verifies real V2 registry, SHA-256 hashes, 3 styles, NightHandheldFrame extension, and catches circular deps', () => {
   const res = buildRegistry({ root: REPO_ROOT, check: true })
   assert.equal(res.ok, true)
   const reg = JSON.parse(readFileSync(join(REPO_ROOT, 'v2/registry.json'), 'utf8'))
   assert.equal(reg.schemaVersion, 2)
-  assert.equal(reg.styles.length, 2)
+  assert.equal(reg.styles.length, 3)
   for (const style of reg.styles) {
     assert.notEqual(style.status, 'Verified')
     assert.notEqual(style.status, 'Stable')
     assert.equal(style.productionReady, false)
   }
+  const handheld = reg.styles.find(s => s.id === 'night-handheld')
+  assert.ok(handheld)
+  assert.ok(handheld.extensions.some(e => e.id === 'NightHandheldFrame' && e.status === 'Implemented'))
+
+  const softAura = reg.styles.find(s => s.id === 'soft-aura')
+  assert.ok(softAura)
+  assert.equal(softAura.status, 'Draft')
+  assert.equal(softAura.directionConfirmed, false)
+  assert.equal(softAura.productionReady, false)
 
   const sandbox = createTempFactorySandbox()
   try {
@@ -172,10 +191,16 @@ test('audit-factory passes on real repo and accurately blocks hardcoded CSS, unk
   const report = auditFactory({ root: REPO_ROOT, writeReport: false })
   assert.equal(report.ok, true, report.problems.join('\n'))
   assert.equal(report.summary.requiredL1Tokens, 75)
-  assert.equal(report.summary.stylesAudited, 2)
+  assert.equal(report.summary.stylesAudited, 3)
+  assert.equal(report.summary.componentsAudited, 4)
   assert.equal(report.summary.cssTokenCoverage, 1)
   assert.equal(report.summary.isolationViolations, 0)
   assert.ok(report.notVerified.length >= 4)
+
+  // Verify rgba() and 8-digit hex compositing in contrast parser
+  assert.deepEqual(parseColor('rgba(24, 32, 56, 0.5)'), { r: 24, g: 32, b: 56, a: 0.5 })
+  const rgbaRatio = contrastRatio('rgba(24, 32, 56, 0.9)', '#ffffff')
+  assert.ok(rgbaRatio.raw > 10)
 
   const sandbox = createTempFactorySandbox()
   try {
@@ -264,11 +289,13 @@ test('scaffold-component generates valid 4-file scaffolds and rejects duplicates
     // Extension without --style refused
     assert.throws(() => scaffoldComponent({ root: sandbox, name: 'NightMeter2', engine: 'native', layer: 'extensions' }), /--style <id> is required/)
 
-    // All scaffolded assets build into registry and pass audit cleanly
+    // All scaffolded assets (+ existing NightHandheldFrame extension in sandbox) build into registry and pass audit cleanly
     buildRegistry({ root: sandbox })
     const audit = auditFactory({ root: sandbox, writeReport: false })
     assert.equal(audit.ok, true, audit.problems.join('\n'))
-    assert.equal(audit.summary.componentsAudited, 3)
+    assert.equal(audit.summary.componentsAudited, 4)
+    assert.ok(audit.anatomyAudit.some(a => a.id === 'NightMeter'))
+    assert.ok(audit.anatomyAudit.some(a => a.id === 'NightHandheldFrame'))
   } finally {
     rmSync(sandbox, { recursive: true, force: true })
   }
@@ -552,6 +579,7 @@ test('sync-consumer real Stage 2 molds (SfButton/SfPanel/SfDialog) full Monorepo
       '--lock', handheldLock,
       '--style', 'night-handheld',
       '--components', 'SfButton,SfPanel,SfDialog',
+      '--extensions', 'NightHandheldFrame',
       '--no-fonts'
     ])
     assert.equal(initNight.status, 0, initNight.stderr)
@@ -559,11 +587,57 @@ test('sync-consumer real Stage 2 molds (SfButton/SfPanel/SfDialog) full Monorepo
     assert.equal(nightLockDoc.style.id, 'night-handheld')
     assert.equal(nightLockDoc.style.status, 'Implemented')
     assert.ok(nightLockDoc.files.some(f => f.sourcePath === 'styles/night-handheld/v2/skin.css'))
+    assert.ok(nightLockDoc.files.some(f => f.sourcePath === 'styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.vue'))
     assert.deepEqual(nightLockDoc.components.map(c => c.id), ['SfButton', 'SfDialog', 'SfPanel'])
+    assert.deepEqual(nightLockDoc.extensions.map(e => e.id), ['NightHandheldFrame'])
 
     const verifyNight = runSyncCli(['verify', '--lock', handheldLock, '--json'])
     assert.equal(verifyNight.status, 0, verifyNight.stderr)
     assert.equal(JSON.parse(verifyNight.stdout).ok, true)
+
+    // 6. Also sync soft-aura Draft contrast style with coral accent (and verify --require-stable blocks Draft)
+    const auraAppDir = join(consumerRoot, 'apps/aura')
+    const auraTarget = join(auraAppDir, 'src/vendor/style-factory')
+    const auraLock = join(auraAppDir, 'style-lock.json')
+    mkdirSync(auraAppDir, { recursive: true })
+    writeFileSync(join(auraAppDir, 'package.json'), JSON.stringify({
+      name: '@stage2/aura',
+      dependencies: { vue: '3.5.33', 'reka-ui': '2.12.0' }
+    }, null, 2))
+
+    assert.throws(
+      () => initConsumer({
+        source: REPO_ROOT,
+        target: auraTarget,
+        lock: auraLock,
+        style: 'soft-aura',
+        components: ['SfButton', 'SfPanel', 'SfDialog'],
+        accent: 'coral',
+        requireStable: true
+      }),
+      /--require-stable rejected non-Stable/
+    )
+
+    const initAura = runSyncCli([
+      'init',
+      '--source', REPO_ROOT,
+      '--target', auraTarget,
+      '--lock', auraLock,
+      '--style', 'soft-aura',
+      '--accent', 'coral',
+      '--components', 'SfButton,SfPanel,SfDialog',
+      '--no-fonts'
+    ])
+    assert.equal(initAura.status, 0, initAura.stderr)
+    const auraLockDoc = JSON.parse(readFileSync(auraLock, 'utf8'))
+    assert.equal(auraLockDoc.style.id, 'soft-aura')
+    assert.equal(auraLockDoc.style.status, 'Draft')
+    assert.equal(auraLockDoc.style.businessTheme, 'coral')
+    assert.ok(auraLockDoc.files.some(f => f.sourcePath === 'styles/soft-aura/v2/skin.css'))
+
+    const verifyAura = runSyncCli(['verify', '--lock', auraLock, '--json'])
+    assert.equal(verifyAura.status, 0, verifyAura.stderr)
+    assert.equal(JSON.parse(verifyAura.stdout).ok, true)
   } finally {
     rmSync(consumerRoot, { recursive: true, force: true })
   }

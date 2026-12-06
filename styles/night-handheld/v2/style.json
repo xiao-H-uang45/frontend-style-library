@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "night-handheld",
   "name": "夜读掌机",
-  "version": "2.0.0-draft.1",
+  "version": "2.0.0-draft.2",
   "status": "Implemented",
   "updatedAt": "2026-12-06",
   "directionConfirmed": true,
@@ -74,11 +74,13 @@
   "extraContrastPairs": [
     { "id": "success/surface", "fg": "color-success", "bg": "color-surface", "minRatio": 4.5 },
     { "id": "warning/surface", "fg": "color-warning", "bg": "color-surface", "minRatio": 4.5 },
-    { "id": "info/surface", "fg": "color-info", "bg": "color-surface", "minRatio": 4.5 }
+    { "id": "info/surface", "fg": "color-info", "bg": "color-surface", "minRatio": 4.5 },
+    { "id": "action/accent-hover", "fg": "color-text-on-accent", "bg": "color-accent-hover", "minRatio": 4.5 },
+    { "id": "shell-label/bezel", "fg": "shell-label", "bg": "shell-bezel", "minRatio": 4.5 }
   ],
   "acceptance": {
     "v1BaselineRef": "v1.0.0",
-    "v2Stage2Note": "Stage 2 Implemented skin covering SfButton/SfPanel/SfDialog with proposed semantic colors; pending human visual acceptance on standalone workbench before Verified/Stable."
+    "v2Stage2Note": "Stage 2 upgraded hardware skin (3D tactile keycaps, LCD cartridge panel, dark-bezel system modal, and V2 NightHandheldFrame extension); pending human visual acceptance on standalone workbench before Verified/Stable."
   },
   "validation": {}
 }

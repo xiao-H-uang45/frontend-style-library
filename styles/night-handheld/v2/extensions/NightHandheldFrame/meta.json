@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "NightHandheldFrame",
+  "name": "Night Handheld Hardware Frame",
+  "layer": "extensions",
+  "engine": "native",
+  "version": "2.0.0-draft.1",
+  "status": "Implemented",
+  "description": "夜读掌机专属物理机身外壳扩展件（钴蓝不对称圆角机身、顶部铭牌电源灯、12px 深色液晶屏框与底部装饰控制键），全部消费 V2 --sf-* / --sf-shell-* / --sf-art-* 令牌。",
+  "anatomy": {
+    "component": "night-handheld-frame",
+    "parts": ["root", "marking", "power", "screen", "footer", "controls", "switch", "key"],
+    "states": ["idle"]
+  },
+  "internalDeps": [],
+  "npmDeps": {},
+  "files": [
+    "NightHandheldFrame.vue",
+    "NightHandheldFrame.css",
+    "NightHandheldFrame.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": { "status": "passed", "reference": "styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.vue" },
+    "api": { "status": "passed", "reference": "styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.spec.ts" },
+    "independentPreview": { "status": "passed", "reference": "workbench/panels/StyleStage.vue" },
+    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+  }
+}

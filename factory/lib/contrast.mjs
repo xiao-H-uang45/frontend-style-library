@@ -1,4 +1,16 @@
 const HEX_RE = /^#([a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}|[a-f0-9]{8})$/i
+const RGBA_COMMA_RE = /^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)(?:\s*,\s*(\d*(?:\.\d+)?%?))?\s*\)$/i
+const RGBA_SPACE_RE = /^rgba?\(\s*(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)(?:\s*\/\s*(\d*(?:\.\d+)?%?))?\s*\)$/i
+
+function parseAlpha(raw) {
+  if (raw === undefined || raw === null || raw === '') return 1
+  if (raw.endsWith('%')) {
+    const pct = Number(raw.slice(0, -1))
+    return Number.isFinite(pct) ? Math.min(1, Math.max(0, pct / 100)) : NaN
+  }
+  const num = Number(raw)
+  return Number.isFinite(num) ? Math.min(1, Math.max(0, num)) : NaN
+}
 
 export function parseHexColor(hex) {
   if (typeof hex !== 'string') return null
@@ -16,6 +28,23 @@ export function parseHexColor(hex) {
   const g = parseInt(raw.slice(2, 4), 16)
   const b = parseInt(raw.slice(4, 6), 16)
   const a = raw.length === 8 ? parseInt(raw.slice(6, 8), 16) / 255 : 1
+  return { r, g, b, a }
+}
+
+export function parseColor(input) {
+  if (typeof input !== 'string') return null
+  const trimmed = input.trim()
+  const hex = parseHexColor(trimmed)
+  if (hex) return hex
+  const match = trimmed.match(RGBA_COMMA_RE) || trimmed.match(RGBA_SPACE_RE)
+  if (!match) return null
+  const r = Number(match[1])
+  const g = Number(match[2])
+  const b = Number(match[3])
+  const a = parseAlpha(match[4])
+  if ([r, g, b, a].some(n => !Number.isFinite(n)) || r > 255 || g > 255 || b > 255) {
+    return null
+  }
   return { r, g, b, a }
 }
 
@@ -43,14 +72,14 @@ export function relativeLuminance(rgb) {
   )
 }
 
-export function contrastRatio(fgHex, bgHex) {
-  const fgParsed = parseHexColor(fgHex)
-  const bgParsed = parseHexColor(bgHex)
+export function contrastRatio(fgColor, bgColor) {
+  const fgParsed = parseColor(fgColor)
+  const bgParsed = parseColor(bgColor)
   if (!fgParsed || !bgParsed) {
-    throw new Error(`Invalid hex color pair for contrast check: fg=${fgHex}, bg=${bgHex}`)
+    throw new Error(`Invalid color pair for contrast check: fg=${fgColor}, bg=${bgColor}`)
   }
   if (bgParsed.a < 1) {
-    throw new Error(`Background color for contrast check must be opaque: ${bgHex}`)
+    throw new Error(`Background color for contrast check must be opaque: ${bgColor}`)
   }
   const fg = compositeOver(fgParsed, bgParsed)
   const l1 = relativeLuminance(fg)

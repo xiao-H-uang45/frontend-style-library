@@ -1,0 +1,145 @@
+/* Frontend Style Factory V2 Skin: soft-aura (现代柔光 / 玻璃拟态实验对照皮肤)
+ * Scoped to .sf-theme-soft-aura and [data-sf-portal-theme="soft-aura"].
+ * Status: Draft (cross-genre stress test; not confirmed for production).
+ */
+
+/* --- SfButton: full pill (999px), soft specular gradient, diffused ambient glow, silky lift & scale --- */
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-part="root"] {
+  border: var(--sf-border-width) solid var(--sf-comp-button-border);
+  border-radius: var(--sf-radius-pill);
+  background: var(--sf-comp-button-bg-gradient);
+  color: var(--sf-color-text-on-accent);
+  box-shadow: var(--sf-comp-button-shadow-primary);
+  filter: none;
+  transition:
+    transform var(--sf-motion-fast) var(--sf-motion-easing),
+    box-shadow var(--sf-motion-fast) var(--sf-motion-easing),
+    background var(--sf-motion-fast) var(--sf-motion-easing),
+    border-color var(--sf-motion-fast) var(--sf-motion-easing);
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-part="root"]:not(:disabled):hover {
+  background: var(--sf-comp-button-bg-gradient-hover);
+  border-color: var(--sf-comp-button-border);
+  box-shadow: var(--sf-comp-button-shadow-primary-hover);
+  transform: var(--sf-comp-button-hover-transform);
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-part="root"]:not(:disabled):active {
+  transform: var(--sf-comp-button-active-transform);
+  box-shadow: var(--sf-comp-button-shadow-primary-active);
+}
+
+/* Secondary: floating pure-white soft pill */
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-variant="secondary"] {
+  background: var(--sf-color-surface);
+  border-color: var(--sf-color-border);
+  color: var(--sf-color-text);
+  box-shadow: var(--sf-comp-button-shadow-secondary);
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-variant="secondary"]:not(:disabled):hover {
+  background: var(--sf-color-surface-muted);
+  border-color: var(--sf-color-border);
+  box-shadow: var(--sf-comp-button-shadow-secondary-hover);
+  transform: var(--sf-comp-button-hover-transform);
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-variant="secondary"]:not(:disabled):active {
+  transform: var(--sf-comp-button-active-transform);
+  box-shadow: var(--sf-comp-button-shadow-secondary-active);
+}
+
+/* Quiet: airy minimal translucent pill */
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-variant="quiet"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sf-color-text-muted);
+  box-shadow: none;
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-variant="quiet"]:not(:disabled):hover {
+  background: var(--sf-color-surface-muted);
+  border-color: transparent;
+  color: var(--sf-color-text);
+  box-shadow: none;
+  transform: none;
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-variant="quiet"]:not(:disabled):active {
+  transform: var(--sf-comp-button-active-transform);
+  box-shadow: none;
+}
+
+/* Danger: modern crimson luminous pill */
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-variant="danger"] {
+  background: var(--sf-comp-button-bg-danger-gradient);
+  border-color: var(--sf-comp-button-border);
+  color: var(--sf-color-text-on-accent);
+  box-shadow: var(--sf-comp-button-shadow-danger);
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-variant="danger"]:not(:disabled):hover {
+  background: var(--sf-comp-button-bg-danger-gradient-hover);
+  border-color: var(--sf-comp-button-border);
+  box-shadow: var(--sf-comp-button-shadow-danger-hover);
+  transform: var(--sf-comp-button-hover-transform);
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="button"][data-sf-variant="danger"]:not(:disabled):active {
+  transform: var(--sf-comp-button-active-transform);
+  box-shadow: var(--sf-comp-button-shadow-danger-active);
+}
+
+/* --- SfPanel: 20px generous soft card + 1px translucent hairline + diffused ambient elevation --- */
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="panel"][data-sf-part="root"] {
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-panel);
+  background: var(--sf-comp-panel-bg);
+  box-shadow: var(--sf-comp-panel-shadow);
+  overflow: hidden;
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="panel"] [data-sf-part="header"] {
+  background: var(--sf-comp-panel-header-bg);
+  border-bottom: var(--sf-border-width-subtle) solid var(--sf-color-border-subtle);
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="panel"] [data-sf-part="footer"] {
+  background: var(--sf-comp-panel-footer-bg);
+  border-top: var(--sf-border-width-subtle) solid var(--sf-color-border-subtle);
+}
+
+/* --- SfDialog: 24px large rounded frosted glass modal + blur(10px) backdrop + top specular edge --- */
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="dialog"][data-sf-part="overlay"] {
+  background: var(--sf-color-overlay);
+  -webkit-backdrop-filter: var(--sf-comp-dialog-backdrop-filter);
+  backdrop-filter: var(--sf-comp-dialog-backdrop-filter);
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="dialog"][data-sf-part="content"] {
+  border: var(--sf-border-width) solid var(--sf-comp-dialog-border);
+  border-radius: var(--sf-comp-dialog-radius);
+  background: var(--sf-comp-dialog-bg);
+  -webkit-backdrop-filter: var(--sf-comp-dialog-surface-filter);
+  backdrop-filter: var(--sf-comp-dialog-surface-filter);
+  box-shadow: var(--sf-comp-dialog-shadow);
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="dialog"] [data-sf-part="close"] [data-sf-component="button"] {
+  background: var(--sf-comp-dialog-close-bg);
+  border-color: var(--sf-color-border-subtle);
+  color: var(--sf-color-text);
+  box-shadow: none;
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="dialog"] [data-sf-part="close"] [data-sf-component="button"]:not(:disabled):hover {
+  background: var(--sf-comp-dialog-close-bg-hover);
+  border-color: var(--sf-color-border);
+  box-shadow: none;
+  transform: none;
+}
+
+:where(.sf-theme-soft-aura, [data-sf-portal-theme="soft-aura"]) [data-sf-component="dialog"] [data-sf-part="footer"] {
+  border-top: var(--sf-border-width-subtle) solid var(--sf-color-border-subtle);
+}

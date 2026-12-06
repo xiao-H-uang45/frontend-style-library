@@ -218,7 +218,9 @@ export function scaffoldComponent({
     if (!existsSync(styleDir)) {
       throw new Error(`Style directory does not exist: styles/${style}`)
     }
-    targetRelDir = join('styles', style, 'extensions', name)
+    targetRelDir = existsSync(join(styleDir, 'v2', 'style.json'))
+      ? join('styles', style, 'v2', 'extensions', name)
+      : join('styles', style, 'extensions', name)
   } else {
     targetRelDir = join('core', normalizedLayer, name)
   }

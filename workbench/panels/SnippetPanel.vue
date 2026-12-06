@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import type { WorkbenchStyleId } from './StyleStage.vue'
 
 const props = defineProps<{
-  styleId: 'pixel-art' | 'night-handheld'
+  styleId: WorkbenchStyleId
   themeClass: string
   accent: string | null
 }>()
@@ -11,6 +12,32 @@ const copiedKey = ref<string | null>(null)
 
 const vueSnippet = computed(() => {
   const accentAttr = props.accent ? ` data-sf-accent="${props.accent}"` : ''
+  if (props.styleId === 'night-handheld') {
+    return `<script setup lang="ts">
+import { ref } from 'vue'
+import './vendor/style-factory/style.css'
+import { SfButton, SfPanel, SfDialog, NightHandheldFrame } from './vendor/style-factory'
+
+const open = ref(false)
+<\/script>
+
+<template>
+  <div class="${props.themeClass}" data-sf-theme="${props.styleId}">
+    <NightHandheldFrame label="夜读掌机工作区">
+      <SfPanel title="掌机卡槽面板">
+        <SfButton variant="primary" @click="open = true">打开系统弹窗</SfButton>
+        <SfDialog v-model:open="open" title="SYSTEM CHECK" description="确认写入掌机存档？">
+          <p>弹窗自动继承 12px 深色屏框与 3D 实体键帽。</p>
+          <template #footer>
+            <SfButton variant="secondary" @click="open = false">取消</SfButton>
+            <SfButton variant="primary" @click="open = false">确认</SfButton>
+          </template>
+        </SfDialog>
+      </SfPanel>
+    </NightHandheldFrame>
+  </div>
+</template>`
+  }
   return `<script setup lang="ts">
 import { ref } from 'vue'
 import './vendor/style-factory/style.css'
@@ -44,6 +71,9 @@ const syncCommand = computed(() => {
     `  --style ${props.styleId} \\`,
     '  --components SfButton,SfPanel,SfDialog \\'
   ]
+  if (props.styleId === 'night-handheld') {
+    parts.push('  --extensions NightHandheldFrame \\')
+  }
   if (props.accent) {
     parts.push(`  --accent ${props.accent} \\`)
   }

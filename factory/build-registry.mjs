@@ -223,9 +223,10 @@ export function buildRegistry({ root = '.', outputPath = null, indexOutputPath =
       })
     }
 
-    const extensions = styleInfo.extensionsDir
-      ? scanMetaLayer(absRoot, styleInfo.extensionsDir, 'extensions', anatomySchema, errors)
-      : []
+    const extDirs = styleInfo.extensionsDirs || (styleInfo.extensionsDir ? [styleInfo.extensionsDir] : [])
+    const extensions = extDirs
+      .flatMap(dir => scanMetaLayer(absRoot, dir, 'extensions', anatomySchema, errors))
+      .sort((a, b) => a.id.localeCompare(b.id))
 
     const assets = []
     if (styleInfo.assetsManifestFile) {

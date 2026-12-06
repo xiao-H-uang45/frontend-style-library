@@ -1,0 +1,92 @@
+/* Frontend Style Factory V2 Extension: NightHandheldFrame
+ * Physical cobalt handheld shell for night-handheld; 100% tokenized with --sf-* variables.
+ * Uses direct child combinators (>) so slotted components with data-sf-part="footer" are never affected.
+ */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"][data-sf-part="root"] {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: var(--sf-shell-frame-max);
+  margin-inline: auto;
+  background: var(--sf-shell-bg);
+  color: var(--sf-color-text);
+  border: var(--sf-border-width) solid var(--sf-shell-edge);
+  border-radius: var(--sf-shell-radius);
+  padding: var(--sf-shell-padding);
+  box-shadow: var(--sf-shell-shadow);
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-shell-text);
+  line-height: var(--sf-line-height-body);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="marking"],
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="footer"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sf-shell-space-2);
+  color: var(--sf-shell-label);
+  font-family: var(--sf-font-mono);
+  font-size: var(--sf-shell-micro);
+  font-weight: var(--sf-font-weight-strong);
+  letter-spacing: var(--sf-shell-tracking);
+  user-select: none;
+  pointer-events: none;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="marking"] {
+  margin-block-end: var(--sf-shell-space-3);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="footer"] {
+  margin-block-start: var(--sf-shell-space-4);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="marking"] [data-sf-part="power"] {
+  color: var(--sf-art-night-window);
+  text-shadow: var(--sf-shell-power-glow);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="screen"] {
+  min-inline-size: 0;
+  background: var(--sf-color-surface);
+  border: var(--sf-shell-bezel-width) solid var(--sf-shell-bezel);
+  border-radius: var(--sf-radius-panel);
+  padding: var(--sf-shell-screen-padding);
+  box-shadow: var(--sf-shell-screen-shadow);
+  overflow-wrap: anywhere;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="footer"] [data-sf-part="controls"] {
+  display: flex;
+  align-items: center;
+  gap: var(--sf-shell-space-2);
+  pointer-events: none;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="footer"] [data-sf-part="switch"] {
+  display: inline-block;
+  inline-size: var(--sf-shell-switch-width);
+  block-size: var(--sf-shell-micro);
+  background: var(--sf-shell-milestone-bg);
+  border: var(--sf-border-width-subtle) solid var(--sf-shell-edge);
+  border-radius: var(--sf-shell-switch-radius);
+  box-shadow: var(--sf-shell-deco-shadow);
+  transform: rotate(var(--sf-shell-switch-angle));
+  pointer-events: none;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="footer"] [data-sf-part="key"] {
+  display: inline-block;
+  inline-size: var(--sf-shell-key-size);
+  block-size: var(--sf-shell-key-size);
+  border: var(--sf-border-width-subtle) solid var(--sf-shell-edge);
+  border-radius: var(--sf-shell-key-radius);
+  background: var(--sf-art-night-window);
+  box-shadow: var(--sf-shell-deco-shadow);
+  pointer-events: none;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-handheld-frame"] > [data-sf-part="footer"] [data-sf-part="key"][data-sf-variant="secondary"] {
+  background: var(--sf-art-night-roof);
+}

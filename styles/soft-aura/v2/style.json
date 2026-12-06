@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "id": "soft-aura",
+  "name": "Soft Aura · 现代柔光（实验对照）",
+  "version": "2.0.0-draft.1",
+  "status": "Draft",
+  "updatedAt": "2026-12-06",
+  "directionConfirmed": false,
+  "productionReady": false,
+  "themeClass": "sf-theme sf-theme-soft-aura",
+  "design": "styles/soft-aura/v2/DESIGN.md",
+  "usage": "styles/soft-aura/v2/USAGE.md",
+  "extraContrastPairs": [
+    { "id": "success/surface", "fg": "color-success", "bg": "color-surface", "minRatio": 4.5 },
+    { "id": "warning/surface", "fg": "color-warning", "bg": "color-surface", "minRatio": 4.5 },
+    { "id": "info/surface", "fg": "color-info", "bg": "color-surface", "minRatio": 4.5 },
+    { "id": "action/accent-hover", "fg": "color-text-on-accent", "bg": "color-accent-hover", "minRatio": 4.5 }
+  ],
+  "acceptance": {
+    "purpose": "Cross-genre architecture stress-test contrast skin (modern soft-glow / glassmorphism vs retro pixel-art & night-handheld). Not confirmed for production."
+  },
+  "validation": {}
+}

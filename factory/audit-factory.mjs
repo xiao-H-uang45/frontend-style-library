@@ -183,8 +183,9 @@ export function auditFactory({
     const knownVars = styleVarSets.get(style.id) || canonicalL1Vars
     const styleCssTargets = []
     if (style.skinCssFile) styleCssTargets.push(style.skinCssFile)
-    if (style.extensionsDir) {
-      styleCssTargets.push(...listFilesRecursive(style.extensionsDir, f => f.endsWith('.css')))
+    const extDirs = style.extensionsDirs || (style.extensionsDir ? [style.extensionsDir] : [])
+    for (const extDir of extDirs) {
+      styleCssTargets.push(...listFilesRecursive(extDir, f => f.endsWith('.css')))
     }
     for (const absCss of styleCssTargets) {
       const relCss = toPosix(relative(absRoot, absCss))
@@ -207,11 +208,12 @@ export function auditFactory({
   // 5. Business isolation static scan
   const codeTargets = [
     ...listFilesRecursive(join(absRoot, 'core'), f => /\.(vue|ts|js|mjs)$/.test(f) && !f.endsWith('.spec.ts')),
-    ...discoveredStyles.flatMap(s =>
-      s.extensionsDir
-        ? listFilesRecursive(s.extensionsDir, f => /\.(vue|ts|js|mjs)$/.test(f) && !f.endsWith('.spec.ts'))
-        : []
-    )
+    ...discoveredStyles.flatMap(s => {
+      const extDirs = s.extensionsDirs || (s.extensionsDir ? [s.extensionsDir] : [])
+      return extDirs.flatMap(extDir =>
+        listFilesRecursive(extDir, f => /\.(vue|ts|js|mjs)$/.test(f) && !f.endsWith('.spec.ts'))
+      )
+    })
   ]
 
   const isolationViolations = []
@@ -231,11 +233,12 @@ export function auditFactory({
   const metaFiles = [
     ...listFilesRecursive(join(absRoot, 'core', 'components'), f => f.endsWith('/meta.json') || f.endsWith('\\meta.json')),
     ...listFilesRecursive(join(absRoot, 'core', 'blocks'), f => f.endsWith('/meta.json') || f.endsWith('\\meta.json')),
-    ...discoveredStyles.flatMap(s =>
-      s.extensionsDir
-        ? listFilesRecursive(s.extensionsDir, f => f.endsWith('/meta.json') || f.endsWith('\\meta.json'))
-        : []
-    )
+    ...discoveredStyles.flatMap(s => {
+      const extDirs = s.extensionsDirs || (s.extensionsDir ? [s.extensionsDir] : [])
+      return extDirs.flatMap(extDir =>
+        listFilesRecursive(extDir, f => f.endsWith('/meta.json') || f.endsWith('\\meta.json'))
+      )
+    })
   ]
 
   const anatomyChecks = []

@@ -219,7 +219,7 @@
       "name": "夜读掌机",
       "themeClass": "sf-theme sf-theme-night-handheld",
       "legacyThemeClass": "sf-theme-night-handheld",
-      "version": "2.0.0-draft.1",
+      "version": "2.0.0-draft.2",
       "status": "Implemented",
       "directionConfirmed": true,
       "productionReady": false,
@@ -231,12 +231,12 @@
         {
           "path": "styles/night-handheld/v2/tokens.css",
           "role": "tokens",
-          "sha256": "a4b73e221b597377fa018b477d69e7c09ecbcc8affcf21f3366350ce1b8da927"
+          "sha256": "cb6642f613bb58d223012e2b2633d50baddf5dcce9e6211e68170c315f4f5eb8"
         },
         {
           "path": "styles/night-handheld/v2/skin.css",
           "role": "skin",
-          "sha256": "3f6eeb4db6ae5264564b9a828608df080ca4e3570b513d589d06c9182f8a645f"
+          "sha256": "47a21f200928876b23a5ca017844934f7db76e747a563278970d2927bd342597"
         },
         {
           "path": "styles/night-handheld/fonts.css",
@@ -244,11 +244,73 @@
           "sha256": "8451c3cb240dcfb0c8ec83df981c646b2bb0c45008155d845869397a51ddab05"
         }
       ],
-      "extensions": [],
+      "extensions": [
+        {
+          "id": "NightHandheldFrame",
+          "name": "Night Handheld Hardware Frame",
+          "layer": "extensions",
+          "engine": "native",
+          "version": "2.0.0-draft.1",
+          "status": "Implemented",
+          "anatomy": {
+            "component": "night-handheld-frame",
+            "parts": [
+              "root",
+              "marking",
+              "power",
+              "screen",
+              "footer",
+              "controls",
+              "switch",
+              "key"
+            ],
+            "states": [
+              "idle"
+            ]
+          },
+          "internalDeps": [],
+          "npmDeps": {},
+          "files": [
+            {
+              "path": "styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.vue",
+              "role": "component",
+              "sha256": "883471e0ce6e1547394573c96624cb1e0d4d9cb91ed17f6cbd9e40d2131e5390"
+            },
+            {
+              "path": "styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.css",
+              "role": "style",
+              "sha256": "2d003e65d9563f21fbe8ecd477a89d1362caec5050d7642865625ae04f25bb5b"
+            },
+            {
+              "path": "styles/night-handheld/v2/extensions/NightHandheldFrame/meta.json",
+              "role": "meta",
+              "sha256": "a9e98ee25022231b4731f257b7057abc6119c3f00c86a4ff997e2c9b31ed2d06"
+            }
+          ],
+          "evidence": {
+            "source": {
+              "status": "passed",
+              "reference": "styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.vue"
+            },
+            "api": {
+              "status": "passed",
+              "reference": "styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.spec.ts"
+            },
+            "independentPreview": {
+              "status": "passed",
+              "reference": "workbench/panels/StyleStage.vue"
+            },
+            "licenseAudit": {
+              "status": "passed",
+              "reference": "THIRD_PARTY_NOTICES.md"
+            }
+          }
+        }
+      ],
       "assets": [],
       "acceptance": {
         "v1BaselineRef": "v1.0.0",
-        "v2Stage2Note": "Stage 2 Implemented skin covering SfButton/SfPanel/SfDialog with proposed semantic colors; pending human visual acceptance on standalone workbench before Verified/Stable."
+        "v2Stage2Note": "Stage 2 upgraded hardware skin (3D tactile keycaps, LCD cartridge panel, dark-bezel system modal, and V2 NightHandheldFrame extension); pending human visual acceptance on standalone workbench before Verified/Stable."
       },
       "validation": {}
     },
@@ -306,6 +368,44 @@
       "acceptance": {
         "v1BaselineRef": "v1.0.0",
         "v2Stage2Note": "Stage 2 Implemented skin covering SfButton/SfPanel/SfDialog; pending human visual acceptance on standalone workbench before Verified/Stable."
+      },
+      "validation": {}
+    },
+    {
+      "id": "soft-aura",
+      "name": "Soft Aura · 现代柔光（实验对照）",
+      "themeClass": "sf-theme sf-theme-soft-aura",
+      "version": "2.0.0-draft.1",
+      "status": "Draft",
+      "directionConfirmed": false,
+      "productionReady": false,
+      "businessThemes": [
+        "coral"
+      ],
+      "design": "styles/soft-aura/v2/DESIGN.md",
+      "usage": "styles/soft-aura/v2/USAGE.md",
+      "tokens": "styles/soft-aura/v2/tokens.json",
+      "files": [
+        {
+          "path": "styles/soft-aura/v2/tokens.css",
+          "role": "tokens",
+          "sha256": "278884b5defa14ef5eaf16b0c215761833079e4457f21316eb72a6e204dc8c0e"
+        },
+        {
+          "path": "styles/soft-aura/v2/skin.css",
+          "role": "skin",
+          "sha256": "c18f3e3cbb93762f43ffcac551ff51c2d894d7ab8731d0b123634f55b6798cfd"
+        },
+        {
+          "path": "styles/soft-aura/v2/fonts.css",
+          "role": "fonts",
+          "sha256": "df81b305e9110277f5ed9210ca194fa07dfcc8de5ec10c3f7d10a0cf66c9e4f8"
+        }
+      ],
+      "extensions": [],
+      "assets": [],
+      "acceptance": {
+        "purpose": "Cross-genre architecture stress-test contrast skin (modern soft-glow / glassmorphism vs retro pixel-art & night-handheld). Not confirmed for production."
       },
       "validation": {}
     }

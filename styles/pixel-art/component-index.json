@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "styleId": "pixel-art",
   "variant": "meadow",
-  "version": "0.1.0-candidate.7",
-  "productionReady": false,
+  "version": "0.1.0",
+  "productionReady": true,
   "components": [
     {
       "id": "SfButton",

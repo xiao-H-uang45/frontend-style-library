@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "version": "0.4.1-engineering.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-05",
   "styles": [
     {
       "id": "pixel-art",
-      "status": "Candidate",
-      "version": "0.1.0-candidate.7",
+      "status": "Stable",
+      "version": "0.1.0",
       "directionConfirmed": true,
-      "productionReady": false,
+      "productionReady": true,
       "path": "styles/pixel-art",
       "components": [
         {
@@ -109,13 +109,12 @@
         "componentDomTests": "passed",
         "pomodoroBusinessTests": "passed",
         "humanPomodoroAccepted": true,
-        "browser": "scoped Pomodoro desktop/mobile checks passed",
+        "browser": "scoped component workbench, Pomodoro and task-manager checks passed",
         "limitations": [
-          "full TypeScript check not run",
-          "complete keyboard focus cycle pending",
-          "cross-project consumer validation not yet complete"
+          "browser and device evidence applies to recorded scenarios"
         ],
         "report": "reports/2026-12-03-POMODORO.md",
+        "lifecycleAssessment": "reports/v1-style-release-assessment.json",
         "crossProject": "two different business pages rendered and human accepted; unrun release checks remain",
         "humanTaskManagerAccepted": true
       },
@@ -154,10 +153,10 @@
     },
     {
       "id": "night-handheld",
-      "status": "Verified",
-      "version": "0.1.0-implemented.3",
+      "status": "Stable",
+      "version": "0.1.0",
       "directionConfirmed": true,
-      "productionReady": false,
+      "productionReady": true,
       "path": "styles/night-handheld",
       "components": [
         {
@@ -199,7 +198,8 @@
         "readingBaseline": "scoped-browser-comparison-passed",
         "humanComponentVisualAcceptance": "accepted",
         "report": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md",
-        "lifecycleAssessment": "reports/night-handheld-verified-assessment.json"
+        "lifecycleAssessment": "reports/night-handheld-verified-assessment.json",
+        "releaseAssessment": "reports/v1-style-release-assessment.json"
       }
     }
   ],

@@ -22,7 +22,7 @@ const fixture=()=>{
 test('inspector resolves the real library read-only and returns exact component versions/hashes',()=>{
   const before=readFileSync('registry.json')
   const result=inspectStyle('.','pixel-art')
-  assert.equal(result.components.length,10);assert.equal(result.style.version,'0.1.0-candidate.7')
+  assert.equal(result.components.length,10);assert.equal(result.style.version,'0.1.0')
   const dateInput = result.components.find(component => component.id === 'SfDateInput')
   assert.equal(dateInput.status, 'Stable')
   assert.equal(dateInput.version, '0.1.0')
@@ -31,7 +31,16 @@ test('inspector resolves the real library read-only and returns exact component 
   assert.deepEqual(readFileSync('registry.json'),before)
 })
 test('an approved candidate is not silently treated as a stable release',()=>{
-  assert.throws(()=>inspectStyle('.','pixel-art',{requireStable:true}),/not Stable/)
+  const f = fixture()
+  try { assert.throws(() => inspectStyle(f.root, 'demo', { requireStable: true }), /not Stable/) }
+  finally { f.dispose() }
+})
+test('both V1 style packs resolve in stable-only mode', () => {
+  for (const id of ['pixel-art', 'night-handheld']) {
+    const { style } = inspectStyle('.', id, { requireStable: true })
+    assert.equal(style.version, '0.1.0')
+    assert.equal(style.status, 'Stable')
+  }
 })
 test('unknown style is rejected without selecting a different style',()=>assert.throws(()=>inspectStyle('.','nonexistent'),/Unknown style/))
 test('mismatched package/token version fails consumption',()=>{

@@ -98,7 +98,7 @@
     },
     {
       "phase": "09",
-      "status": "15/15 frozen scenarios passed on candidate.6; original human visual acceptance retained; current release remains Candidate",
+      "status": "15/15 frozen scenarios passed on candidate.6; broader P09 coverage remains open; Meadow released as Stable in the recorded scope",
       "passed": false,
       "acceptanceEvidence": {
         "date": "2026-12-03",
@@ -303,7 +303,7 @@
       "status": "passed",
       "checks": 11,
       "report": "reports/skill-test-cases.json",
-      "personalInstallation": "not-installed"
+      "personalInstallation": "installed-discovered-and-consumer-invocation-accepted"
     }
   },
   "userFeedback": {
@@ -332,19 +332,49 @@
     "humanFinalTaskManagerAcceptance": "passed"
   },
   "releaseReadiness": {
-    "state": "usable-candidate",
-    "stable": false,
-    "remaining": [
-      "broader component and browser coverage, including physical mobile touch",
-      "personal Skill installation",
-      "remaining source/third-party runtime research gaps",
+    "state": "v1-released",
+    "stable": true,
+    "remaining": [],
+    "deferredBeyondV1": [
       "other-platform/Node-version installation checks"
     ],
-    "requiresAnotherVisualChoice": false
+    "openOutsideReleaseScope": [
+      "browser and device coverage beyond the recorded scope",
+      "source and third-party runtime research gaps for unadopted assets",
+      "complete general-purpose artwork pack"
+    ],
+    "requiresAnotherVisualChoice": false,
+    "lifecycleAssessment": "reports/v1-style-release-assessment.json",
+    "latestReview": "reports/2026-12-05-V1-RELEASE-REVIEW.md",
+    "humanReview": {
+      "status": "passed",
+      "date": "2026-12-05",
+      "quote": "验收通过",
+      "scope": "six-page V1 QA bundle",
+      "archiveSha256": "23a95f08ede0b84dcf31c9316c75e30e84209985e99002d260ebcfdac4b7197c",
+      "deviceAndScenarioDetails": "not-reported in this review"
+    },
+    "releaseAcceptance": {
+      "date": "2026-12-05",
+      "quote": "按此范围发行 V1",
+      "reference": "reports/2026-12-05-V1-RELEASE-REVIEW.md"
+    },
+    "releasedStyles": [
+      {
+        "id": "pixel-art",
+        "version": "0.1.0",
+        "status": "Stable"
+      },
+      {
+        "id": "night-handheld",
+        "version": "0.1.0",
+        "status": "Stable"
+      }
+    ]
   },
   "latestEngineering": {
     "version": "0.4.1-engineering.1",
-    "canonicalStyleVersion": "0.1.0-candidate.7",
+    "canonicalStyleVersion": "0.1.0",
     "secondBusinessStyleVersion": "0.1.0-candidate.6",
     "report": "reports/2026-12-03-TYPECHECK-INSTALL.md",
     "testsPassed": 88,

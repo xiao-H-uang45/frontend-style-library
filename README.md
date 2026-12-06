@@ -1,6 +1,11 @@
 # Frontend Style Factory
 
-个人前端风格资产流水线。工程版本 0.4.1-engineering.1；当前源码 Meadow Pixel Art 为 0.1.0-candidate.5（类型补丁），已验收 HTML 保留原版本。
+个人前端风格资产流水线。V1 提供 Meadow 和夜读掌机，两套风格包均为 `0.1.0 Stable`。兼容范围见 [V1 发行记录](reports/2026-12-05-V1-RELEASE-REVIEW.md#正式发行验收)。
+
+```sh
+node skills/style-consumer/scripts/inspect-style.mjs . pixel-art --require-stable
+node skills/style-consumer/scripts/inspect-style.mjs . night-handheld --require-stable
+```
 
 2026-12-03 用户已确认田园番茄方向及按钮/配色基线。完整番茄业务模板已实现，复用九类组件；22 项 Node、24 项 DOM 测试及独立构建通过。已用真实浏览器验证计时、刷新、一次完成记账、原生弹窗与桌面/移动布局。完整番茄业务已获人工验收。两份项目内规范已独立调用；第二个学习任务管理器已完成，18 项业务测试与桌面/移动检查通过，修正版也已获人工验收。个人技能目录安装及部分完整验证仍未完成。
 
@@ -41,7 +46,7 @@ npm run check:pomodoro
 
 - references/pixel-art：来源、授权与研究资料，不是可分发生产素材。
 - apps/gallery：审美对比与研究浏览原型，不是正式番茄钟产品。
-- styles/pixel-art：规范、Tokens、候选组件、用法、许可与索引。当前无 Verified / Stable 资产。
+- styles/pixel-art、styles/night-handheld：已发行的风格规范、Tokens、组件、用法与索引。单个组件状态见各自索引。
 - examples/pomodoro：独立番茄业务页面、纯函数模型、存储及原创场景；不注册业务逻辑为通用组件。
 - reports：任务状态、技术决策、阶段证据、风险与问题。
 - skills：两份项目内开发规范已封装并独立调用；个人目录安装仍未完成。
@@ -61,7 +66,7 @@ npm run check:pomodoro
 
 ## 当前验收结论
 
-番茄钟与修正后的学习任务页均已由用户验收。当前可用范围、调用入口和未完成的发行条件见 reports/V1-READINESS.md；保持 Candidate，不自动标记整个 V1 完成。
+番茄钟、学习任务页和夜读掌机样板的验收及 V1 可用范围见 [V1 状态](reports/V1-READINESS.md)。以下保留早期工程验证记录。
 
 早期焦点补测见 reports/2026-12-03-ENGINEERING-FOLLOWUP.md；严格焦点闭环仍待验证。该报告中的 npm 连接阻塞已在本轮解除，最新安装与类型检查结论见 reports/2026-12-03-TYPECHECK-INSTALL.md。
 

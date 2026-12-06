@@ -1,6 +1,6 @@
 # 候选组件使用说明
 
-当前风格包为 0.1.0-candidate.7；Dialog 为 candidate.6，Button 为 candidate.5，四个其他基础组件为 candidate.2，Input/Select 为 candidate.4，TimerDisplay 为 candidate.3，以 component-index.json 为准。用户已验收视觉基线及完整番茄业务页面；风格包状态为 Candidate，SfDateInput 组件单独为 Stable。
+当前风格包为 0.1.0 Stable。各组件版本及验收状态以 `component-index.json` 为准，`SfDateInput` 为 0.1.0 Stable。
 
 ```vue
 <script setup lang="ts">

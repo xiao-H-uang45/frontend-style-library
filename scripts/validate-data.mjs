@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
+import { assessTransition } from './asset-lifecycle.mjs'
 const json = p => JSON.parse(readFileSync(p, 'utf8'))
 const refs = json('references/pixel-art/index.json')
 const candidates = json('apps/gallery/candidates.json')
@@ -23,7 +24,16 @@ const profile=json('reports/preference-profile.json')
 assert.equal(registry.styles[0].directionConfirmed, true)
 assert.equal(profile.directionConfirmed, true)
 assert.equal(profile.confirmationEvidence.quote, '按这版继续')
-assert.equal(registry.styles[0].productionReady, false)
+const release = json('reports/v1-style-release-assessment.json')
+for (const style of registry.styles) {
+  assert.equal(style.productionReady, style.status === 'Stable')
+  if (style.status !== 'Stable') continue
+  const record = release.assets.find(asset => asset.id === style.id && asset.releaseVersion === style.version)
+  assert.ok(record, `Missing release record for ${style.id} ${style.version}`)
+  assert.ok(existsSync(record.evidence.releaseAcceptance.reference))
+  const assessment = assessTransition({ ...record, version: style.version, status: 'Verified' }, 'Stable')
+  assert.ok(assessment.allowed, assessment.problems.join(', '))
+}
 const index=json('styles/pixel-art/component-index.json')
 let stableComponents = 0
 for (const component of index.components) {

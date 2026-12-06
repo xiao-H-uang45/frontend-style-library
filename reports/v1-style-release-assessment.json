@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-05",
+  "compatibilityScope": "reports/2026-12-05-V1-RELEASE-REVIEW.md",
+  "assets": [
+    {
+      "id": "pixel-art",
+      "version": "0.1.0-candidate.7",
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "styles/pixel-art/index.ts"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "styles/pixel-art/USAGE.md"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "reports/2026-12-05-V1-RELEASE-REVIEW.md"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "styles/pixel-art/assets-manifest.json"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-05-V1-RELEASE-REVIEW.md"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/token-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-05-V1-RELEASE-REVIEW.md"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-05-V1-RELEASE-REVIEW.md"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-04-P09-CANDIDATE6-MATRIX.md"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-05-V1-RELEASE-REVIEW.md"
+        },
+        "releaseAcceptance": {
+          "status": "passed",
+          "date": "2026-12-05",
+          "quote": "按此范围发行 V1",
+          "reference": "reports/2026-12-05-V1-RELEASE-REVIEW.md"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "pixel-art",
+          "version": "0.1.0-candidate.7",
+          "from": "Candidate",
+          "to": "Implemented",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; callers must inspect actual evidence files before changing a production index"
+        },
+        {
+          "asset": "pixel-art",
+          "version": "0.1.0-candidate.7",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; callers must inspect actual evidence files before changing a production index"
+        },
+        {
+          "asset": "pixel-art",
+          "version": "0.1.0",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; callers must inspect actual evidence files before changing a production index"
+        }
+      ],
+      "releaseVersion": "0.1.0"
+    },
+    {
+      "id": "night-handheld",
+      "version": "0.1.0-implemented.3",
+      "evidence": {
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-05-P08-NIGHT-HANDHELD-REUSE.md"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-05-V1-RELEASE-REVIEW.md"
+        },
+        "releaseAcceptance": {
+          "status": "passed",
+          "date": "2026-12-05",
+          "quote": "按此范围发行 V1",
+          "reference": "reports/2026-12-05-V1-RELEASE-REVIEW.md"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "night-handheld",
+          "version": "0.1.0",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; callers must inspect actual evidence files before changing a production index"
+        }
+      ],
+      "releaseVersion": "0.1.0"
+    }
+  ]
+}

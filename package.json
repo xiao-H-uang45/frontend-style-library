@@ -23,9 +23,16 @@
     "audit:task-manager": "npm --prefix examples/task-manager run audit",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
     "check:lockfile": "node scripts/audit-lockfile.mjs",
-    "typecheck:task-manager": "npm --prefix examples/task-manager run typecheck"
+    "typecheck:task-manager": "npm --prefix examples/task-manager run typecheck",
+    "v2:tokens": "node factory/build-tokens.mjs",
+    "v2:tokens:check": "node factory/build-tokens.mjs --check",
+    "v2:registry": "node factory/build-registry.mjs",
+    "v2:registry:check": "node factory/build-registry.mjs --check",
+    "v2:audit": "node factory/audit-factory.mjs",
+    "v2:test": "node --test tests/v2-factory.test.mjs"
   },
   "dependencies": {
+    "reka-ui": "2.12.0",
     "vue": "3.5.33"
   },
   "devDependencies": {

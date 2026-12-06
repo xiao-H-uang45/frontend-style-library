@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": 2,
+  "title": "Frontend Style Factory V2 Anatomy Schema",
+  "description": "Stable data-sf-* styling hook contract decoupling component skeletons from style skins.",
+  "attributes": {
+    "component": {
+      "name": "data-sf-component",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "requiredOnRoot": true,
+      "description": "Kebab-case component identifier (e.g. button, panel, dialog, night-handheld-frame)."
+    },
+    "part": {
+      "name": "data-sf-part",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "requiredParts": ["root"],
+      "description": "Anatomical part identifier declared in meta.json anatomy.parts (e.g. root, header, title, body, footer, overlay, content, close)."
+    },
+    "state": {
+      "name": "data-sf-state",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "allowedValues": [
+        "idle",
+        "loading",
+        "disabled",
+        "invalid",
+        "open",
+        "closed",
+        "checked",
+        "unchecked",
+        "indeterminate",
+        "active",
+        "inactive",
+        "empty",
+        "running",
+        "paused",
+        "completed"
+      ],
+      "description": "Business-agnostic interaction or presentation state."
+    },
+    "variant": {
+      "name": "data-sf-variant",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "recommendedValues": [
+        "primary",
+        "secondary",
+        "quiet",
+        "danger",
+        "default",
+        "muted",
+        "elevated"
+      ],
+      "description": "Visual style variant hook."
+    },
+    "size": {
+      "name": "data-sf-size",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "allowedValues": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "description": "Standard control size hook."
+    }
+  },
+  "componentMetaRules": {
+    "requiredFields": [
+      "schemaVersion",
+      "id",
+      "name",
+      "layer",
+      "engine",
+      "version",
+      "status",
+      "description",
+      "anatomy",
+      "internalDeps",
+      "npmDeps",
+      "files",
+      "evidence"
+    ],
+    "allowedLayers": [
+      "components",
+      "blocks",
+      "extensions"
+    ],
+    "allowedEngines": [
+      "native",
+      "reka-ui"
+    ],
+    "allowedStatuses": [
+      "Draft",
+      "Candidate",
+      "Implemented",
+      "Verified",
+      "Stable",
+      "Deprecated"
+    ],
+    "coreIdPattern": "^Sf[A-Z][A-Za-z0-9]*$",
+    "extensionIdPattern": "^[A-Z][A-Za-z0-9]*$"
+  }
+}

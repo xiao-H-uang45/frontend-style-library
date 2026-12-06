@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "factoryVersion": "2.0.0-alpha.1",
+  "updatedAt": "2026-12-06",
+  "lifecycle": [
+    "Draft",
+    "Candidate",
+    "Implemented",
+    "Verified",
+    "Stable",
+    "Deprecated"
+  ],
+  "runtimeContract": {
+    "vue": "^3.5.33",
+    "reka-ui": "^2.12.0"
+  },
+  "core": {
+    "styles": [
+      {
+        "path": "core/styles/primitives.css",
+        "role": "core-style",
+        "sha256": "2bb07ae6df64bc237e1ccb0e2c6ffeda95bd60bd5f2bbdd3daa7e8fb2dfa24e7"
+      },
+      {
+        "path": "core/styles/reset.css",
+        "role": "core-style",
+        "sha256": "eb0510cd5d64249c731e337e2f1b7324218a793e3ceae50f813d97db31bb51dc"
+      }
+    ],
+    "components": [],
+    "blocks": []
+  },
+  "styles": [
+    {
+      "id": "night-handheld",
+      "name": "夜读掌机",
+      "themeClass": "sf-theme sf-theme-night-handheld",
+      "legacyThemeClass": "sf-theme-night-handheld",
+      "version": "2.0.0-draft.1",
+      "status": "Draft",
+      "directionConfirmed": true,
+      "productionReady": false,
+      "businessThemes": [],
+      "design": "styles/night-handheld/DESIGN.md",
+      "usage": "styles/night-handheld/USAGE.md",
+      "tokens": "styles/night-handheld/v2/tokens.json",
+      "files": [
+        {
+          "path": "styles/night-handheld/v2/tokens.css",
+          "role": "tokens",
+          "sha256": "a4b73e221b597377fa018b477d69e7c09ecbcc8affcf21f3366350ce1b8da927"
+        },
+        {
+          "path": "styles/night-handheld/fonts.css",
+          "role": "fonts",
+          "sha256": "8451c3cb240dcfb0c8ec83df981c646b2bb0c45008155d845869397a51ddab05"
+        }
+      ],
+      "extensions": [],
+      "assets": [],
+      "acceptance": {
+        "v1BaselineRef": "v1.0.0",
+        "v2Stage1Note": "Stage 1 L1/L2/L3 token mapping with blueprint proposed semantic colors; pending Stage 2 multi-style workbench visual review."
+      },
+      "validation": {}
+    },
+    {
+      "id": "pixel-art",
+      "name": "Meadow · 田园像素",
+      "variant": "meadow",
+      "themeClass": "sf-theme sf-theme-pixel-art",
+      "legacyThemeClass": "sf-theme-meadow",
+      "version": "2.0.0-draft.1",
+      "status": "Draft",
+      "directionConfirmed": true,
+      "productionReady": false,
+      "businessThemes": [
+        "tomato"
+      ],
+      "design": "styles/pixel-art/DESIGN.md",
+      "usage": "styles/pixel-art/USAGE.md",
+      "tokens": "styles/pixel-art/v2/tokens.json",
+      "files": [
+        {
+          "path": "styles/pixel-art/v2/tokens.css",
+          "role": "tokens",
+          "sha256": "3fca1f1f7e3e200ce46f6c39762c639f220af2b31ba110b2b792d14118f52058"
+        },
+        {
+          "path": "styles/pixel-art/fonts.css",
+          "role": "fonts",
+          "sha256": "d7873bc96637de148eb1ce03fdb588a51d0e6c115f83669ab64e38aec66ce6df"
+        }
+      ],
+      "extensions": [],
+      "assets": [
+        {
+          "id": "fusion-pixel-12-zh-hans",
+          "kind": "font",
+          "path": "styles/pixel-art/assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+          "license": "OFL-1.1",
+          "licenses": [
+            "styles/pixel-art/assets/fonts/fusion-pixel/OFL.txt",
+            "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+            "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+            "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt"
+          ],
+          "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce",
+          "status": "Implemented",
+          "browserVerified": false
+        }
+      ],
+      "acceptance": {
+        "v1BaselineRef": "v1.0.0",
+        "v2Stage1Note": "Stage 1 L1/L2/L3 token contract baseline only; not browser-verified or human-accepted under V2."
+      },
+      "validation": {}
+    }
+  ],
+  "skills": [
+    {
+      "id": "style-builder",
+      "path": "skills/style-builder",
+      "status": "Implemented"
+    },
+    {
+      "id": "style-consumer",
+      "path": "skills/style-consumer",
+      "status": "Implemented"
+    }
+  ]
+}

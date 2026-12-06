@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": 2,
+  "title": "Frontend Style Factory V2 Token Schema",
+  "description": "Three-layer unified token contract: 75 required L1 semantic tokens, L2 component override namespace (comp-*), and controlled L3 style extension namespaces (art-*, shell-*, shape-*).",
+  "prefix": "--sf-",
+  "allowedExtensionPrefixes": [
+    "art-",
+    "shell-",
+    "shape-",
+    "comp-"
+  ],
+  "allowedValueTypes": [
+    "color",
+    "dimension",
+    "shadow",
+    "border",
+    "fontFamily",
+    "number",
+    "duration",
+    "timingFunction",
+    "filter",
+    "clipPath",
+    "angle",
+    "string"
+  ],
+  "businessThemeForbiddenKeys": [
+    "color-timer",
+    "color-progress",
+    "color-progress-track",
+    "color-focus",
+    "color-error",
+    "color-error-hover",
+    "color-text",
+    "color-background",
+    "color-surface"
+  ],
+  "requiredL1": {
+    "color-background": {
+      "type": "color",
+      "group": "surface",
+      "description": "Outer page or canvas background color"
+    },
+    "color-surface": {
+      "type": "color",
+      "group": "surface",
+      "description": "Primary panel, card, or screen surface color"
+    },
+    "color-surface-muted": {
+      "type": "color",
+      "group": "surface",
+      "description": "Secondary surface, code block, header, or active tab fill"
+    },
+    "color-surface-elevated": {
+      "type": "color",
+      "group": "surface",
+      "description": "Elevated floating surface for dialogs, popovers, and menus"
+    },
+    "color-overlay": {
+      "type": "color",
+      "group": "surface",
+      "description": "Semi-transparent modal backdrop overlay color"
+    },
+    "color-text": {
+      "type": "color",
+      "group": "text",
+      "description": "Primary body and heading text color"
+    },
+    "color-text-muted": {
+      "type": "color",
+      "group": "text",
+      "description": "Secondary copy, placeholder, and metadata text color"
+    },
+    "color-text-on-accent": {
+      "type": "color",
+      "group": "text",
+      "description": "Text color placed on solid accent backgrounds"
+    },
+    "color-border": {
+      "type": "color",
+      "group": "border",
+      "description": "Primary border color for controls and panels"
+    },
+    "color-border-subtle": {
+      "type": "color",
+      "group": "border",
+      "description": "Subtle internal divider and secondary border color"
+    },
+    "border-width": {
+      "type": "dimension",
+      "group": "border",
+      "description": "Primary outline border width"
+    },
+    "border-width-subtle": {
+      "type": "dimension",
+      "group": "border",
+      "description": "Subtle divider border width"
+    },
+    "color-shadow": {
+      "type": "color",
+      "group": "shadow",
+      "description": "Base shadow color"
+    },
+    "shadow-offset": {
+      "type": "dimension",
+      "group": "shadow",
+      "description": "Base hard-shadow offset distance"
+    },
+    "shadow-surface": {
+      "type": "shadow",
+      "group": "shadow",
+      "description": "Standard panel and card shadow"
+    },
+    "shadow-elevated": {
+      "type": "shadow",
+      "group": "shadow",
+      "description": "Elevated overlay, dialog, and dropdown shadow"
+    },
+    "shadow-control": {
+      "type": "shadow",
+      "group": "shadow",
+      "description": "Primary interactive control shadow (or none)"
+    },
+    "z-base": {
+      "type": "number",
+      "group": "zIndex",
+      "description": "Default document flow layer"
+    },
+    "z-sticky": {
+      "type": "number",
+      "group": "zIndex",
+      "description": "Sticky header and local positioned layer"
+    },
+    "z-dropdown": {
+      "type": "number",
+      "group": "zIndex",
+      "description": "Dropdown, popover, and combobox layer"
+    },
+    "z-drawer": {
+      "type": "number",
+      "group": "zIndex",
+      "description": "Drawer and sheet layer"
+    },
+    "z-modal": {
+      "type": "number",
+      "group": "zIndex",
+      "description": "Modal dialog and overlay layer"
+    },
+    "z-toast": {
+      "type": "number",
+      "group": "zIndex",
+      "description": "Toast notification layer"
+    },
+    "z-tooltip": {
+      "type": "number",
+      "group": "zIndex",
+      "description": "Tooltip highest layer"
+    },
+    "color-accent": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Primary interactive action accent color"
+    },
+    "color-accent-hover": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Primary interactive action hover color"
+    },
+    "color-success": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Success semantic color"
+    },
+    "color-warning": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Warning semantic color"
+    },
+    "color-error": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Error and destructive semantic color"
+    },
+    "color-error-hover": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Destructive action hover color"
+    },
+    "color-info": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Informational semantic color"
+    },
+    "color-timer": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Dedicated timer numeral color (immutable by business themes)"
+    },
+    "color-progress": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Dedicated progress fill color (immutable by business themes)"
+    },
+    "color-progress-track": {
+      "type": "color",
+      "group": "semantic",
+      "description": "Dedicated progress track color (immutable by business themes)"
+    },
+    "opacity-disabled": {
+      "type": "number",
+      "group": "semantic",
+      "description": "Disabled control opacity"
+    },
+    "color-focus": {
+      "type": "color",
+      "group": "focus",
+      "description": "Keyboard focus ring color independent of accent"
+    },
+    "focus-ring-width": {
+      "type": "dimension",
+      "group": "focus",
+      "description": "Keyboard focus ring outline width"
+    },
+    "focus-ring-offset": {
+      "type": "dimension",
+      "group": "focus",
+      "description": "Keyboard focus ring outline offset"
+    },
+    "focus-ring": {
+      "type": "border",
+      "group": "focus",
+      "description": "Composite focus ring declaration"
+    },
+    "font-body": {
+      "type": "fontFamily",
+      "group": "typography",
+      "description": "System sans-serif Chinese-friendly body font stack"
+    },
+    "font-display": {
+      "type": "fontFamily",
+      "group": "typography",
+      "description": "Display font stack for short headings and numerals"
+    },
+    "font-mono": {
+      "type": "fontFamily",
+      "group": "typography",
+      "description": "Monospace font stack for code and technical metadata"
+    },
+    "font-size-xs": {
+      "type": "dimension",
+      "group": "typography",
+      "description": "Extra-small label and micro annotation size"
+    },
+    "font-size-sm": {
+      "type": "dimension",
+      "group": "typography",
+      "description": "Small control label and helper text size"
+    },
+    "font-size-body": {
+      "type": "dimension",
+      "group": "typography",
+      "description": "Default body copy size"
+    },
+    "font-size-title": {
+      "type": "dimension",
+      "group": "typography",
+      "description": "Panel and dialog title size"
+    },
+    "font-size-heading": {
+      "type": "dimension",
+      "group": "typography",
+      "description": "Page heading size"
+    },
+    "font-size-display": {
+      "type": "dimension",
+      "group": "typography",
+      "description": "Large timer and metric display size"
+    },
+    "font-weight-normal": {
+      "type": "number",
+      "group": "typography",
+      "description": "Normal text font weight"
+    },
+    "font-weight-strong": {
+      "type": "number",
+      "group": "typography",
+      "description": "Emphasized text font weight"
+    },
+    "line-height-body": {
+      "type": "number",
+      "group": "typography",
+      "description": "Body copy line height"
+    },
+    "line-height-tight": {
+      "type": "number",
+      "group": "typography",
+      "description": "Heading and large display line height"
+    },
+    "space-unit": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Minimal grid or press offset unit"
+    },
+    "space-1": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Spacing step 1"
+    },
+    "space-2": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Spacing step 2"
+    },
+    "space-3": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Spacing step 3"
+    },
+    "space-4": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Spacing step 4"
+    },
+    "space-5": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Spacing step 5"
+    },
+    "space-6": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Spacing step 6"
+    },
+    "space-8": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Spacing step 8"
+    },
+    "space-10": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Spacing step 10"
+    },
+    "layout-max-width": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Primary layout max content width"
+    },
+    "layout-sidebar": {
+      "type": "dimension",
+      "group": "space",
+      "description": "Standard sidebar width"
+    },
+    "control-height-sm": {
+      "type": "dimension",
+      "group": "controlSize",
+      "description": "Compact secondary control minimum height"
+    },
+    "control-height-md": {
+      "type": "dimension",
+      "group": "controlSize",
+      "minPx": 44,
+      "description": "Standard interactive control minimum height (>= 44px)"
+    },
+    "control-height-lg": {
+      "type": "dimension",
+      "group": "controlSize",
+      "description": "Large emphasized control minimum height"
+    },
+    "control-width-full": {
+      "type": "dimension",
+      "group": "controlSize",
+      "description": "Full-width control size value"
+    },
+    "radius-none": {
+      "type": "dimension",
+      "group": "radius",
+      "description": "Zero border radius"
+    },
+    "radius-control": {
+      "type": "dimension",
+      "group": "radius",
+      "description": "Structural border radius for controls"
+    },
+    "radius-panel": {
+      "type": "dimension",
+      "group": "radius",
+      "description": "Structural border radius for panels and dialogs"
+    },
+    "radius-pill": {
+      "type": "dimension",
+      "group": "radius",
+      "description": "Capsule border radius for switches and tags"
+    },
+    "motion-none": {
+      "type": "duration",
+      "group": "motion",
+      "exact": "0ms",
+      "description": "Zero duration constant (must be exactly 0ms)"
+    },
+    "motion-fast": {
+      "type": "duration",
+      "group": "motion",
+      "description": "Micro-interaction hover/active duration"
+    },
+    "motion-standard": {
+      "type": "duration",
+      "group": "motion",
+      "description": "Standard overlay and transition duration"
+    },
+    "motion-easing": {
+      "type": "timingFunction",
+      "group": "motion",
+      "description": "Motion timing function"
+    }
+  },
+  "defaultContrastPairs": [
+    {
+      "id": "body/background",
+      "fg": "color-text",
+      "bg": "color-background",
+      "minRatio": 4.5
+    },
+    {
+      "id": "body/surface",
+      "fg": "color-text",
+      "bg": "color-surface",
+      "minRatio": 4.5
+    },
+    {
+      "id": "muted/surface",
+      "fg": "color-text-muted",
+      "bg": "color-surface",
+      "minRatio": 4.5
+    },
+    {
+      "id": "action/accent",
+      "fg": "color-text-on-accent",
+      "bg": "color-accent",
+      "minRatio": 4.5
+    },
+    {
+      "id": "error/surface",
+      "fg": "color-error",
+      "bg": "color-surface",
+      "minRatio": 4.5
+    },
+    {
+      "id": "timer/surface",
+      "fg": "color-timer",
+      "bg": "color-surface",
+      "minRatio": 4.5
+    },
+    {
+      "id": "progress/track",
+      "fg": "color-progress",
+      "bg": "color-progress-track",
+      "minRatio": 3.0
+    }
+  ]
+}

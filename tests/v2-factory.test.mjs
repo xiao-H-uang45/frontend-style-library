@@ -1,0 +1,424 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { isAbsolute, join, resolve } from 'node:path'
+
+import { buildTokens } from '../factory/build-tokens.mjs'
+import { buildRegistry } from '../factory/build-registry.mjs'
+import { auditFactory } from '../factory/audit-factory.mjs'
+import { scaffoldComponent } from '../factory/scaffold-component.mjs'
+import { addConsumer, diffConsumer, initConsumer, updateConsumer, verifyConsumer } from '../factory/sync-consumer.mjs'
+
+const REPO_ROOT = resolve('.')
+
+function createTempFactorySandbox() {
+  const dir = mkdtempSync(join(tmpdir(), 'sf-v2-factory-'))
+  for (const rel of [
+    'package.json',
+    'THIRD_PARTY_NOTICES.md',
+    'core/contracts',
+    'core/styles',
+    'styles/pixel-art/v2',
+    'styles/pixel-art/DESIGN.md',
+    'styles/pixel-art/USAGE.md',
+    'styles/pixel-art/fonts.css',
+    'styles/pixel-art/assets-manifest.json',
+    'styles/pixel-art/assets',
+    'styles/night-handheld/v2',
+    'styles/night-handheld/DESIGN.md',
+    'styles/night-handheld/USAGE.md',
+    'styles/night-handheld/fonts.css',
+    'styles/night-handheld/assets-manifest.json'
+  ]) {
+    cpSync(join(REPO_ROOT, rel), join(dir, rel), { recursive: true })
+  }
+  return dir
+}
+
+function runSyncCli(args) {
+  try {
+    const stdout = execFileSync(process.execPath, [join(REPO_ROOT, 'factory/sync-consumer.mjs'), ...args], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe']
+    })
+    return { status: 0, stdout, stderr: '' }
+  } catch (error) {
+    return {
+      status: error.status ?? 1,
+      stdout: String(error.stdout || ''),
+      stderr: String(error.stderr || '')
+    }
+  }
+}
+
+test('core token-schema contract defines exactly 75 required L1 tokens and hard guardrails', () => {
+  const schema = JSON.parse(readFileSync(join(REPO_ROOT, 'core/contracts/token-schema.json'), 'utf8'))
+  assert.equal(schema.schemaVersion, 2)
+  assert.equal(Object.keys(schema.requiredL1).length, 75)
+  assert.equal(schema.requiredL1['control-height-md'].minPx, 44)
+  assert.equal(schema.requiredL1['motion-none'].exact, '0ms')
+  for (const forbidden of ['color-timer', 'color-progress', 'color-progress-track', 'color-focus', 'color-error']) {
+    assert.ok(schema.businessThemeForbiddenKeys.includes(forbidden), `Missing forbidden key: ${forbidden}`)
+  }
+})
+
+test('build-tokens generates and verifies both styles with Portal, accent, reduced-motion, and legacy aliases', () => {
+  const res = buildTokens({ root: REPO_ROOT, check: true })
+  assert.equal(res.ok, true)
+  assert.equal(res.styles.length, 2)
+  for (const s of res.styles) {
+    assert.equal(s.l1Count, 75)
+  }
+
+  const pixelCss = readFileSync(join(REPO_ROOT, 'styles/pixel-art/v2/tokens.css'), 'utf8')
+  assert.ok(!/:root\b/.test(pixelCss), 'Generated tokens.css must never pollute :root')
+  assert.ok(pixelCss.includes(':where(.sf-theme.sf-theme-pixel-art)'))
+  assert.ok(pixelCss.includes(':where(.sf-theme-meadow)'))
+  assert.ok(pixelCss.includes(':where([data-sf-portal-theme="pixel-art"])'))
+  assert.ok(pixelCss.includes('[data-sf-accent="tomato"]'))
+  assert.ok(pixelCss.includes('@media (prefers-reduced-motion: reduce)'))
+
+  const nightCss = readFileSync(join(REPO_ROOT, 'styles/night-handheld/v2/tokens.css'), 'utf8')
+  assert.ok(!/:root\b/.test(nightCss))
+  assert.ok(nightCss.includes(':where(.sf-theme.sf-theme-night-handheld)'))
+  assert.ok(nightCss.includes(':where([data-sf-portal-theme="night-handheld"])'))
+  assert.ok(nightCss.includes('--nh-paper: var(--sf-color-surface);'))
+  assert.ok(nightCss.includes('@media (prefers-reduced-motion: reduce)'))
+})
+
+test('build-tokens detects drift, missing L1 keys, <44px control height, forbidden business overrides, and unknown var()', () => {
+  const sandbox = createTempFactorySandbox()
+  try {
+    buildTokens({ root: sandbox })
+    assert.equal(buildTokens({ root: sandbox, check: true }).ok, true)
+
+    // 1. Drift detection
+    const cssPath = join(sandbox, 'styles/pixel-art/v2/tokens.css')
+    writeFileSync(cssPath, readFileSync(cssPath, 'utf8') + '\n/* manual drift */\n')
+    assert.throws(() => buildTokens({ root: sandbox, check: true }), /Drift detected/)
+    buildTokens({ root: sandbox })
+
+    // 2. Missing L1 key
+    const pixelTokensPath = join(sandbox, 'styles/pixel-art/v2/tokens.json')
+    const originalTokens = readFileSync(pixelTokensPath, 'utf8')
+    const missingDoc = JSON.parse(originalTokens)
+    delete missingDoc.tokens['z-modal']
+    writeFileSync(pixelTokensPath, JSON.stringify(missingDoc, null, 2))
+    assert.throws(() => buildTokens({ root: sandbox }), /Missing required L1 token: z-modal/)
+
+    // 3. control-height-md < 44px
+    const smallHeightDoc = JSON.parse(originalTokens)
+    smallHeightDoc.tokens['control-height-md'].value = '40px'
+    writeFileSync(pixelTokensPath, JSON.stringify(smallHeightDoc, null, 2))
+    assert.throws(() => buildTokens({ root: sandbox }), /below required minimum 44px/)
+
+    // 4. motion-none !== 0ms
+    const badMotionDoc = JSON.parse(originalTokens)
+    badMotionDoc.tokens['motion-none'].value = '10ms'
+    writeFileSync(pixelTokensPath, JSON.stringify(badMotionDoc, null, 2))
+    assert.throws(() => buildTokens({ root: sandbox }), /must equal "0ms"/)
+
+    // 5. businessThemes forbidden override
+    const forbiddenDoc = JSON.parse(originalTokens)
+    forbiddenDoc.businessThemes.tomato['color-timer'] = { type: 'color', value: '#b64c39' }
+    writeFileSync(pixelTokensPath, JSON.stringify(forbiddenDoc, null, 2))
+    assert.throws(() => buildTokens({ root: sandbox }), /forbidden from overriding "color-timer"/)
+
+    // 6. Unknown var() reference
+    const unknownVarDoc = JSON.parse(originalTokens)
+    unknownVarDoc.tokens['comp-button-bg'].value = 'var(--sf-does-not-exist)'
+    writeFileSync(pixelTokensPath, JSON.stringify(unknownVarDoc, null, 2))
+    assert.throws(() => buildTokens({ root: sandbox }), /references unknown variable --sf-does-not-exist/)
+  } finally {
+    rmSync(sandbox, { recursive: true, force: true })
+  }
+})
+
+test('build-registry verifies real V2 registry, SHA-256 hashes, non-Stable Stage 1 status, and catches circular deps', () => {
+  const res = buildRegistry({ root: REPO_ROOT, check: true })
+  assert.equal(res.ok, true)
+  const reg = JSON.parse(readFileSync(join(REPO_ROOT, 'v2/registry.json'), 'utf8'))
+  assert.equal(reg.schemaVersion, 2)
+  assert.equal(reg.styles.length, 2)
+  for (const style of reg.styles) {
+    assert.notEqual(style.status, 'Verified')
+    assert.notEqual(style.status, 'Stable')
+    assert.equal(style.productionReady, false)
+  }
+
+  const sandbox = createTempFactorySandbox()
+  try {
+    buildTokens({ root: sandbox })
+    scaffoldComponent({ root: sandbox, name: 'SfAlpha', engine: 'native' })
+    scaffoldComponent({ root: sandbox, name: 'SfBeta', engine: 'native' })
+    const alphaMetaPath = join(sandbox, 'core/components/SfAlpha/meta.json')
+    const betaMetaPath = join(sandbox, 'core/components/SfBeta/meta.json')
+    const alphaMeta = JSON.parse(readFileSync(alphaMetaPath, 'utf8'))
+    const betaMeta = JSON.parse(readFileSync(betaMetaPath, 'utf8'))
+    alphaMeta.internalDeps = ['SfBeta']
+    betaMeta.internalDeps = ['SfAlpha']
+    writeFileSync(alphaMetaPath, JSON.stringify(alphaMeta, null, 2))
+    writeFileSync(betaMetaPath, JSON.stringify(betaMeta, null, 2))
+    assert.throws(() => buildRegistry({ root: sandbox }), /Circular internalDeps/)
+  } finally {
+    rmSync(sandbox, { recursive: true, force: true })
+  }
+})
+
+test('audit-factory passes on real repo and accurately blocks hardcoded CSS, unknown vars, low contrast, forbidden runtime APIs, and bogus Stable claims', () => {
+  const report = auditFactory({ root: REPO_ROOT, writeReport: false })
+  assert.equal(report.ok, true, report.problems.join('\n'))
+  assert.equal(report.summary.requiredL1Tokens, 75)
+  assert.equal(report.summary.stylesAudited, 2)
+  assert.equal(report.summary.cssTokenCoverage, 1)
+  assert.equal(report.summary.isolationViolations, 0)
+  assert.ok(report.notVerified.length >= 4)
+
+  const sandbox = createTempFactorySandbox()
+  try {
+    buildTokens({ root: sandbox })
+    scaffoldComponent({ root: sandbox, name: 'SfDemo', engine: 'native' })
+    buildRegistry({ root: sandbox })
+    assert.equal(auditFactory({ root: sandbox, writeReport: false }).ok, true)
+
+    // 1. Hardcoded color & unknown var & :root & L3 leak in core CSS
+    const cssFile = join(sandbox, 'core/components/SfDemo/SfDemo.css')
+    const origCss = readFileSync(cssFile, 'utf8')
+    writeFileSync(cssFile, ':root { color: #ff0000; }\n:where(.sf-theme) [data-sf-component="demo"] { background: var(--sf-unknown-xyz); border-color: var(--sf-art-sky); }\n')
+    buildRegistry({ root: sandbox })
+    const cssFail = auditFactory({ root: sandbox, writeReport: false })
+    assert.equal(cssFail.ok, false)
+    assert.ok(cssFail.problems.some(p => p.includes('forbidden :root')))
+    assert.ok(cssFail.problems.some(p => p.includes('literal design value')))
+    assert.ok(cssFail.problems.some(p => p.includes('unknown token --sf-unknown-xyz')))
+    assert.ok(cssFail.problems.some(p => p.includes('L3 style extension token --sf-art-sky is forbidden in core')))
+    writeFileSync(cssFile, origCss)
+
+    // 2. Forbidden business isolation runtime APIs (localStorage, setInterval, fetch)
+    const vueFile = join(sandbox, 'core/components/SfDemo/SfDemo.vue')
+    const origVue = readFileSync(vueFile, 'utf8')
+    writeFileSync(vueFile, origVue.replace('const state =', 'localStorage.getItem("k"); setInterval(() => {}, 1000); fetch("/api");\nconst state ='))
+    buildRegistry({ root: sandbox })
+    const isoFail = auditFactory({ root: sandbox, writeReport: false })
+    assert.equal(isoFail.ok, false)
+    assert.ok(isoFail.businessIsolation.violations.some(v => v.rule === 'localStorage'))
+    assert.ok(isoFail.businessIsolation.violations.some(v => v.rule === 'setInterval'))
+    assert.ok(isoFail.businessIsolation.violations.some(v => v.rule === 'fetch'))
+    writeFileSync(vueFile, origVue)
+
+    // 3. Low WCAG contrast failure
+    const nightTokensPath = join(sandbox, 'styles/night-handheld/v2/tokens.json')
+    const origNightTokens = readFileSync(nightTokensPath, 'utf8')
+    const badContrastDoc = JSON.parse(origNightTokens)
+    badContrastDoc.tokens['color-text-muted'].value = '#eee6c8'
+    writeFileSync(nightTokensPath, JSON.stringify(badContrastDoc, null, 2))
+    buildTokens({ root: sandbox })
+    buildRegistry({ root: sandbox })
+    const contrastFail = auditFactory({ root: sandbox, writeReport: false })
+    assert.equal(contrastFail.ok, false)
+    assert.ok(contrastFail.problems.some(p => p.includes('[contrast:night-handheld:default] muted/surface')))
+    writeFileSync(nightTokensPath, origNightTokens)
+    buildTokens({ root: sandbox })
+
+    // 4. Unverified Stable lifecycle claim blocked
+    const metaPath = join(sandbox, 'core/components/SfDemo/meta.json')
+    const origMeta = readFileSync(metaPath, 'utf8')
+    const bogusStable = JSON.parse(origMeta)
+    bogusStable.status = 'Stable'
+    writeFileSync(metaPath, JSON.stringify(bogusStable, null, 2))
+    assert.throws(() => buildRegistry({ root: sandbox }), /missing passed evidence/)
+    const lifecycleFail = auditFactory({ root: sandbox, writeReport: false })
+    assert.equal(lifecycleFail.ok, false)
+    assert.ok(lifecycleFail.problems.some(p => p.includes('[lifecycle:SfDemo]')))
+    writeFileSync(metaPath, origMeta)
+  } finally {
+    rmSync(sandbox, { recursive: true, force: true })
+  }
+})
+
+test('scaffold-component generates valid 4-file scaffolds and rejects duplicates or invalid names', () => {
+  const sandbox = createTempFactorySandbox()
+  try {
+    buildTokens({ root: sandbox })
+    const nativeRes = scaffoldComponent({ root: sandbox, name: 'SfBadge', engine: 'native', layer: 'components' })
+    assert.equal(nativeRes.ok, true)
+    assert.equal(nativeRes.files.length, 4)
+
+    const rekaRes = scaffoldComponent({ root: sandbox, name: 'SfPopover', engine: 'reka-ui', layer: 'components' })
+    assert.equal(rekaRes.ok, true)
+    const rekaMeta = JSON.parse(readFileSync(join(sandbox, 'core/components/SfPopover/meta.json'), 'utf8'))
+    assert.equal(rekaMeta.engine, 'reka-ui')
+    assert.equal(rekaMeta.status, 'Draft')
+    assert.ok(rekaMeta.npmDeps['reka-ui'])
+
+    const extRes = scaffoldComponent({ root: sandbox, name: 'NightMeter', engine: 'native', layer: 'extensions', style: 'night-handheld' })
+    assert.equal(extRes.ok, true)
+
+    // Duplicate refused
+    assert.throws(() => scaffoldComponent({ root: sandbox, name: 'SfBadge', engine: 'native' }), /Refusing to overwrite/)
+    // Invalid core name refused
+    assert.throws(() => scaffoldComponent({ root: sandbox, name: 'BadName', engine: 'native' }), /must start with "Sf"/)
+    // Extension without --style refused
+    assert.throws(() => scaffoldComponent({ root: sandbox, name: 'NightMeter2', engine: 'native', layer: 'extensions' }), /--style <id> is required/)
+
+    // All scaffolded assets build into registry and pass audit cleanly
+    buildRegistry({ root: sandbox })
+    const audit = auditFactory({ root: sandbox, writeReport: false })
+    assert.equal(audit.ok, true, audit.problems.join('\n'))
+    assert.equal(audit.summary.componentsAudited, 3)
+  } finally {
+    rmSync(sandbox, { recursive: true, force: true })
+  }
+})
+
+test('sync-consumer supports Monorepo subdirs, transitive deps, tamper detection, diff/add/update, --package-json, verify --json, and --require-stable', () => {
+  const factorySandbox = createTempFactorySandbox()
+  const consumerRoot = mkdtempSync(join(tmpdir(), 'sf-v2-monorepo-'))
+  try {
+    // Prepare factory sandbox with 3 components (SfDemoBtn, SfDemoModal -> depends on SfDemoBtn + reka-ui, SfDemoTag)
+    buildTokens({ root: factorySandbox })
+    scaffoldComponent({ root: factorySandbox, name: 'SfDemoBtn', engine: 'native' })
+    scaffoldComponent({ root: factorySandbox, name: 'SfDemoModal', engine: 'reka-ui' })
+    scaffoldComponent({ root: factorySandbox, name: 'SfDemoTag', engine: 'native' })
+
+    const modalMetaPath = join(factorySandbox, 'core/components/SfDemoModal/meta.json')
+    const modalMeta = JSON.parse(readFileSync(modalMetaPath, 'utf8'))
+    modalMeta.internalDeps = ['SfDemoBtn']
+    writeFileSync(modalMetaPath, JSON.stringify(modalMeta, null, 2))
+    buildRegistry({ root: factorySandbox })
+
+    // Monorepo app layout: <consumerRoot>/apps/web/
+    const appDir = join(consumerRoot, 'apps/web')
+    const targetDir = join(appDir, 'src/vendor/style-factory')
+    const lockFile = join(appDir, 'style-lock.json')
+    mkdirSync(appDir, { recursive: true })
+    const appPkgPath = join(appDir, 'package.json')
+    writeFileSync(appPkgPath, JSON.stringify({
+      name: '@demo/web',
+      dependencies: { vue: '3.5.33', 'reka-ui': '2.12.0' }
+    }, null, 2))
+
+    // 1. --require-stable rejects Draft V2 assets
+    assert.throws(
+      () => initConsumer({
+        source: factorySandbox,
+        target: targetDir,
+        lock: lockFile,
+        style: 'pixel-art',
+        components: ['SfDemoModal'],
+        requireStable: true
+      }),
+      /--require-stable rejected non-Stable/
+    )
+
+    // 2. init via CLI in Monorepo subdir
+    const initCli = runSyncCli([
+      'init',
+      '--source', factorySandbox,
+      '--target', targetDir,
+      '--lock', lockFile,
+      '--style', 'pixel-art',
+      '--accent', 'tomato',
+      '--components', 'SfDemoModal',
+      '--with-fonts'
+    ])
+    assert.equal(initCli.status, 0, initCli.stderr)
+
+    const lockDoc = JSON.parse(readFileSync(lockFile, 'utf8'))
+    assert.equal(lockDoc.schemaVersion, 2)
+    assert.equal(lockDoc.targetDir, 'src/vendor/style-factory')
+    assert.ok(/^[a-f0-9]{64}$/.test(lockDoc.source.registrySha256))
+    assert.deepEqual(lockDoc.components.map(c => c.id), ['SfDemoBtn', 'SfDemoModal'])
+    assert.ok(lockDoc.requiredNpmDeps.vue)
+    assert.ok(lockDoc.requiredNpmDeps['reka-ui'])
+    // Zero absolute paths in style-lock.json
+    assert.ok(!isAbsolute(lockDoc.targetDir))
+    assert.ok(!isAbsolute(lockDoc.noticesFile))
+    assert.ok(!readFileSync(lockFile, 'utf8').includes(factorySandbox), 'Lockfile must never leak source absolute path')
+    for (const f of [...lockDoc.files, ...lockDoc.generatedFiles]) {
+      assert.ok(!isAbsolute(f.localPath), `Absolute localPath leaked: ${f.localPath}`)
+    }
+    const notices = readFileSync(join(appDir, lockDoc.noticesFile), 'utf8')
+    assert.ok(notices.includes('Reka UI'))
+    assert.ok(notices.includes('SIL OPEN FONT LICENSE'))
+
+    // 3. verify --json passes
+    const verifyOk = runSyncCli(['verify', '--lock', lockFile, '--json'])
+    assert.equal(verifyOk.status, 0, verifyOk.stderr)
+    const verifyOkJson = JSON.parse(verifyOk.stdout)
+    assert.equal(verifyOkJson.ok, true)
+    assert.ok(verifyOkJson.checkedFiles > 0)
+    assert.deepEqual(verifyOkJson.tamperedFiles, [])
+    assert.deepEqual(verifyOkJson.missingFiles, [])
+    assert.deepEqual(verifyOkJson.missingLicenses, [])
+    assert.deepEqual(verifyOkJson.missingDependencies, [])
+
+    // 4. Simulate tampering a readonly file -> blocked by verify --json and update
+    const btnLocalAbs = join(appDir, lockDoc.files.find(f => f.sourcePath.endsWith('SfDemoBtn.vue')).localPath)
+    const originalBtnContent = readFileSync(btnLocalAbs, 'utf8')
+    writeFileSync(btnLocalAbs, originalBtnContent + '\n<!-- local tamper -->\n')
+
+    const verifyTampered = runSyncCli(['verify', '--lock', lockFile, '--json'])
+    assert.notEqual(verifyTampered.status, 0)
+    const tamperedJson = JSON.parse(verifyTampered.stdout)
+    assert.equal(tamperedJson.ok, false)
+    assert.equal(tamperedJson.tamperedFiles.length, 1)
+    assert.ok(tamperedJson.tamperedFiles[0].endsWith('SfDemoBtn.vue'))
+
+    assert.throws(
+      () => updateConsumer({ lock: lockFile, source: factorySandbox }),
+      /local tamper\/integrity errors/
+    )
+
+    // 5. Restore file -> verify passes again
+    writeFileSync(btnLocalAbs, originalBtnContent)
+    assert.equal(verifyConsumer({ lock: lockFile }).ok, true)
+
+    // 6. Upstream change -> diff detects it -> update refreshes it
+    const upstreamBtn = join(factorySandbox, 'core/components/SfDemoBtn/SfDemoBtn.vue')
+    writeFileSync(upstreamBtn, readFileSync(upstreamBtn, 'utf8') + '\n<!-- upstream v2 patch -->\n')
+    buildRegistry({ root: factorySandbox })
+
+    const diffRes = diffConsumer({ lock: lockFile, source: factorySandbox })
+    assert.equal(diffRes.hasChanges, true)
+    assert.equal(diffRes.changedFiles.length, 1)
+    assert.equal(diffRes.changedFiles[0].sourcePath, 'core/components/SfDemoBtn/SfDemoBtn.vue')
+
+    const updateRes = updateConsumer({ lock: lockFile, source: factorySandbox })
+    assert.equal(updateRes.ok, true)
+    assert.equal(verifyConsumer({ lock: lockFile }).ok, true)
+    assert.ok(readFileSync(btnLocalAbs, 'utf8').includes('upstream v2 patch'))
+
+    // 7. add incrementally syncs SfDemoTag
+    const addRes = addConsumer({ lock: lockFile, source: factorySandbox, components: ['SfDemoTag'] })
+    assert.equal(addRes.ok, true)
+    assert.deepEqual(addRes.components, ['SfDemoBtn', 'SfDemoModal', 'SfDemoTag'])
+    assert.equal(verifyConsumer({ lock: lockFile }).ok, true)
+
+    // 8. --package-json missing dependency detection
+    const missingDepPkg = join(consumerRoot, 'missing-reka-package.json')
+    writeFileSync(missingDepPkg, JSON.stringify({ name: '@demo/no-reka', dependencies: { vue: '3.5.33' } }))
+    const verifyMissingDep = runSyncCli(['verify', '--lock', lockFile, '--package-json', missingDepPkg, '--json'])
+    assert.notEqual(verifyMissingDep.status, 0)
+    const missingDepJson = JSON.parse(verifyMissingDep.stdout)
+    assert.equal(missingDepJson.ok, false)
+    assert.deepEqual(missingDepJson.missingDependencies, ['reka-ui'])
+
+    // 9. Monorepo upward package.json lookup when app-level package.json is absent
+    rmSync(appPkgPath)
+    writeFileSync(join(consumerRoot, 'package.json'), JSON.stringify({
+      name: '@demo/monorepo-root',
+      dependencies: { vue: '3.5.33', 'reka-ui': '2.12.0' }
+    }))
+    const verifyUpward = runSyncCli(['verify', '--lock', lockFile, '--json'])
+    assert.equal(verifyUpward.status, 0, verifyUpward.stderr)
+    const upwardJson = JSON.parse(verifyUpward.stdout)
+    assert.equal(upwardJson.ok, true)
+    assert.ok(upwardJson.packageJson.endsWith('/package.json'))
+  } finally {
+    rmSync(factorySandbox, { recursive: true, force: true })
+    rmSync(consumerRoot, { recursive: true, force: true })
+  }
+})

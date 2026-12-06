@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": 2,
+  "title": "Frontend Style Factory V2 Registry Schema",
+  "description": "Machine-verifiable schema for V2 registry.json covering core styles/components/blocks, multi-style skins/extensions/assets, and per-file SHA-256 checksums.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "factoryVersion",
+    "updatedAt",
+    "lifecycle",
+    "runtimeContract",
+    "core",
+    "styles",
+    "skills"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "factoryVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "lifecycle": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "Draft",
+          "Candidate",
+          "Implemented",
+          "Verified",
+          "Stable",
+          "Deprecated"
+        ]
+      }
+    },
+    "runtimeContract": {
+      "type": "object",
+      "required": ["vue", "reka-ui"],
+      "additionalProperties": { "type": "string" }
+    },
+    "core": {
+      "type": "object",
+      "required": ["styles", "components", "blocks"],
+      "properties": {
+        "styles": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/fileRecord" }
+        },
+        "components": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/assetComponent" }
+        },
+        "blocks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/assetComponent" }
+        }
+      }
+    },
+    "styles": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/stylePack" }
+    },
+    "skills": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "fileRecord": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "role": { "type": "string" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "assetComponent": {
+      "type": "object",
+      "required": [
+        "id",
+        "layer",
+        "engine",
+        "version",
+        "status",
+        "internalDeps",
+        "npmDeps",
+        "files",
+        "evidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "layer": { "enum": ["components", "blocks", "extensions"] },
+        "engine": { "enum": ["native", "reka-ui"] },
+        "version": { "type": "string", "minLength": 1 },
+        "status": {
+          "enum": ["Draft", "Candidate", "Implemented", "Verified", "Stable", "Deprecated"]
+        },
+        "internalDeps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "npmDeps": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/fileRecord" }
+        },
+        "evidence": { "type": "object" }
+      }
+    },
+    "mediaAsset": {
+      "type": "object",
+      "required": ["id", "kind", "path", "license", "licenses", "sha256", "status"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "licenses": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "status": {
+          "enum": ["Draft", "Candidate", "Implemented", "Verified", "Stable", "Deprecated"]
+        },
+        "browserVerified": { "type": "boolean" }
+      }
+    },
+    "stylePack": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "themeClass",
+        "version",
+        "status",
+        "directionConfirmed",
+        "productionReady",
+        "businessThemes",
+        "design",
+        "usage",
+        "tokens",
+        "files",
+        "extensions",
+        "assets"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "variant": { "type": "string" },
+        "themeClass": { "type": "string", "minLength": 1 },
+        "legacyThemeClass": { "type": "string" },
+        "version": { "type": "string", "minLength": 1 },
+        "status": {
+          "enum": ["Draft", "Candidate", "Implemented", "Verified", "Stable", "Deprecated"]
+        },
+        "directionConfirmed": { "type": "boolean" },
+        "productionReady": { "type": "boolean" },
+        "businessThemes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "design": { "type": "string", "minLength": 1 },
+        "usage": { "type": "string", "minLength": 1 },
+        "tokens": { "type": "string", "minLength": 1 },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/fileRecord" }
+        },
+        "extensions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/assetComponent" }
+        },
+        "assets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/mediaAsset" }
+        },
+        "acceptance": { "type": "object" },
+        "validation": { "type": "object" }
+      }
+    }
+  }
+}

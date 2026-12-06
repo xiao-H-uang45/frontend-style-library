@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 2,
+  "ok": true,
+  "registry": "v2/registry.json",
+  "summary": {
+    "requiredL1Tokens": 75,
+    "stylesAudited": 2,
+    "cssFilesAudited": 2,
+    "eligibleCssDeclarations": 12,
+    "tokenizedCssDeclarations": 12,
+    "cssTokenCoverage": 1,
+    "codeFilesScannedForIsolation": 1,
+    "isolationViolations": 0,
+    "componentsAudited": 0,
+    "registryHashesVerified": 7,
+    "problemCount": 0
+  },
+  "styles": [
+    {
+      "id": "night-handheld",
+      "version": "2.0.0-draft.1",
+      "status": "Draft",
+      "l1Count": 75,
+      "l2Count": 3,
+      "l3Count": 35,
+      "totalTokens": 113,
+      "businessThemes": [],
+      "tokensValid": true,
+      "contrastPassed": true,
+      "contrasts": [
+        {
+          "theme": "default",
+          "id": "body/background",
+          "fgKey": "color-text",
+          "bgKey": "color-background",
+          "foreground": "#292344",
+          "background": "#f1f2e9",
+          "ratio": 13.13,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "body/surface",
+          "fgKey": "color-text",
+          "bgKey": "color-surface",
+          "foreground": "#292344",
+          "background": "#fff1d4",
+          "ratio": 13.25,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "muted/surface",
+          "fgKey": "color-text-muted",
+          "bgKey": "color-surface",
+          "foreground": "#5c4d6e",
+          "background": "#fff1d4",
+          "ratio": 6.85,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "action/accent",
+          "fgKey": "color-text-on-accent",
+          "bgKey": "color-accent",
+          "foreground": "#ffffff",
+          "background": "#4146a6",
+          "ratio": 7.92,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "error/surface",
+          "fgKey": "color-error",
+          "bgKey": "color-surface",
+          "foreground": "#a63248",
+          "background": "#fff1d4",
+          "ratio": 5.92,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "timer/surface",
+          "fgKey": "color-timer",
+          "bgKey": "color-surface",
+          "foreground": "#292344",
+          "background": "#fff1d4",
+          "ratio": 13.25,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "progress/track",
+          "fgKey": "color-progress",
+          "bgKey": "color-progress-track",
+          "foreground": "#b34a12",
+          "background": "#e8dbbe",
+          "ratio": 3.92,
+          "minRatio": 3,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "success/surface",
+          "fgKey": "color-success",
+          "bgKey": "color-surface",
+          "foreground": "#2f6b55",
+          "background": "#fff1d4",
+          "ratio": 5.6,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "warning/surface",
+          "fgKey": "color-warning",
+          "bgKey": "color-surface",
+          "foreground": "#8f5314",
+          "background": "#fff1d4",
+          "ratio": 5.5,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "info/surface",
+          "fgKey": "color-info",
+          "bgKey": "color-surface",
+          "foreground": "#4146a6",
+          "background": "#fff1d4",
+          "ratio": 7.08,
+          "minRatio": 4.5,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "pixel-art",
+      "version": "2.0.0-draft.1",
+      "status": "Draft",
+      "l1Count": 75,
+      "l2Count": 6,
+      "l3Count": 9,
+      "totalTokens": 90,
+      "businessThemes": [
+        "tomato"
+      ],
+      "tokensValid": true,
+      "contrastPassed": true,
+      "contrasts": [
+        {
+          "theme": "default",
+          "id": "body/background",
+          "fgKey": "color-text",
+          "bgKey": "color-background",
+          "foreground": "#35472f",
+          "background": "#f6f7ee",
+          "ratio": 9.29,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "body/surface",
+          "fgKey": "color-text",
+          "bgKey": "color-surface",
+          "foreground": "#35472f",
+          "background": "#fcfae9",
+          "ratio": 9.55,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "muted/surface",
+          "fgKey": "color-text-muted",
+          "bgKey": "color-surface",
+          "foreground": "#687456",
+          "background": "#fcfae9",
+          "ratio": 4.74,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "action/accent",
+          "fgKey": "color-text-on-accent",
+          "bgKey": "color-accent",
+          "foreground": "#fff6df",
+          "background": "#426240",
+          "ratio": 6.39,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "error/surface",
+          "fgKey": "color-error",
+          "bgKey": "color-surface",
+          "foreground": "#a43c30",
+          "background": "#fcfae9",
+          "ratio": 6.12,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "timer/surface",
+          "fgKey": "color-timer",
+          "bgKey": "color-surface",
+          "foreground": "#4c657b",
+          "background": "#fcfae9",
+          "ratio": 5.79,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "default",
+          "id": "progress/track",
+          "fgKey": "color-progress",
+          "bgKey": "color-progress-track",
+          "foreground": "#577f78",
+          "background": "#e1e9e4",
+          "ratio": 3.6,
+          "minRatio": 3,
+          "passed": true
+        },
+        {
+          "theme": "business:tomato",
+          "id": "body/background",
+          "fgKey": "color-text",
+          "bgKey": "color-background",
+          "foreground": "#35472f",
+          "background": "#f6f7ee",
+          "ratio": 9.29,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "business:tomato",
+          "id": "body/surface",
+          "fgKey": "color-text",
+          "bgKey": "color-surface",
+          "foreground": "#35472f",
+          "background": "#fcfae9",
+          "ratio": 9.55,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "business:tomato",
+          "id": "muted/surface",
+          "fgKey": "color-text-muted",
+          "bgKey": "color-surface",
+          "foreground": "#687456",
+          "background": "#fcfae9",
+          "ratio": 4.74,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "business:tomato",
+          "id": "action/accent",
+          "fgKey": "color-text-on-accent",
+          "bgKey": "color-accent",
+          "foreground": "#fff6df",
+          "background": "#b64c39",
+          "ratio": 4.78,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "business:tomato",
+          "id": "error/surface",
+          "fgKey": "color-error",
+          "bgKey": "color-surface",
+          "foreground": "#a43c30",
+          "background": "#fcfae9",
+          "ratio": 6.12,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "business:tomato",
+          "id": "timer/surface",
+          "fgKey": "color-timer",
+          "bgKey": "color-surface",
+          "foreground": "#4c657b",
+          "background": "#fcfae9",
+          "ratio": 5.79,
+          "minRatio": 4.5,
+          "passed": true
+        },
+        {
+          "theme": "business:tomato",
+          "id": "progress/track",
+          "fgKey": "color-progress",
+          "bgKey": "color-progress-track",
+          "foreground": "#577f78",
+          "background": "#e1e9e4",
+          "ratio": 3.6,
+          "minRatio": 3,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "cssAudit": [
+    {
+      "file": "core/styles/primitives.css",
+      "eligibleDeclarations": 4,
+      "tokenizedDeclarations": 4,
+      "coverage": 1,
+      "exemptionsCount": 4,
+      "problems": []
+    },
+    {
+      "file": "core/styles/reset.css",
+      "eligibleDeclarations": 8,
+      "tokenizedDeclarations": 8,
+      "coverage": 1,
+      "exemptionsCount": 6,
+      "problems": []
+    }
+  ],
+  "businessIsolation": {
+    "filesScanned": 1,
+    "violations": []
+  },
+  "anatomyAudit": [],
+  "problems": [],
+  "notVerified": [
+    "real browser rendering and visual appearance",
+    "desktop 1280 and mobile 390 responsive layout checks",
+    "real-device touch ergonomics and native font loading",
+    "keyboard focus trap and screen-reader behavior in live browsers",
+    "human visual acceptance (automated audit never promotes assets to Verified or Stable)"
+  ]
+}

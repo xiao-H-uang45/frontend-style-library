@@ -1,6 +1,6 @@
 # Frontend Style Factory V2 标准化组件工厂架构图纸（冻结版）
 
-- **文档状态**：冻结架构蓝图（Frozen Blueprint，用于 Stage 1–3 工程施工与人工评审）
+- **文档状态**：冻结架构蓝图（Frozen Blueprint，含项目负责人对齐放行增补条款，用于 Stage 1–3 工程施工与人工评审）
 - **基线锚点**：`v1.0.0`（Commit SHA：`c8197745e41fb054cc5ec3b92111fef8ae191498`，仓库版本 `0.4.1-engineering.1`）
 - **开发分支**：`v2-factory`（独立工作树隔离演进，不触碰 V1 已发行主线）
 - **适用范围**：Vue 3.5+ / TypeScript 5.9+（strict + strictTemplates）/ Vite 8+ / CSS Custom Properties 风格资产工厂
@@ -48,6 +48,10 @@
 1. **基线冻结与分支隔离**
    - `v1.0.0`（`c8197745e41fb054cc5ec3b92111fef8ae191498`）作为 V1 只读发行基线永久保留；所有 V2 架构建设在独立分支与独立工作树 `v2-factory` 中推进。
    - 在 Stage 1 与 Stage 2 期间，仓库内既有 V1 目录（`styles/pixel-art/`、`styles/night-handheld/`、`scripts/`、`examples/pomodoro/`、`examples/task-manager/`、`apps/night-handheld-*`）保持可运行且不破坏既有的 `npm run check`、`npm test`、`npm run check:pomodoro`、`npm run check:library`。
+   - **Stage 1–2 过渡隔离落点与 Stage 3 收口约定**：
+     - 为确保 V1 既有 `styles/*/tokens.{json,css}`、根 `registry.json` 与 `reports/token-audit.json` 100% 零回归，Stage 1–2 期间各风格的 V2 配置文件与生成产物落盘在独立子目录 `styles/<id>/v2/style.json`、`styles/<id>/v2/tokens.json`、`styles/<id>/v2/tokens.css`（及 Stage 2 新增的 `styles/<id>/skin.css`），全厂 V2 资产总索引输出至 `v2/registry.json`，全厂自动化质检报告输出至 `reports/v2-factory-audit.json`。
+     - `factory/` 流水线脚本自动发现 `styles/<id>/v2/style.json`（若不存在则回落至 `styles/<id>/style.json`），并支持通过 `--registry` 参数切换索引路径。
+     - 待 Stage 3 完成全量资产迁移、跨项目复用与人工发行审批后，将 `styles/<id>/v2/*` 提升至 `styles/<id>/*` 并将 `v2/registry.json` 收口至仓库根 `registry.json`（`schemaVersion: 2`）。
 2. **容器隔离允许同页共存**
    - V1 主题类为 `.sf-theme-meadow` / `.sf-theme-night-handheld`，V2 统一使用 `.sf-theme.sf-theme-<styleId>`（并兼容输出旧类名选择器）。所有样式严格限定在容器作用域内，禁止污染 `:root` 或全局 `button`/`input`，从而允许存量业务按页面模块渐进迁移。
 3. **消费端升级策略**
@@ -635,7 +639,29 @@ V2 `registry.json` 由 `factory/build-registry.mjs` 汇总各目录 `meta.json`�
 | **`add`** | `node factory/sync-consumer.mjs add --lock <app>/style-lock.json --source <lib-dir> --components SfTabs --extensions NightMilestone` | 读取既有 `style-lock.json`，先做本地防篡改校验，再增量同步新增组件/扩展件及其传递依赖，原子更新 `index.ts`、`style.css` 与 `style-lock.json` |
 | **`diff`** | `node factory/sync-consumer.mjs diff --lock <app>/style-lock.json --source <lib-dir>` | 仅读比对：输出本地锁文件与源库之间哪些组件/皮肤有版本更新、哪些文件哈希不同、是否新增 npm 依赖或产生破坏性变更 |
 | **`update`** | `node factory/sync-consumer.mjs update --lock <app>/style-lock.json --source <lib-dir> [--only SfDialog,style]` | **升级前强制执行本地防篡改检查**：若业务侧直接改过只读区任意文件则立即中止并列出被改路径；校验通过后按最新源码覆盖并刷新 `style-lock.json` 的版本与哈希记录 |
-| **`verify`** | `node factory/sync-consumer.mjs verify --lock <app>/style-lock.json` | 离线防篡改自检（不依赖源库目录）：逐一重新计算锁文件中登记的所有本地文件 SHA-256、核对字体/第三方许可文件存在性、检查 `package.json` 是否声明所需 `npmDeps`；任一失败返回非零退出码 |
+| **`verify`** | `node factory/sync-consumer.mjs verify --lock <app>/style-lock.json [--package-json <path>] [--json]` | 离线防篡改自检（不依赖源库目录）：逐一重新计算锁文件中登记的所有本地文件 SHA-256、核对字体/第三方许可文件存在性、检查 `package.json` 是否声明所需 `npmDeps`（优先读取 `--package-json`，未指定时从锁文件目录向上就近查找 `package.json`）；支持 `--json` 机器可读输出；任一失败返回非零退出码 |
+
+#### Monorepo 子目录落点与 `verify --json` 机器可读契约（项目负责人对齐放行增补）
+
+1. **Monorepo 子目录落点支持**：
+   - `init` 支持将只读同步目录与锁文件落盘至任意子包目录（例如 `--target <repo>/apps/web/src/vendor/style-factory --lock <repo>/apps/web/style-lock.json`）。
+   - `style-lock.json` 中的 `targetDir`、`files[].localPath`、`noticesFile` 均按相对于**锁文件所在目录**的 POSIX 相对路径记录，确保子包目录移动或跨机检出依然有效，且严禁写入源库或宿主机的绝对路径。
+   - `verify` 在核查 `requiredNpmDeps` 时支持 `--package-json <path>` 显式指定清单路径；未显式指定时，从 `style-lock.json` 所在目录开始逐级向上查找最近的 `package.json`（兼容单仓与 Monorepo 子包/根共享依赖场景）。
+2. **`verify --json` 标准输出格式**：
+
+```json
+{
+  "ok": true,
+  "lockFile": "apps/web/style-lock.json",
+  "packageJson": "apps/web/package.json",
+  "checkedFiles": 12,
+  "tamperedFiles": [],
+  "missingFiles": [],
+  "missingLicenses": [],
+  "missingDependencies": [],
+  "errors": []
+}
+```
 
 ### 5.3 消费端 `style-lock.json` 结构规范
 
@@ -646,6 +672,8 @@ V2 `registry.json` 由 `factory/build-registry.mjs` 汇总各目录 `meta.json`�
   "source": {
     "factoryVersion": "2.0.0-alpha.1",
     "commit": "c8197745e41fb054cc5ec3b92111fef8ae191498",
+    "tag": "v2.0.0-alpha.1",
+    "registrySha256": "<source-registry-sha256>",
     "requireStable": false
   },
   "targetDir": "src/vendor/style-factory",

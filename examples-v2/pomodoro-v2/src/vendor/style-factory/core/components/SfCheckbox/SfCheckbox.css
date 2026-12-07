@@ -1,0 +1,72 @@
+/* Core skeleton styles for SfCheckbox (skin-agnostic, L1 + L2 fallback only). */
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="checkbox"][data-sf-part="root"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-3);
+  min-height: var(--sf-control-height-md);
+  color: var(--sf-color-text);
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-font-size-body);
+  line-height: var(--sf-line-height-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="checkbox"][data-sf-state="disabled"]) {
+  color: var(--sf-color-text-muted);
+  cursor: not-allowed;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="checkbox"] [data-sf-part="control"]) {
+  appearance: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--sf-space-5);
+  block-size: var(--sf-space-5);
+  margin: 0;
+  border: var(--sf-border-width) solid var(--sf-comp-checkbox-border, var(--sf-color-border));
+  border-radius: var(--sf-comp-checkbox-radius, var(--sf-radius-control));
+  background: var(--sf-comp-checkbox-bg, var(--sf-color-surface));
+  accent-color: var(--sf-color-accent);
+  cursor: inherit;
+  transition:
+    background-color var(--sf-motion-fast) var(--sf-motion-easing),
+    border-color var(--sf-motion-fast) var(--sf-motion-easing),
+    box-shadow var(--sf-motion-fast) var(--sf-motion-easing);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="checkbox"] [data-sf-part="control"]:checked),
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="checkbox"] [data-sf-part="control"]:indeterminate) {
+  background: var(--sf-comp-checkbox-checked-bg, var(--sf-color-accent));
+  border-color: var(--sf-comp-checkbox-checked-border, var(--sf-color-accent));
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="checkbox"] [data-sf-part="control"]:checked)::after {
+  content: "";
+  display: block;
+  inline-size: 34%;
+  block-size: 62%;
+  border-right: var(--sf-border-width) solid var(--sf-color-text-on-accent);
+  border-bottom: var(--sf-border-width) solid var(--sf-color-text-on-accent);
+  transform: translateY(-10%) rotate(42deg);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="checkbox"] [data-sf-part="control"]:indeterminate)::after {
+  content: "";
+  display: block;
+  inline-size: 60%;
+  block-size: var(--sf-border-width);
+  background: var(--sf-color-text-on-accent);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="checkbox"] [data-sf-part="control"]:focus-visible) {
+  outline: var(--sf-focus-ring);
+  outline-offset: var(--sf-focus-ring-offset);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="checkbox"] [data-sf-part="label"]) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

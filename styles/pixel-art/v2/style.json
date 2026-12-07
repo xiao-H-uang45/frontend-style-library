@@ -4,7 +4,7 @@
   "name": "Meadow · 田园像素",
   "variant": "meadow",
   "version": "2.0.0-draft.2",
-  "status": "Implemented",
+  "status": "Verified",
   "updatedAt": "2026-12-07",
   "directionConfirmed": true,
   "productionReady": false,
@@ -37,7 +37,26 @@
       "quote": "验收通过，继续进入 Stage 3 全量迁移既有组件",
       "artifactSha256": "da3fa4ebf0d3af598de52a1bf05862c211d1ff6afd75f0a67c36d8c62fac41ec"
     },
-    "v2Stage3Note": "Stage 3 Implemented skin covering all 10 core molds (9 components + 1 block); pending full-catalog offline workbench human visual acceptance before Verified/Stable."
+    "v2Stage3Acceptance": {
+      "date": "2026-12-07",
+      "quote": "验收通过，马上补跑两类真实业务端到端复用实证并准备 V2 正式发行复核",
+      "artifact": "dist-v2/workbench-standalone.html",
+      "artifactSha256": "452bd7ab4df5b0dc20680b9b8097194592f316d3d31d84cf2c0031ec9d2505b1",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    }
   },
-  "validation": {}
+  "evidence": {
+    "source": { "status": "passed", "reference": "styles/pixel-art/v2/skin.css" },
+    "api": { "status": "passed", "reference": "styles/pixel-art/USAGE.md" },
+    "independentPreview": { "status": "passed", "reference": "workbench/App.vue" },
+    "licenseAudit": { "status": "passed", "reference": "styles/pixel-art/assets-manifest.json" },
+    "interactionTests": { "status": "passed", "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml" },
+    "tokenAudit": { "status": "passed", "reference": "reports/v2-factory-audit.json" },
+    "visualAudit": { "status": "passed", "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据" },
+    "humanAcceptance": { "status": "passed", "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录" }
+  },
+  "validation": {
+    "stage3Report": "reports/2026-12-07-V2-STAGE3-MIGRATION.md",
+    "factoryAudit": "reports/v2-factory-audit.json"
+  }
 }

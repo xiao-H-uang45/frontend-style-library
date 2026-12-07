@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07",
+  "business": {
+    "id": "reading-v2",
+    "name": "夜读学习清单与里程碑打卡应用（V2 端到端实证 · 业务 B）",
+    "domain": "reading-checklist-and-milestone-checkin",
+    "createdAt": "2026-12-07"
+  },
+  "consumedStyle": {
+    "id": "night-handheld",
+    "version": "2.0.0-draft.3",
+    "status": "Verified",
+    "schemaVersion": 2,
+    "businessTheme": null
+  },
+  "styleLock": {
+    "path": "examples-v2/reading-v2/style-lock.json",
+    "registrySha256": "902f5ff0d5b3bda79f8f3f42458b3a0180094d85cc4580dce3ceff542a319118",
+    "factoryVersion": "2.0.0-alpha.1",
+    "commit": "1334b3b7166f37d8d3f7ad0e74dd0df97960978a",
+    "requireStable": false,
+    "verifyResult": {
+      "ok": true,
+      "checkedFiles": 40,
+      "tamperedFiles": [],
+      "missingFiles": [],
+      "missingLicenses": [],
+      "missingDependencies": [],
+      "leakedAbsolutePaths": false
+    }
+  },
+  "components": [
+    {
+      "id": "SfButton",
+      "layer": "components",
+      "engine": "native",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "core/components/SfButton/SfButton.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/components/SfButton/SfButton.vue",
+      "sha256": "02378400dfb5d5128a25501d8ec2cca39bb320960778ea0e414b92fd184a7485"
+    },
+    {
+      "id": "SfCheckbox",
+      "layer": "components",
+      "engine": "native",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "core/components/SfCheckbox/SfCheckbox.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/components/SfCheckbox/SfCheckbox.vue",
+      "sha256": "5ce605cfe3f0117ef3f4a24f2a5b512d07bd07290a5d303136904fc2b66a651a"
+    },
+    {
+      "id": "SfDateInput",
+      "layer": "components",
+      "engine": "native",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "core/components/SfDateInput/SfDateInput.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/components/SfDateInput/SfDateInput.vue",
+      "sha256": "946a848786ce0ffca4cff62e8b480aab44cb8027fe15ae4c5f6f394afdb47eb9"
+    },
+    {
+      "id": "SfDialog",
+      "layer": "components",
+      "engine": "reka-ui",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "core/components/SfDialog/SfDialog.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/components/SfDialog/SfDialog.vue",
+      "sha256": "257df9d726b85ef15957f6de20dae39fa1fbaed72040b46e4a66d8ac253bfb8e"
+    },
+    {
+      "id": "SfInput",
+      "layer": "components",
+      "engine": "native",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "core/components/SfInput/SfInput.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/components/SfInput/SfInput.vue",
+      "sha256": "c64d61f147eedeadab38a7c66906607b708adb1b17b334e39449f469f168aaeb"
+    },
+    {
+      "id": "SfPanel",
+      "layer": "components",
+      "engine": "native",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "core/components/SfPanel/SfPanel.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/components/SfPanel/SfPanel.vue",
+      "sha256": "97b89a7ccddda7c76e25a75221666cc2f84ec1c219c16bf8b784ea1d28894c82"
+    },
+    {
+      "id": "SfProgress",
+      "layer": "components",
+      "engine": "native",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "core/components/SfProgress/SfProgress.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/components/SfProgress/SfProgress.vue",
+      "sha256": "f450b0b3fc7268f54896ed8ba45bacee71e54278bf048b6a219b35679c0b0028"
+    },
+    {
+      "id": "SfSelect",
+      "layer": "components",
+      "engine": "native",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "core/components/SfSelect/SfSelect.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/components/SfSelect/SfSelect.vue",
+      "sha256": "9b3acc5d7111514b05a9328865f75f5564b42ea35d5918ec20133e6d77344ffb"
+    },
+    {
+      "id": "SfTabs",
+      "layer": "components",
+      "engine": "reka-ui",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "core/components/SfTabs/SfTabs.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/components/SfTabs/SfTabs.vue",
+      "sha256": "edb01c9e2092076b1c93216812d347e6354b33dee2c3a03904ebadee1e508a73"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "NightHandheldFrame",
+      "layer": "extensions",
+      "engine": "native",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.vue",
+      "sha256": "883471e0ce6e1547394573c96624cb1e0d4d9cb91ed17f6cbd9e40d2131e5390"
+    },
+    {
+      "id": "NightMilestone",
+      "layer": "extensions",
+      "engine": "native",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "sourcePath": "styles/night-handheld/v2/extensions/NightMilestone/NightMilestone.vue",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/styles/night-handheld/v2/extensions/NightMilestone/NightMilestone.vue",
+      "sha256": "4bd296bbff39bd769bdea2f12a79e36b9adf4795c91ba342b0e8b28beeb9ca83"
+    }
+  ],
+  "copiedStyleFiles": [
+    {
+      "role": "core-style",
+      "sourcePath": "core/styles/primitives.css",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/styles/primitives.css",
+      "sha256": "2bb07ae6df64bc237e1ccb0e2c6ffeda95bd60bd5f2bbdd3daa7e8fb2dfa24e7"
+    },
+    {
+      "role": "core-style",
+      "sourcePath": "core/styles/reset.css",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/core/styles/reset.css",
+      "sha256": "eb0510cd5d64249c731e337e2f1b7324218a793e3ceae50f813d97db31bb51dc"
+    },
+    {
+      "role": "skin",
+      "sourcePath": "styles/night-handheld/v2/skin.css",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/styles/night-handheld/v2/skin.css",
+      "sha256": "6747637e49f0473f99e2fe4d03d7d1e342db30c780147bf3333df04b8bfcbe84"
+    },
+    {
+      "role": "tokens",
+      "sourcePath": "styles/night-handheld/v2/tokens.css",
+      "consumedPath": "examples-v2/reading-v2/src/vendor/style-factory/styles/night-handheld/v2/tokens.css",
+      "sha256": "2167906c23524289aedf967a2331d431d8c191f59b48a4cc63609707a6b12c08"
+    }
+  ],
+  "reuse": {
+    "denominatorScope": "plan.applicableExistingKinds (frozen before implementation)",
+    "applicable": 11,
+    "reused": 11,
+    "ratio": 1
+  },
+  "tokenAudit": {
+    "files": [
+      "examples-v2/reading-v2/src/app.css"
+    ],
+    "eligible": 70,
+    "tokenized": 70,
+    "coverage": 1,
+    "exemptions": [
+      {
+        "count": 6,
+        "reason": "structural zero (margin: 0, padding: 0, 0 auto) or transparent paint"
+      }
+    ],
+    "problems": []
+  },
+  "duplicateImplementations": [],
+  "assets": [],
+  "engineeringChecks": {
+    "strictTypecheck": "passed",
+    "viteBuild": "passed",
+    "standaloneExport": {
+      "status": "passed",
+      "path": "dist-v2/reading-v2-standalone.html",
+      "bytes": 215103,
+      "sha256": "8746c24fe2bbee96cd63905c974b68b4bb761523a400b8f2d46ac76f0f823ec4",
+      "zeroExternalLinks": true
+    },
+    "unitTests": "passed",
+    "consoleErrorsInBrowser": 0,
+    "externalRequestsInBrowser": 0
+  },
+  "interactions": [
+    {
+      "id": "reading-dialog-empty-validation",
+      "status": "passed",
+      "evidence": "Orca Chromium E2E: 打开「新增夜读任务」空提交触发 aria-invalid=\"true\" 与 role=\"alert\"（请输入书名或章节标题，不能为空）"
+    },
+    {
+      "id": "reading-dialog-add-long-zh",
+      "status": "passed",
+      "evidence": "Orca Chromium E2E: 填入超长中文标题 + 2026-12-10 + 高优先保存后列表增至 5 项，进度条实时刷新至 40%，NightMilestone 刷新为「夜读启程 · 已打卡 2 / 5 项（40%）」"
+    },
+    {
+      "id": "reading-checkbox-item-and-indeterminate",
+      "status": "passed",
+      "evidence": "Orca Chromium E2E: 勾选新增项后进度更新至 60%（批量框保持 indeterminate=true）；点击批量复选框后清除 indeterminate 并全部勾选，里程碑更新为「全书单通关 · 5 / 5 项（100%）」"
+    },
+    {
+      "id": "reading-tabs-keyboard-nav",
+      "status": "passed",
+      "evidence": "Orca Chromium E2E: 聚焦「今日书单」后按 ArrowRight 切换至「筛选查询」并显示对应面板"
+    },
+    {
+      "id": "reading-filter-status-priority",
+      "status": "passed",
+      "evidence": "Orca Chromium E2E: 筛选「已打卡 + 高优先」命中 3 / 5 项"
+    },
+    {
+      "id": "reading-persistence-localstorage",
+      "status": "passed",
+      "evidence": "Orca Chromium E2E: 刷新页面后完整恢复 5 项任务与「全书单通关 · 5 / 5 项（100%）」里程碑"
+    },
+    {
+      "id": "reading-handheld-frame-responsive",
+      "status": "passed",
+      "evidence": "Orca Chromium E2E: 桌面 1280px (frameWidth=470) 与移动 390px (frameWidth=374) 下 docOverflowX=0、frameOverflowX=0、screenOverflowX=0，2px 夹心橘色轨（padding: 2px, rgb(232,219,190), rgb(179,74,18)）渲染准确"
+    }
+  ],
+  "visual": {
+    "screenshots": [
+      "reports/screenshots/v2-release/reading-v2-desktop.png",
+      "reports/screenshots/v2-release/reading-v2-dialog.png",
+      "reports/screenshots/v2-release/reading-v2-mobile-390.png"
+    ],
+    "viewports": [
+      "desktop-1280",
+      "mobile-390"
+    ],
+    "issues": [],
+    "humanAcceptance": "pending"
+  },
+  "businessOnly": [
+    "examples-v2/reading-v2/src/logic.ts (reading task store, indeterminate calculation, milestone rules, filtering, localStorage persistence)",
+    "examples-v2/reading-v2/src/App.vue (in-screen night sky banner using --sf-art-night-* tokens)"
+  ],
+  "returnCandidates": [],
+  "limitations": [
+    "真实浏览器核验覆盖 macOS Orca 内置 Chromium（1280px 桌面与 390px 模拟移动视口），未在物理手机实机或 OS 级 prefers-reduced-motion 辅助功能层复测",
+    "人工视觉验收标记为 pending，待用户审阅《V2 发行复核表》及离线单文件后拍板"
+  ]
+}

@@ -1,0 +1,40 @@
+/* Frontend Style Factory V2: Scoped structural reset (zero :root pollution). */
+:where(.sf-theme),
+:where([data-sf-portal-theme]) {
+  box-sizing: border-box;
+  color: var(--sf-color-text);
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-font-size-body);
+  font-weight: var(--sf-font-weight-normal);
+  line-height: var(--sf-line-height-body);
+  background-color: var(--sf-color-background);
+}
+
+:where(.sf-theme) *,
+:where(.sf-theme) *::before,
+:where(.sf-theme) *::after,
+:where([data-sf-portal-theme]) *,
+:where([data-sf-portal-theme]) *::before,
+:where([data-sf-portal-theme]) *::after {
+  box-sizing: border-box;
+}
+
+:where(.sf-theme) :where(button, input, select, textarea),
+:where([data-sf-portal-theme]) :where(button, input, select, textarea) {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+:where(.sf-theme) :where(h1, h2, h3, h4, h5, h6),
+:where([data-sf-portal-theme]) :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  line-height: var(--sf-line-height-tight);
+  font-weight: var(--sf-font-weight-strong);
+}
+
+:where(.sf-theme) :where(p),
+:where([data-sf-portal-theme]) :where(p) {
+  margin: 0;
+}

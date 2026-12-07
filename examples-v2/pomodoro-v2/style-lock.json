@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 2,
+  "syncedAt": "2026-12-07T08:14:05.850Z",
+  "source": {
+    "factoryVersion": "2.0.0-alpha.1",
+    "commit": "1334b3b7166f37d8d3f7ad0e74dd0df97960978a",
+    "registrySha256": "902f5ff0d5b3bda79f8f3f42458b3a0180094d85cc4580dce3ceff542a319118",
+    "requireStable": false
+  },
+  "targetDir": "src/vendor/style-factory",
+  "withFonts": true,
+  "style": {
+    "id": "pixel-art",
+    "version": "2.0.0-draft.2",
+    "status": "Verified",
+    "themeClass": "sf-theme sf-theme-pixel-art",
+    "businessTheme": "tomato"
+  },
+  "requiredNpmDeps": {
+    "vue": "^3.5.33",
+    "reka-ui": "^2.12.0"
+  },
+  "components": [
+    {
+      "id": "SfButton",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "native"
+    },
+    {
+      "id": "SfCheckbox",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "native"
+    },
+    {
+      "id": "SfDateInput",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "native"
+    },
+    {
+      "id": "SfDialog",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "reka-ui"
+    },
+    {
+      "id": "SfInput",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "native"
+    },
+    {
+      "id": "SfPanel",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "native"
+    },
+    {
+      "id": "SfProgress",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "native"
+    },
+    {
+      "id": "SfSelect",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "native"
+    },
+    {
+      "id": "SfTabs",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "reka-ui"
+    },
+    {
+      "id": "SfTimerDisplay",
+      "version": "2.0.0-draft.1",
+      "status": "Verified",
+      "engine": "native"
+    }
+  ],
+  "extensions": [],
+  "assets": [
+    {
+      "id": "fusion-pixel-12-zh-hans",
+      "license": "OFL-1.1",
+      "licenses": [
+        "src/vendor/style-factory/styles/pixel-art/assets/fonts/fusion-pixel/OFL.txt",
+        "src/vendor/style-factory/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+        "src/vendor/style-factory/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+        "src/vendor/style-factory/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt"
+      ],
+      "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce"
+    }
+  ],
+  "files": [
+    {
+      "sourcePath": "core/blocks/SfTimerDisplay/meta.json",
+      "localPath": "src/vendor/style-factory/core/blocks/SfTimerDisplay/meta.json",
+      "role": "meta",
+      "sha256": "575f3198b755998910ef4249c4c3daae66c70356498cec62b531110e71a2ae56"
+    },
+    {
+      "sourcePath": "core/blocks/SfTimerDisplay/SfTimerDisplay.css",
+      "localPath": "src/vendor/style-factory/core/blocks/SfTimerDisplay/SfTimerDisplay.css",
+      "role": "style",
+      "sha256": "34941e3103209b21a7649beadd7a3dae5b086295ed54c3079634ee7f719936e1"
+    },
+    {
+      "sourcePath": "core/blocks/SfTimerDisplay/SfTimerDisplay.vue",
+      "localPath": "src/vendor/style-factory/core/blocks/SfTimerDisplay/SfTimerDisplay.vue",
+      "role": "component",
+      "sha256": "b4ebd7f9fb13f923ec4839a6f36f353ff0b1dad7d22c36d29d0dc0c17cd94338"
+    },
+    {
+      "sourcePath": "core/components/SfButton/meta.json",
+      "localPath": "src/vendor/style-factory/core/components/SfButton/meta.json",
+      "role": "meta",
+      "sha256": "cd5cac968c5cf3680e9c3eb288650513232f740d51e37d46d76cfa881267b27b"
+    },
+    {
+      "sourcePath": "core/components/SfButton/SfButton.css",
+      "localPath": "src/vendor/style-factory/core/components/SfButton/SfButton.css",
+      "role": "style",
+      "sha256": "343fdb04ccdfedb43710511dc5ada16e5e0644ff855a6d89db634874aa91d954"
+    },
+    {
+      "sourcePath": "core/components/SfButton/SfButton.vue",
+      "localPath": "src/vendor/style-factory/core/components/SfButton/SfButton.vue",
+      "role": "component",
+      "sha256": "02378400dfb5d5128a25501d8ec2cca39bb320960778ea0e414b92fd184a7485"
+    },
+    {
+      "sourcePath": "core/components/SfCheckbox/meta.json",
+      "localPath": "src/vendor/style-factory/core/components/SfCheckbox/meta.json",
+      "role": "meta",
+      "sha256": "718eb10bd07a8e4c55957ca1def16c8df1a06e95989eb457bb7a033ee3837646"
+    },
+    {
+      "sourcePath": "core/components/SfCheckbox/SfCheckbox.css",
+      "localPath": "src/vendor/style-factory/core/components/SfCheckbox/SfCheckbox.css",
+      "role": "style",
+      "sha256": "3582b4d8be49dbf6f84eeacb86957c8d425fad1953e187ffeb2179b58bf134c8"
+    },
+    {
+      "sourcePath": "core/components/SfCheckbox/SfCheckbox.vue",
+      "localPath": "src/vendor/style-factory/core/components/SfCheckbox/SfCheckbox.vue",
+      "role": "component",
+      "sha256": "5ce605cfe3f0117ef3f4a24f2a5b512d07bd07290a5d303136904fc2b66a651a"
+    },
+    {
+      "sourcePath": "core/components/SfDateInput/meta.json",
+      "localPath": "src/vendor/style-factory/core/components/SfDateInput/meta.json",
+      "role": "meta",
+      "sha256": "f98710e12d554fc3821d4040a586c2e848dc1788b9212feee154e3d962fa6fbe"
+    },
+    {
+      "sourcePath": "core/components/SfDateInput/SfDateInput.css",
+      "localPath": "src/vendor/style-factory/core/components/SfDateInput/SfDateInput.css",
+      "role": "style",
+      "sha256": "e2b149f90bacc5cd46b06265563f9351de839de28e2b6b4d6fcfcba3e21bf0bd"
+    },
+    {
+      "sourcePath": "core/components/SfDateInput/SfDateInput.vue",
+      "localPath": "src/vendor/style-factory/core/components/SfDateInput/SfDateInput.vue",
+      "role": "component",
+      "sha256": "946a848786ce0ffca4cff62e8b480aab44cb8027fe15ae4c5f6f394afdb47eb9"
+    },
+    {
+      "sourcePath": "core/components/SfDialog/meta.json",
+      "localPath": "src/vendor/style-factory/core/components/SfDialog/meta.json",
+      "role": "meta",
+      "sha256": "2cd9caaaff2576839c4c35fd4840f9161f9451cfa8b1701ba4b3e2cb6d32a23e"
+    },
+    {
+      "sourcePath": "core/components/SfDialog/SfDialog.css",
+      "localPath": "src/vendor/style-factory/core/components/SfDialog/SfDialog.css",
+      "role": "style",
+      "sha256": "79c4275c339fe57884b3f6851e277d3b8c5da40b200378b7581c3b646209b17d"
+    },
+    {
+      "sourcePath": "core/components/SfDialog/SfDialog.vue",
+      "localPath": "src/vendor/style-factory/core/components/SfDialog/SfDialog.vue",
+      "role": "component",
+      "sha256": "257df9d726b85ef15957f6de20dae39fa1fbaed72040b46e4a66d8ac253bfb8e"
+    },
+    {
+      "sourcePath": "core/components/SfInput/meta.json",
+      "localPath": "src/vendor/style-factory/core/components/SfInput/meta.json",
+      "role": "meta",
+      "sha256": "9fd5b83784cb9732f88ee7b87058ae9b0b3caa4ebb171e6e9943dce7d6c7520a"
+    },
+    {
+      "sourcePath": "core/components/SfInput/SfInput.css",
+      "localPath": "src/vendor/style-factory/core/components/SfInput/SfInput.css",
+      "role": "style",
+      "sha256": "0117c6da76e5ee1d503b625752080928c6f2c4690f442529f96ff189d1265ca3"
+    },
+    {
+      "sourcePath": "core/components/SfInput/SfInput.vue",
+      "localPath": "src/vendor/style-factory/core/components/SfInput/SfInput.vue",
+      "role": "component",
+      "sha256": "c64d61f147eedeadab38a7c66906607b708adb1b17b334e39449f469f168aaeb"
+    },
+    {
+      "sourcePath": "core/components/SfPanel/meta.json",
+      "localPath": "src/vendor/style-factory/core/components/SfPanel/meta.json",
+      "role": "meta",
+      "sha256": "6d1f433b972f71d26328007d29fb575366975507347853d9f0f363da5d697dc7"
+    },
+    {
+      "sourcePath": "core/components/SfPanel/SfPanel.css",
+      "localPath": "src/vendor/style-factory/core/components/SfPanel/SfPanel.css",
+      "role": "style",
+      "sha256": "8220945a82fd8cc0721eea7824d64b89b2ca4227441902dc7b9ccd961f213d69"
+    },
+    {
+      "sourcePath": "core/components/SfPanel/SfPanel.vue",
+      "localPath": "src/vendor/style-factory/core/components/SfPanel/SfPanel.vue",
+      "role": "component",
+      "sha256": "97b89a7ccddda7c76e25a75221666cc2f84ec1c219c16bf8b784ea1d28894c82"
+    },
+    {
+      "sourcePath": "core/components/SfProgress/meta.json",
+      "localPath": "src/vendor/style-factory/core/components/SfProgress/meta.json",
+      "role": "meta",
+      "sha256": "3d4584d5fae394419ce9276f7fbcbce7db3fa63ec962492a0f400fc47c62bd27"
+    },
+    {
+      "sourcePath": "core/components/SfProgress/SfProgress.css",
+      "localPath": "src/vendor/style-factory/core/components/SfProgress/SfProgress.css",
+      "role": "style",
+      "sha256": "5f83a9aaaba16aed4da3b0a4e90880f8a7d9f7991502dad3c40936fbdf1c059b"
+    },
+    {
+      "sourcePath": "core/components/SfProgress/SfProgress.vue",
+      "localPath": "src/vendor/style-factory/core/components/SfProgress/SfProgress.vue",
+      "role": "component",
+      "sha256": "f450b0b3fc7268f54896ed8ba45bacee71e54278bf048b6a219b35679c0b0028"
+    },
+    {
+      "sourcePath": "core/components/SfSelect/meta.json",
+      "localPath": "src/vendor/style-factory/core/components/SfSelect/meta.json",
+      "role": "meta",
+      "sha256": "fc9b74a24f1ebe8ac2f51c452d63b270103dc698e5f5de3e19dc47524b9aa011"
+    },
+    {
+      "sourcePath": "core/components/SfSelect/SfSelect.css",
+      "localPath": "src/vendor/style-factory/core/components/SfSelect/SfSelect.css",
+      "role": "style",
+      "sha256": "9dd97cd9c4f745895f631a36ae7ec0141c2a59a40e99ab9921e75c1861fcf626"
+    },
+    {
+      "sourcePath": "core/components/SfSelect/SfSelect.vue",
+      "localPath": "src/vendor/style-factory/core/components/SfSelect/SfSelect.vue",
+      "role": "component",
+      "sha256": "9b3acc5d7111514b05a9328865f75f5564b42ea35d5918ec20133e6d77344ffb"
+    },
+    {
+      "sourcePath": "core/components/SfTabs/meta.json",
+      "localPath": "src/vendor/style-factory/core/components/SfTabs/meta.json",
+      "role": "meta",
+      "sha256": "4ba1b32bed724ac8a3abb31c50021f0ae729455bd30037c1fa3f326bb03e40b2"
+    },
+    {
+      "sourcePath": "core/components/SfTabs/SfTabs.css",
+      "localPath": "src/vendor/style-factory/core/components/SfTabs/SfTabs.css",
+      "role": "style",
+      "sha256": "96b80b13f8526f3dc94d9d2ea939d55d629bc30f64962c7d1161ee9fb831b0ac"
+    },
+    {
+      "sourcePath": "core/components/SfTabs/SfTabs.vue",
+      "localPath": "src/vendor/style-factory/core/components/SfTabs/SfTabs.vue",
+      "role": "component",
+      "sha256": "edb01c9e2092076b1c93216812d347e6354b33dee2c3a03904ebadee1e508a73"
+    },
+    {
+      "sourcePath": "core/styles/primitives.css",
+      "localPath": "src/vendor/style-factory/core/styles/primitives.css",
+      "role": "core-style",
+      "sha256": "2bb07ae6df64bc237e1ccb0e2c6ffeda95bd60bd5f2bbdd3daa7e8fb2dfa24e7"
+    },
+    {
+      "sourcePath": "core/styles/reset.css",
+      "localPath": "src/vendor/style-factory/core/styles/reset.css",
+      "role": "core-style",
+      "sha256": "eb0510cd5d64249c731e337e2f1b7324218a793e3ceae50f813d97db31bb51dc"
+    },
+    {
+      "sourcePath": "styles/pixel-art/assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "localPath": "src/vendor/style-factory/styles/pixel-art/assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "role": "asset",
+      "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce"
+    },
+    {
+      "sourcePath": "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+      "localPath": "src/vendor/style-factory/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+      "role": "license",
+      "sha256": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    {
+      "sourcePath": "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+      "localPath": "src/vendor/style-factory/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+      "role": "license",
+      "sha256": "2b6e5938e5cffa0b9e183bd05f8c363e174e7ebed1a0556e2855fd1707fa2188"
+    },
+    {
+      "sourcePath": "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt",
+      "localPath": "src/vendor/style-factory/styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt",
+      "role": "license",
+      "sha256": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    {
+      "sourcePath": "styles/pixel-art/assets/fonts/fusion-pixel/OFL.txt",
+      "localPath": "src/vendor/style-factory/styles/pixel-art/assets/fonts/fusion-pixel/OFL.txt",
+      "role": "license",
+      "sha256": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    {
+      "sourcePath": "styles/pixel-art/fonts.css",
+      "localPath": "src/vendor/style-factory/styles/pixel-art/fonts.css",
+      "role": "fonts",
+      "sha256": "d7873bc96637de148eb1ce03fdb588a51d0e6c115f83669ab64e38aec66ce6df"
+    },
+    {
+      "sourcePath": "styles/pixel-art/v2/skin.css",
+      "localPath": "src/vendor/style-factory/styles/pixel-art/v2/skin.css",
+      "role": "skin",
+      "sha256": "a6ad225a8e7f8a82d5e924e60f0ba5b44a0c3e78e0fecd31a7e7aad863c52a0e"
+    },
+    {
+      "sourcePath": "styles/pixel-art/v2/tokens.css",
+      "localPath": "src/vendor/style-factory/styles/pixel-art/v2/tokens.css",
+      "role": "tokens",
+      "sha256": "ce6d0445f570211889fb4c13898d49833a8a850e462bab13afea2e841a411c9e"
+    }
+  ],
+  "generatedFiles": [
+    {
+      "localPath": "src/vendor/style-factory/index.ts",
+      "sha256": "d31c334616de43f9f1240d0e3e102708b477ad624c2c3b330864c5881b424ae1"
+    },
+    {
+      "localPath": "src/vendor/style-factory/style.css",
+      "sha256": "93a826af104543b6312ed94f1f39f35e18f7a4bb4992f46bbf5ead8dd61e16bc"
+    },
+    {
+      "localPath": "src/vendor/style-factory/THIRD_PARTY_NOTICES.txt",
+      "sha256": "125bbb7984ed073343de60cdc9e1548ff86f757852e307ced691098c78918136"
+    }
+  ],
+  "noticesFile": "src/vendor/style-factory/THIRD_PARTY_NOTICES.txt"
+}

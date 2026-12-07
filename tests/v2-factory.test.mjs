@@ -34,7 +34,9 @@ function createTempFactorySandbox() {
     'styles/night-handheld/USAGE.md',
     'styles/night-handheld/fonts.css',
     'styles/night-handheld/assets-manifest.json',
-    'styles/soft-aura/v2'
+    'styles/soft-aura/v2',
+    'reports/2026-12-07-V2-STAGE3-MIGRATION.md',
+    'reports/v2-factory-audit.json'
   ]) {
     cpSync(join(REPO_ROOT, rel), join(dir, rel), { recursive: true })
   }
@@ -155,17 +157,23 @@ test('build-registry verifies real V2 registry, SHA-256 hashes, 3 styles, NightH
   assert.equal(reg.schemaVersion, 2)
   assert.equal(reg.styles.length, 3)
   for (const style of reg.styles) {
-    assert.notEqual(style.status, 'Verified')
     assert.notEqual(style.status, 'Stable')
     assert.equal(style.productionReady, false)
   }
+  const pixelArt = reg.styles.find(s => s.id === 'pixel-art')
+  assert.ok(pixelArt)
+  assert.equal(pixelArt.status, 'Verified')
   const handheld = reg.styles.find(s => s.id === 'night-handheld')
   assert.ok(handheld)
-  assert.ok(handheld.extensions.some(e => e.id === 'NightHandheldFrame' && e.status === 'Implemented'))
-  assert.ok(handheld.extensions.some(e => e.id === 'NightMilestone' && e.status === 'Implemented'))
+  assert.equal(handheld.status, 'Verified')
+  assert.ok(handheld.extensions.some(e => e.id === 'NightHandheldFrame' && e.status === 'Verified'))
+  assert.ok(handheld.extensions.some(e => e.id === 'NightMilestone' && e.status === 'Verified'))
   assert.equal(reg.core.components.length, 9)
   assert.equal(reg.core.blocks.length, 1)
   assert.equal(reg.core.blocks[0].id, 'SfTimerDisplay')
+  for (const item of [...reg.core.components, ...reg.core.blocks]) {
+    assert.equal(item.status, 'Verified', `${item.id} should be Verified after Stage 3 human visual acceptance`)
+  }
 
   const softAura = reg.styles.find(s => s.id === 'soft-aura')
   assert.ok(softAura)
@@ -501,7 +509,7 @@ test('sync-consumer real Stage 2 molds (SfButton/SfPanel/SfDialog) full Monorepo
     const lockDoc = JSON.parse(readFileSync(webLock, 'utf8'))
     assert.equal(lockDoc.schemaVersion, 2)
     assert.equal(lockDoc.style.id, 'pixel-art')
-    assert.equal(lockDoc.style.status, 'Implemented')
+    assert.equal(lockDoc.style.status, 'Verified')
     assert.equal(lockDoc.style.businessTheme, 'tomato')
     assert.ok(/^[a-f0-9]{64}$/.test(lockDoc.source.registrySha256))
     assert.deepEqual(lockDoc.components.map(c => c.id), ['SfButton', 'SfDialog'])
@@ -591,7 +599,7 @@ test('sync-consumer real Stage 2 molds (SfButton/SfPanel/SfDialog) full Monorepo
     assert.equal(initNight.status, 0, initNight.stderr)
     const nightLockDoc = JSON.parse(readFileSync(handheldLock, 'utf8'))
     assert.equal(nightLockDoc.style.id, 'night-handheld')
-    assert.equal(nightLockDoc.style.status, 'Implemented')
+    assert.equal(nightLockDoc.style.status, 'Verified')
     assert.ok(nightLockDoc.files.some(f => f.sourcePath === 'styles/night-handheld/v2/skin.css'))
     assert.ok(nightLockDoc.files.some(f => f.sourcePath === 'styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.vue'))
     assert.deepEqual(nightLockDoc.components.map(c => c.id), ['SfButton', 'SfDialog', 'SfPanel'])
@@ -810,7 +818,7 @@ test('skills/style-consumer/scripts/inspect-style.mjs supports V2 registry (sche
   const pixel = inspectStyle(REPO_ROOT, 'pixel-art', { registry: 'v2/registry.json' })
   assert.equal(pixel.schemaVersion, 2)
   assert.equal(pixel.style.id, 'pixel-art')
-  assert.equal(pixel.style.status, 'Implemented')
+  assert.equal(pixel.style.status, 'Verified')
   assert.equal(pixel.style.productionReady, false)
   assert.deepEqual(pixel.style.businessThemes, ['tomato'])
   assert.ok(pixel.runtimeContract.vue)

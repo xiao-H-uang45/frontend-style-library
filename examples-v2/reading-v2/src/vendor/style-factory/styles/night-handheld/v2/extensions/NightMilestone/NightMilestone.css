@@ -1,0 +1,46 @@
+/* Frontend Style Factory V2 Extension: NightMilestone
+ * Pure presentational handheld milestone strip for night-handheld; 100% tokenized with --sf-* / --sf-shell-*.
+ */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-milestone"][data-sf-part="root"] {
+  display: flex;
+  align-items: center;
+  gap: var(--sf-shell-space-2);
+  padding: var(--sf-shell-space-1) var(--sf-shell-space-2);
+  border: var(--sf-border-width-subtle) solid var(--sf-color-border);
+  border-inline-start: var(--sf-shell-milestone-edge) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-panel);
+  background: var(--sf-shell-milestone-bg);
+  color: var(--sf-color-text);
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-shell-text);
+  line-height: var(--sf-line-height-body);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-milestone"] > [data-sf-part="icon"] {
+  flex-shrink: 0;
+  color: var(--sf-shell-milestone-icon);
+  font-size: var(--sf-font-size-title);
+  line-height: var(--sf-line-height-tight);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-milestone"] > [data-sf-part="content"] {
+  display: grid;
+  gap: var(--sf-space-unit);
+  min-width: 0;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-milestone"] [data-sf-part="title"] {
+  font-size: var(--sf-font-size-sm);
+  font-weight: var(--sf-font-weight-strong);
+  line-height: var(--sf-line-height-tight);
+  color: var(--sf-color-text);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="night-milestone"] [data-sf-part="description"] {
+  margin: 0;
+  font-size: var(--sf-shell-small);
+  line-height: var(--sf-line-height-body);
+  color: var(--sf-color-text-muted);
+}

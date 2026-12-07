@@ -1,0 +1,96 @@
+/* Core skeleton styles for SfButton (skin-agnostic, L1 + L2 fallback only). */
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-part="root"]) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sf-space-2);
+  min-height: var(--sf-control-height-md);
+  padding: var(--sf-space-2) var(--sf-space-5);
+  border: var(--sf-border-width) solid var(--sf-comp-button-border, var(--sf-color-accent));
+  border-radius: var(--sf-radius-control);
+  background: var(--sf-comp-button-bg, var(--sf-color-accent));
+  color: var(--sf-comp-button-text, var(--sf-color-text-on-accent));
+  box-shadow: var(--sf-shadow-control);
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-font-size-sm);
+  font-weight: var(--sf-font-weight-strong);
+  line-height: var(--sf-line-height-tight);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--sf-motion-fast) var(--sf-motion-easing),
+    background-color var(--sf-motion-fast) var(--sf-motion-easing),
+    border-color var(--sf-motion-fast) var(--sf-motion-easing);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-part="root"]:not(:disabled):hover) {
+  background: var(--sf-comp-button-bg-hover, var(--sf-color-accent-hover));
+  border-color: var(--sf-comp-button-bg-hover, var(--sf-color-accent-hover));
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-part="root"]:focus-visible) {
+  outline: var(--sf-focus-ring);
+  outline-offset: var(--sf-focus-ring-offset);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-part="root"]:disabled) {
+  opacity: var(--sf-opacity-disabled);
+  cursor: not-allowed;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-size="small"]) {
+  min-height: var(--sf-control-height-sm);
+  padding: var(--sf-space-1) var(--sf-space-3);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-size="large"]) {
+  min-height: var(--sf-control-height-lg);
+  padding: var(--sf-space-3) var(--sf-space-8);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-variant="secondary"]) {
+  background: var(--sf-color-surface-muted);
+  border-color: var(--sf-color-border);
+  color: var(--sf-color-text);
+  box-shadow: none;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-variant="secondary"]:not(:disabled):hover) {
+  background: var(--sf-color-surface);
+  border-color: var(--sf-color-border);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-variant="quiet"]) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sf-color-text);
+  box-shadow: none;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-variant="quiet"]:not(:disabled):hover) {
+  background: var(--sf-color-surface-muted);
+  border-color: transparent;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-variant="danger"]) {
+  background: var(--sf-color-error);
+  border-color: var(--sf-color-error);
+  color: var(--sf-color-text-on-accent);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"][data-sf-variant="danger"]:not(:disabled):hover) {
+  background: var(--sf-color-error-hover);
+  border-color: var(--sf-color-error-hover);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"] [data-sf-part="busy"]) {
+  font-family: var(--sf-font-display);
+  line-height: var(--sf-line-height-tight);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="button"] [data-sf-part="label"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-1);
+}

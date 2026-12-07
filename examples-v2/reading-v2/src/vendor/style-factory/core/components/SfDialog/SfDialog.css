@@ -1,0 +1,93 @@
+/* Core skeleton styles for SfDialog (Reka UI wrapper, skin-agnostic L1 + L2 fallback only). */
+:where(.sf-theme, [data-sf-portal-theme])[data-sf-component="dialog"][data-sf-part="root"],
+:where([data-sf-component="dialog"][data-sf-part="root"]) {
+  background: transparent;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"][data-sf-part="overlay"]) {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sf-z-modal);
+  background: var(--sf-comp-dialog-overlay, var(--sf-color-overlay));
+  transition: opacity var(--sf-motion-standard) var(--sf-motion-easing);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"][data-sf-part="content"]) {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--sf-z-modal);
+  width: min(calc(100vw - var(--sf-space-8)), calc(var(--sf-control-height-md) * 12));
+  max-height: calc(100vh - var(--sf-space-8));
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: var(--sf-space-6);
+  border: var(--sf-border-width) solid var(--sf-comp-dialog-border, var(--sf-color-border));
+  border-radius: var(--sf-comp-dialog-radius, var(--sf-radius-panel));
+  background: var(--sf-comp-dialog-bg, var(--sf-color-surface-elevated));
+  color: var(--sf-color-text);
+  box-shadow: var(--sf-comp-dialog-shadow, var(--sf-shadow-elevated));
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-font-size-body);
+  line-height: var(--sf-line-height-body);
+  transition:
+    opacity var(--sf-motion-standard) var(--sf-motion-easing),
+    transform var(--sf-motion-standard) var(--sf-motion-easing);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"][data-sf-part="content"]:focus-visible) {
+  outline: var(--sf-focus-ring);
+  outline-offset: var(--sf-focus-ring-offset);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"] [data-sf-part="header"]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sf-space-4);
+  margin-bottom: var(--sf-space-3);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"] [data-sf-part="title"]) {
+  margin: 0;
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-font-size-title);
+  font-weight: var(--sf-font-weight-strong);
+  line-height: var(--sf-line-height-tight);
+  color: var(--sf-color-text);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"] [data-sf-part="close"]) {
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"] [data-sf-part="close"] [data-sf-component="button"]) {
+  min-width: var(--sf-control-height-md);
+  min-height: var(--sf-control-height-md);
+  padding: var(--sf-space-1) var(--sf-space-2);
+  font-size: var(--sf-font-size-title);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"] [data-sf-part="description"]) {
+  margin: 0;
+  margin-bottom: var(--sf-space-3);
+  color: var(--sf-color-text-muted);
+  font-size: var(--sf-font-size-sm);
+  line-height: var(--sf-line-height-body);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"] [data-sf-part="body"]) {
+  padding: var(--sf-space-3) 0;
+  font-size: var(--sf-font-size-body);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="dialog"] [data-sf-part="footer"]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sf-space-3);
+  padding-top: var(--sf-space-4);
+  border-top: var(--sf-border-width-subtle) solid var(--sf-color-border-subtle);
+}

@@ -5,14 +5,27 @@
   "layer": "blocks",
   "engine": "native",
   "version": "2.0.0-draft.1",
-  "status": "Implemented",
+  "status": "Verified",
   "description": "纯展示倒计时组合块，内部复用 SfButton，仅负责格式化显示与派发 start/pause/reset 动作，绝不内置时钟、存储或业务奖励。",
   "anatomy": {
     "component": "timer-display",
-    "parts": ["root", "label", "digits", "caption", "actions"],
-    "states": ["running", "paused", "completed", "disabled"]
+    "parts": [
+      "root",
+      "label",
+      "digits",
+      "caption",
+      "actions"
+    ],
+    "states": [
+      "running",
+      "paused",
+      "completed",
+      "disabled"
+    ]
   },
-  "internalDeps": ["SfButton"],
+  "internalDeps": [
+    "SfButton"
+  ],
   "npmDeps": {},
   "files": [
     "SfTimerDisplay.vue",
@@ -21,9 +34,37 @@
     "meta.json"
   ],
   "evidence": {
-    "source": { "status": "passed", "reference": "core/blocks/SfTimerDisplay/SfTimerDisplay.vue" },
-    "api": { "status": "passed", "reference": "core/blocks/SfTimerDisplay/SfTimerDisplay.spec.ts" },
-    "independentPreview": { "status": "passed", "reference": "workbench/panels/StyleStage.vue" },
-    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+    "source": {
+      "status": "passed",
+      "reference": "core/blocks/SfTimerDisplay/SfTimerDisplay.vue"
+    },
+    "api": {
+      "status": "passed",
+      "reference": "core/blocks/SfTimerDisplay/SfTimerDisplay.spec.ts"
+    },
+    "independentPreview": {
+      "status": "passed",
+      "reference": "workbench/panels/StyleStage.vue"
+    },
+    "licenseAudit": {
+      "status": "passed",
+      "reference": "THIRD_PARTY_NOTICES.md"
+    },
+    "interactionTests": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+    },
+    "tokenAudit": {
+      "status": "passed",
+      "reference": "reports/v2-factory-audit.json"
+    },
+    "visualAudit": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+    },
+    "humanAcceptance": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    }
   }
 }

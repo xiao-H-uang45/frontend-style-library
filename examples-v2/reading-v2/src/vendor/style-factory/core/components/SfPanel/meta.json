@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "id": "SfPanel",
+  "name": "Panel",
+  "layer": "components",
+  "engine": "native",
+  "version": "2.0.0-draft.1",
+  "status": "Verified",
+  "description": "原生 HTML 内容面板容器模具，提供标题、操作栏、正文、页脚插槽与无障碍标题语义关联。",
+  "anatomy": {
+    "component": "panel",
+    "parts": [
+      "root",
+      "header",
+      "title",
+      "actions",
+      "body",
+      "footer"
+    ],
+    "states": []
+  },
+  "internalDeps": [],
+  "npmDeps": {},
+  "files": [
+    "SfPanel.vue",
+    "SfPanel.css",
+    "SfPanel.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": {
+      "status": "passed",
+      "reference": "core/components/SfPanel/SfPanel.vue"
+    },
+    "api": {
+      "status": "passed",
+      "reference": "core/components/SfPanel/SfPanel.spec.ts"
+    },
+    "independentPreview": {
+      "status": "passed",
+      "reference": "workbench/App.vue"
+    },
+    "licenseAudit": {
+      "status": "passed",
+      "reference": "THIRD_PARTY_NOTICES.md"
+    },
+    "interactionTests": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+    },
+    "tokenAudit": {
+      "status": "passed",
+      "reference": "reports/v2-factory-audit.json"
+    },
+    "visualAudit": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+    },
+    "humanAcceptance": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    }
+  }
+}

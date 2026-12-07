@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "business": {
+    "id": "pomodoro-v2",
+    "name": "番茄专注计时与复盘应用（V2 端到端实证 · 业务 A）",
+    "domain": "time-focus-and-review",
+    "createdAt": "2026-12-07"
+  },
+  "requirements": [
+    "应用层驱动番茄倒计时（支持标准 25 分钟与 5 秒演示快捷切换、开始/暂停/重置、完成后自动计入当日记录并持久化至 localStorage）",
+    "展示今日专注目标完成进度条（锁定青绿进度色，不受 tomato 业务强调色污染）",
+    "提供标签页切换：当前专注 / 复盘筛选 / 专注说明（含 1 个禁用标签验证键盘跳过）",
+    "复盘筛选面板支持起止日期范围筛选与专注类型筛选，展示符合条件的番茄记录与汇总统计",
+    "通过模态弹窗配置计时设置（专注任务名、专注时长、完成后自动进入休息），支持保存、取消、遮罩与 Escape 焦点归位",
+    "桌面 1280px 与移动 390px 窄屏零横向溢出，支持离线零外链单文件导出"
+  ],
+  "criticalInteractions": [
+    { "id": "pomo-switch-5s", "description": "切换至 5 秒演示样例并更新倒计时读数为 00:05" },
+    { "id": "pomo-timer-start-pause-reset", "description": "启动、暂停、重置计时器，及 5 秒倒计时归零自动写入当日番茄记录与刷新进度" },
+    { "id": "pomo-dialog-settings-save", "description": "打开计时设置弹窗，修改任务名、时长与自动休息勾选并保存生效" },
+    { "id": "pomo-dialog-escape-focus", "description": "通过 Escape 关闭弹窗并将焦点精确归还触发按钮" },
+    { "id": "pomo-tabs-keyboard-skip", "description": "使用键盘 ArrowRight/ArrowLeft/Home/End 切换标签并跳过禁用项" },
+    { "id": "pomo-review-date-category-filter", "description": "在复盘面板使用起止日期与类型筛选历史番茄记录" },
+    { "id": "pomo-protected-semantic-colors", "description": "在 tomato 强调色下验证倒计时锁定 #4c657b 且进度锁定 #577f78" },
+    { "id": "pomo-mobile-390-no-overflow", "description": "在 390px 窄屏下无横向溢出且主要控件可触达" }
+  ],
+  "style": {
+    "id": "pixel-art",
+    "variant": "meadow",
+    "businessTheme": "tomato",
+    "version": "2.0.0-draft.2",
+    "registry": "v2/registry.json",
+    "status": "Verified",
+    "acceptanceScope": "Stage 3 离线检阅台人工视觉验收通过（SHA-256 452bd7ab...），当前处于 Verified 待 V2 正式发行复核"
+  },
+  "componentNeeds": [
+    { "need": "主/次/弱化动作按钮", "componentId": "SfButton", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "由 sync-consumer 经 SfDialog / SfTimerDisplay 自动展开，承载页头、快捷样例、筛选重置与弹窗动作" },
+    { "need": "卡片与区块容器", "componentId": "SfPanel", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "承载主计时区、今日收获统计与复盘记录卡片" },
+    { "need": "任务名文本输入", "componentId": "SfInput", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "计时设置弹窗中输入当前专注任务名称及空值错误提示" },
+    { "need": "起止日期筛选", "componentId": "SfDateInput", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "复盘筛选面板按起始与结束日期过滤番茄记录" },
+    { "need": "专注类型与时长下拉选择", "componentId": "SfSelect", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "计时设置弹窗选择专注时长，复盘面板按专注类型筛选" },
+    { "need": "自动进入休息开关", "componentId": "SfCheckbox", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "计时设置弹窗内勾选完成后是否自动切入短休息" },
+    { "need": "今日专注目标完成进度", "componentId": "SfProgress", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "可视化今日已完成番茄数相对目标数的比例，锁定青绿进度色" },
+    { "need": "多视图标签切换", "componentId": "SfTabs", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "切换当前专注、复盘筛选与专注说明，含 1 个禁用标签验证无障碍跳过" },
+    { "need": "计时设置模态框", "componentId": "SfDialog", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "承载设置表单、Reka UI 焦点陷阱、Portal 主题穿透与 Escape 焦点恢复" },
+    { "need": "专注倒计时展示块", "componentId": "SfTimerDisplay", "componentVersion": "2.0.0-draft.1", "layer": "blocks", "reason": "纯展示 MM:SS 与启停重置事件派发，消费锁定蓝灰倒计时色与 FusionPixel 像素数字" }
+  ],
+  "applicableExistingKinds": [
+    "SfButton",
+    "SfPanel",
+    "SfInput",
+    "SfDateInput",
+    "SfSelect",
+    "SfCheckbox",
+    "SfProgress",
+    "SfTabs",
+    "SfDialog",
+    "SfTimerDisplay"
+  ],
+  "businessOnly": [
+    { "name": "pomodoroTimerDriver", "location": "examples-v2/pomodoro-v2/src/logic.ts + App.vue", "reason": "应用层 setInterval 时钟驱动、阶段切换（专注/短休）与倒计时完成记账属于业务逻辑" },
+    { "name": "pomodoroStorageAndFilter", "location": "examples-v2/pomodoro-v2/src/logic.ts", "reason": "localStorage 持久化、默认样例记录与日期/分类过滤逻辑属于业务数据层" },
+    { "name": "pixelMeadowHeaderBanner", "location": "examples-v2/pomodoro-v2/src/App.vue", "reason": "基于 --sf-art-* 令牌绘制的轻量番茄田园状态带，属当前业务专属品牌装饰" }
+  ],
+  "missingCapabilities": []
+}

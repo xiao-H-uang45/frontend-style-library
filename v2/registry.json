@@ -34,7 +34,7 @@
         "layer": "components",
         "engine": "native",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "button",
           "parts": [
@@ -64,7 +64,7 @@
           {
             "path": "core/components/SfButton/meta.json",
             "role": "meta",
-            "sha256": "4f9f8eccac47058151c7685dd9ad5fb8d0bd6054803c9287674a91dbf87bf7b6"
+            "sha256": "cd5cac968c5cf3680e9c3eb288650513232f740d51e37d46d76cfa881267b27b"
           }
         ],
         "evidence": {
@@ -83,6 +83,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       },
@@ -92,7 +108,7 @@
         "layer": "components",
         "engine": "native",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "checkbox",
           "parts": [
@@ -123,7 +139,7 @@
           {
             "path": "core/components/SfCheckbox/meta.json",
             "role": "meta",
-            "sha256": "cc182bba4c7b294ce9521a2d91e6461f8e4cb51419fc895d7217418cb9e5bbc1"
+            "sha256": "718eb10bd07a8e4c55957ca1def16c8df1a06e95989eb457bb7a033ee3837646"
           }
         ],
         "evidence": {
@@ -142,6 +158,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       },
@@ -151,7 +183,7 @@
         "layer": "components",
         "engine": "native",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "date-input",
           "parts": [
@@ -183,7 +215,7 @@
           {
             "path": "core/components/SfDateInput/meta.json",
             "role": "meta",
-            "sha256": "face69f7f2bf64395ff91969e004288702242e27da22a712a449cead47be5ae9"
+            "sha256": "f98710e12d554fc3821d4040a586c2e848dc1788b9212feee154e3d962fa6fbe"
           }
         ],
         "evidence": {
@@ -202,6 +234,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       },
@@ -211,7 +259,7 @@
         "layer": "components",
         "engine": "reka-ui",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "dialog",
           "parts": [
@@ -250,7 +298,7 @@
           {
             "path": "core/components/SfDialog/meta.json",
             "role": "meta",
-            "sha256": "28109495b90ae31e795657f100d4b1935232055702fcf9f25beca444aeed7b52"
+            "sha256": "2cd9caaaff2576839c4c35fd4840f9161f9451cfa8b1701ba4b3e2cb6d32a23e"
           }
         ],
         "evidence": {
@@ -269,6 +317,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       },
@@ -278,7 +342,7 @@
         "layer": "components",
         "engine": "native",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "input",
           "parts": [
@@ -310,7 +374,7 @@
           {
             "path": "core/components/SfInput/meta.json",
             "role": "meta",
-            "sha256": "69c6ac35af4cfd920a8da2e8748f3b687e48e98cfa51709780fa8f7293fff0d3"
+            "sha256": "9fd5b83784cb9732f88ee7b87058ae9b0b3caa4ebb171e6e9943dce7d6c7520a"
           }
         ],
         "evidence": {
@@ -329,6 +393,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       },
@@ -338,7 +418,7 @@
         "layer": "components",
         "engine": "native",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "panel",
           "parts": [
@@ -367,7 +447,7 @@
           {
             "path": "core/components/SfPanel/meta.json",
             "role": "meta",
-            "sha256": "030fa814d98410652cf511796be1c5b1888738aca539694611106dd00efdae3d"
+            "sha256": "6d1f433b972f71d26328007d29fb575366975507347853d9f0f363da5d697dc7"
           }
         ],
         "evidence": {
@@ -386,6 +466,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       },
@@ -395,7 +491,7 @@
         "layer": "components",
         "engine": "native",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "progress",
           "parts": [
@@ -428,7 +524,7 @@
           {
             "path": "core/components/SfProgress/meta.json",
             "role": "meta",
-            "sha256": "0fe2ca682a54bbc34aa8131546d7b087eea6af62c808d7d403bd96a37cbeb732"
+            "sha256": "3d4584d5fae394419ce9276f7fbcbce7db3fa63ec962492a0f400fc47c62bd27"
           }
         ],
         "evidence": {
@@ -447,6 +543,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       },
@@ -456,7 +568,7 @@
         "layer": "components",
         "engine": "native",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "select",
           "parts": [
@@ -490,7 +602,7 @@
           {
             "path": "core/components/SfSelect/meta.json",
             "role": "meta",
-            "sha256": "1ac904e64c5730f3af67d22af2159de266597ce9c34b3089af6c01c488f12e2c"
+            "sha256": "fc9b74a24f1ebe8ac2f51c452d63b270103dc698e5f5de3e19dc47524b9aa011"
           }
         ],
         "evidence": {
@@ -509,6 +621,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       },
@@ -518,7 +646,7 @@
         "layer": "components",
         "engine": "reka-ui",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "tabs",
           "parts": [
@@ -551,7 +679,7 @@
           {
             "path": "core/components/SfTabs/meta.json",
             "role": "meta",
-            "sha256": "84842c0417b0bf1e221db10d39aee2fcb2a49919b85b66824735dc0385181991"
+            "sha256": "4ba1b32bed724ac8a3abb31c50021f0ae729455bd30037c1fa3f326bb03e40b2"
           }
         ],
         "evidence": {
@@ -570,6 +698,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       }
@@ -581,7 +725,7 @@
         "layer": "blocks",
         "engine": "native",
         "version": "2.0.0-draft.1",
-        "status": "Implemented",
+        "status": "Verified",
         "anatomy": {
           "component": "timer-display",
           "parts": [
@@ -616,7 +760,7 @@
           {
             "path": "core/blocks/SfTimerDisplay/meta.json",
             "role": "meta",
-            "sha256": "e65c8b0fcdbf9690105bbb621e8a26b32d4b77cf469a0afd2653d5ec36f41e6d"
+            "sha256": "575f3198b755998910ef4249c4c3daae66c70356498cec62b531110e71a2ae56"
           }
         ],
         "evidence": {
@@ -635,6 +779,22 @@
           "licenseAudit": {
             "status": "passed",
             "reference": "THIRD_PARTY_NOTICES.md"
+          },
+          "interactionTests": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+          },
+          "tokenAudit": {
+            "status": "passed",
+            "reference": "reports/v2-factory-audit.json"
+          },
+          "visualAudit": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+          },
+          "humanAcceptance": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
           }
         }
       }
@@ -647,7 +807,7 @@
       "themeClass": "sf-theme sf-theme-night-handheld",
       "legacyThemeClass": "sf-theme-night-handheld",
       "version": "2.0.0-draft.3",
-      "status": "Implemented",
+      "status": "Verified",
       "directionConfirmed": true,
       "productionReady": false,
       "businessThemes": [],
@@ -678,7 +838,7 @@
           "layer": "extensions",
           "engine": "native",
           "version": "2.0.0-draft.1",
-          "status": "Implemented",
+          "status": "Verified",
           "anatomy": {
             "component": "night-handheld-frame",
             "parts": [
@@ -711,7 +871,7 @@
             {
               "path": "styles/night-handheld/v2/extensions/NightHandheldFrame/meta.json",
               "role": "meta",
-              "sha256": "a9e98ee25022231b4731f257b7057abc6119c3f00c86a4ff997e2c9b31ed2d06"
+              "sha256": "13431ab8059c532b65e0a6c63fdd0c4d75f806dd999f1fcc1235e16da3d1d04f"
             }
           ],
           "evidence": {
@@ -730,6 +890,22 @@
             "licenseAudit": {
               "status": "passed",
               "reference": "THIRD_PARTY_NOTICES.md"
+            },
+            "interactionTests": {
+              "status": "passed",
+              "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+            },
+            "tokenAudit": {
+              "status": "passed",
+              "reference": "reports/v2-factory-audit.json"
+            },
+            "visualAudit": {
+              "status": "passed",
+              "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+            },
+            "humanAcceptance": {
+              "status": "passed",
+              "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
             }
           }
         },
@@ -739,7 +915,7 @@
           "layer": "extensions",
           "engine": "native",
           "version": "2.0.0-draft.1",
-          "status": "Implemented",
+          "status": "Verified",
           "anatomy": {
             "component": "night-milestone",
             "parts": [
@@ -769,7 +945,7 @@
             {
               "path": "styles/night-handheld/v2/extensions/NightMilestone/meta.json",
               "role": "meta",
-              "sha256": "a95e67f451c3283e708ad887b48b72ec0f9952c72c54a4da9ad4dcd8bf383adb"
+              "sha256": "4e0ebd2cb301588b70fcf1fcbd90a9db251999c7910ca70b1820e9c61902aa22"
             }
           ],
           "evidence": {
@@ -788,6 +964,22 @@
             "licenseAudit": {
               "status": "passed",
               "reference": "THIRD_PARTY_NOTICES.md"
+            },
+            "interactionTests": {
+              "status": "passed",
+              "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+            },
+            "tokenAudit": {
+              "status": "passed",
+              "reference": "reports/v2-factory-audit.json"
+            },
+            "visualAudit": {
+              "status": "passed",
+              "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+            },
+            "humanAcceptance": {
+              "status": "passed",
+              "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
             }
           }
         }
@@ -800,9 +992,18 @@
           "quote": "验收通过，继续进入 Stage 3 全量迁移既有组件",
           "artifactSha256": "da3fa4ebf0d3af598de52a1bf05862c211d1ff6afd75f0a67c36d8c62fac41ec"
         },
-        "v2Stage3Note": "Stage 3 Implemented hardware skin covering all 10 core molds plus NightHandheldFrame and NightMilestone extensions; pending full-catalog offline workbench human visual acceptance before Verified/Stable."
+        "v2Stage3Acceptance": {
+          "date": "2026-12-07",
+          "quote": "验收通过，马上补跑两类真实业务端到端复用实证并准备 V2 正式发行复核",
+          "artifact": "dist-v2/workbench-standalone.html",
+          "artifactSha256": "452bd7ab4df5b0dc20680b9b8097194592f316d3d31d84cf2c0031ec9d2505b1",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        }
       },
-      "validation": {}
+      "validation": {
+        "stage3Report": "reports/2026-12-07-V2-STAGE3-MIGRATION.md",
+        "factoryAudit": "reports/v2-factory-audit.json"
+      }
     },
     {
       "id": "pixel-art",
@@ -811,7 +1012,7 @@
       "themeClass": "sf-theme sf-theme-pixel-art",
       "legacyThemeClass": "sf-theme-meadow",
       "version": "2.0.0-draft.2",
-      "status": "Implemented",
+      "status": "Verified",
       "directionConfirmed": true,
       "productionReady": false,
       "businessThemes": [
@@ -862,9 +1063,18 @@
           "quote": "验收通过，继续进入 Stage 3 全量迁移既有组件",
           "artifactSha256": "da3fa4ebf0d3af598de52a1bf05862c211d1ff6afd75f0a67c36d8c62fac41ec"
         },
-        "v2Stage3Note": "Stage 3 Implemented skin covering all 10 core molds (9 components + 1 block); pending full-catalog offline workbench human visual acceptance before Verified/Stable."
+        "v2Stage3Acceptance": {
+          "date": "2026-12-07",
+          "quote": "验收通过，马上补跑两类真实业务端到端复用实证并准备 V2 正式发行复核",
+          "artifact": "dist-v2/workbench-standalone.html",
+          "artifactSha256": "452bd7ab4df5b0dc20680b9b8097194592f316d3d31d84cf2c0031ec9d2505b1",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        }
       },
-      "validation": {}
+      "validation": {
+        "stage3Report": "reports/2026-12-07-V2-STAGE3-MIGRATION.md",
+        "factoryAudit": "reports/v2-factory-audit.json"
+      }
     },
     {
       "id": "soft-aura",

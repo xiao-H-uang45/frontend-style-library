@@ -130,3 +130,17 @@
 - [stage3-timer-and-progress.png](screenshots/v2-stage3/stage3-timer-and-progress.png)：`pixel-art`（`tomato` 强调下锁定蓝灰 FusionPixel 倒计时）、`night-handheld`（卡带标签 + 2px 夹心进度 + 3D 键帽倒计时）与 `soft-aura` 同屏对比
 - [stage3-night-handheld-full.png](screenshots/v2-stage3/stage3-night-handheld-full.png)：`night-handheld` 单风格精检（`NightHandheldFrame` + 屏内 `SfTimerDisplay` + `NightMilestone` + 底部装饰键与全量资产清单）
 - [stage3-mobile-390.png](screenshots/v2-stage3/stage3-mobile-390.png)：`Mobile 390px` 窄屏 + `long-zh` 超长中文压测（零横向溢出）
+
+---
+
+## 4. 人工视觉验收记录（2026-12-07 补录）
+
+- **验收日期**：2026-12-07
+- **验收原文**：`验收通过，马上补跑两类真实业务端到端复用实证并准备 V2 正式发行复核`
+- **对应验收制品**：`dist-v2/workbench-standalone.html`（Stage 3 全量 10+2 离线单文件三流派检阅台）
+- **制品 SHA-256**：`452bd7ab4df5b0dc20680b9b8097194592f316d3d31d84cf2c0031ec9d2505b1`
+- **验收范围与生命周期结论**：
+  - 确认全部 10 件 `core/` 无皮肤模具（`SfButton`、`SfPanel`、`SfDialog`、`SfInput`、`SfDateInput`、`SfCheckbox`、`SfSelect`、`SfProgress`、`SfTabs`、`SfTimerDisplay`）、2 件 `night-handheld` 硬件扩展（`NightHandheldFrame`、`NightMilestone`）以及 `pixel-art`（`2.0.0-draft.2`）、`night-handheld`（`2.0.0-draft.3`）V2 风格包在全量检阅台中的视觉呈现与交互基线通过人工视觉验收；
+  - 依据 `factory/lib/lifecycle.mjs` 规则（`interactionTests` + `tokenAudit` + `visualAudit` + `humanAcceptance` 四项证据齐备且零阻塞问题），上述 10+2 件资产与双复古风格包晋升至 **`Verified`**（仍保持 `productionReady: false`）；
+  - `soft-aura`（`2.0.0-draft.2`）实验对照皮肤明确保持 **`Draft`**（`directionConfirmed: false`、`productionReady: false`）；
+  - 本次人工验收不自动触发 `Stable` 晋升或 `v2.0.0` 发行；须待两类真实业务端到端复用实证（`examples-v2/pomodoro-v2` 与 `examples-v2/reading-v2`）与正式《V2 发行复核表》提交并获用户明确批复后方可决定是否发行 `Stable`。

@@ -1,0 +1,298 @@
+/* Frontend Style Factory V2 Skin: night-handheld (夜读掌机 · 实体硬件质感)
+ * Scoped to .sf-theme-night-handheld and [data-sf-portal-theme="night-handheld"].
+ */
+
+/* --- SfButton: 3D physical handheld keycap with top specular highlight, 4px key base, and 3px press travel --- */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-part="root"] {
+  border: var(--sf-border-width) solid var(--sf-comp-button-border);
+  border-radius: var(--sf-radius-control);
+  background: var(--sf-color-accent);
+  color: var(--sf-color-text-on-accent);
+  box-shadow: var(--sf-comp-button-shadow-primary);
+  filter: none;
+  margin-bottom: var(--sf-space-1);
+  transition:
+    transform var(--sf-motion-fast) var(--sf-motion-easing),
+    box-shadow var(--sf-motion-fast) var(--sf-motion-easing),
+    background-color var(--sf-motion-fast) var(--sf-motion-easing),
+    border-color var(--sf-motion-fast) var(--sf-motion-easing);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-part="root"]:not(:disabled):hover {
+  background: var(--sf-color-accent-hover);
+  border-color: var(--sf-comp-button-border);
+  box-shadow: var(--sf-comp-button-shadow-primary-hover);
+  transform: var(--sf-comp-button-hover-transform);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-part="root"]:not(:disabled):active {
+  transform: var(--sf-comp-button-active-transform);
+  box-shadow: var(--sf-comp-button-shadow-primary-active);
+}
+
+/* Secondary: recessed cream hardware function keycap */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-variant="secondary"] {
+  background: var(--sf-color-surface);
+  border-color: var(--sf-color-accent);
+  color: var(--sf-color-accent);
+  box-shadow: var(--sf-comp-button-shadow-secondary);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-variant="secondary"]:not(:disabled):hover {
+  background: var(--sf-color-surface-muted);
+  border-color: var(--sf-color-accent);
+  box-shadow: var(--sf-comp-button-shadow-secondary-hover);
+  transform: var(--sf-comp-button-hover-transform);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-variant="secondary"]:not(:disabled):active {
+  transform: var(--sf-comp-button-active-transform);
+  box-shadow: var(--sf-comp-button-shadow-secondary-active);
+}
+
+/* Quiet: monospace hardware micro-label button */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-variant="quiet"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sf-color-text);
+  box-shadow: none;
+  margin-bottom: 0;
+  font-family: var(--sf-font-mono);
+  letter-spacing: var(--sf-shell-tracking);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-variant="quiet"]:not(:disabled):hover {
+  background: var(--sf-color-surface-muted);
+  border-color: var(--sf-color-border);
+  box-shadow: none;
+  transform: none;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-variant="quiet"]:not(:disabled):active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Danger: alarm crimson 3D keycap */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-variant="danger"] {
+  background: var(--sf-color-error);
+  border-color: var(--sf-comp-button-danger-border);
+  color: var(--sf-color-text-on-accent);
+  box-shadow: var(--sf-comp-button-shadow-danger);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-variant="danger"]:not(:disabled):hover {
+  background: var(--sf-color-error-hover);
+  border-color: var(--sf-comp-button-danger-border);
+  box-shadow: var(--sf-comp-button-shadow-danger-hover);
+  transform: var(--sf-comp-button-hover-transform);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="button"][data-sf-variant="danger"]:not(:disabled):active {
+  transform: var(--sf-comp-button-active-transform);
+  box-shadow: var(--sf-comp-button-shadow-danger-active);
+}
+
+/* --- SfPanel: LCD screen cartridge slot module with status pixel LED, inset groove, and etched dashed footer --- */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="panel"][data-sf-part="root"] {
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-panel);
+  background: var(--sf-color-surface);
+  box-shadow: var(--sf-shadow-surface);
+  overflow: hidden;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="panel"] > [data-sf-part="header"] {
+  background: var(--sf-color-surface-muted);
+  padding: var(--sf-space-3) var(--sf-space-4);
+  border-bottom: var(--sf-border-width) solid var(--sf-color-border);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="panel"] > [data-sf-part="header"] > [data-sf-part="title"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+  font-size: var(--sf-font-size-title);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="panel"] > [data-sf-part="header"] > [data-sf-part="title"]::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  inline-size: var(--sf-comp-panel-led-size);
+  block-size: var(--sf-comp-panel-led-size);
+  background: var(--sf-color-progress);
+  border-radius: var(--sf-comp-panel-led-radius);
+  box-shadow: var(--sf-comp-panel-led-shadow);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="panel"] > [data-sf-part="body"] {
+  padding: var(--sf-space-4);
+  box-shadow: var(--sf-comp-panel-body-inset);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="panel"] > [data-sf-part="footer"] {
+  background: var(--sf-color-surface);
+  padding: var(--sf-space-3) var(--sf-space-4);
+  border-top: var(--sf-border-width-subtle) dashed var(--sf-color-border);
+}
+
+/* --- SfDialog: 12px dark bezel cartridge system modal + cobalt outer rim + dark LCD title bar + 3D keycap footer --- */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"][data-sf-part="overlay"] {
+  background: var(--sf-color-overlay);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"][data-sf-part="content"] {
+  padding: 0;
+  border: var(--sf-shell-bezel-width) solid var(--sf-shell-bezel);
+  border-radius: var(--sf-radius-panel);
+  background: var(--sf-color-surface-elevated);
+  box-shadow: var(--sf-comp-dialog-shadow);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"] [data-sf-part="header"] {
+  margin-bottom: 0;
+  padding: var(--sf-space-3) var(--sf-space-5);
+  background: var(--sf-shell-bezel);
+  color: var(--sf-shell-label);
+  border-bottom: var(--sf-border-width) solid var(--sf-shell-bg);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"] [data-sf-part="title"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+  color: var(--sf-shell-label);
+  font-family: var(--sf-font-mono);
+  letter-spacing: var(--sf-shell-tracking);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"] [data-sf-part="title"]::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  inline-size: var(--sf-comp-panel-led-size);
+  block-size: var(--sf-comp-panel-led-size);
+  background: var(--sf-art-night-window);
+  border-radius: var(--sf-comp-panel-led-radius);
+  box-shadow: var(--sf-shell-power-glow);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"] [data-sf-part="close"] [data-sf-component="button"] {
+  margin-bottom: 0;
+  background: var(--sf-comp-dialog-close-bg);
+  border: var(--sf-border-width) solid var(--sf-comp-dialog-close-border);
+  color: var(--sf-shell-label);
+  box-shadow: var(--sf-comp-dialog-close-shadow);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"] [data-sf-part="close"] [data-sf-component="button"]:not(:disabled):hover {
+  background: var(--sf-comp-dialog-close-bg-hover);
+  border-color: var(--sf-shell-label);
+  box-shadow: var(--sf-comp-dialog-close-shadow);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"] [data-sf-part="description"] {
+  margin-bottom: 0;
+  padding: var(--sf-space-4) var(--sf-space-5) 0;
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"] [data-sf-part="body"] {
+  padding: var(--sf-space-4) var(--sf-space-5);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="dialog"] [data-sf-part="footer"] {
+  padding: var(--sf-space-3) var(--sf-space-5) var(--sf-space-4);
+  background: var(--sf-color-surface-muted);
+  border-top: var(--sf-border-width) solid var(--sf-color-border);
+}
+
+/* --- SfInput & SfDateInput & SfSelect: recessed cream LCD slots with lilac edge --- */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="input"] [data-sf-part="control"],
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="date-input"] [data-sf-part="control"],
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="select"] [data-sf-part="control"] {
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-control);
+  background: var(--sf-comp-input-bg);
+  box-shadow: var(--sf-comp-input-shadow);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="input"] [data-sf-part="control"][aria-invalid="true"],
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="date-input"] [data-sf-part="control"][aria-invalid="true"],
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="select"] [data-sf-part="control"][aria-invalid="true"] {
+  border-color: var(--sf-color-error);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="select"] [data-sf-part="chevron"] {
+  color: var(--sf-color-accent);
+}
+
+/* --- SfCheckbox: 3D handheld toggle switch box --- */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="checkbox"] [data-sf-part="control"] {
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-control);
+  background: var(--sf-comp-input-bg);
+  box-shadow: var(--sf-comp-checkbox-shadow);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="checkbox"] [data-sf-part="control"]:checked,
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="checkbox"] [data-sf-part="control"]:indeterminate {
+  background: var(--sf-color-accent);
+  border-color: var(--sf-comp-button-border);
+  box-shadow: var(--sf-comp-checkbox-checked-shadow);
+}
+
+/* --- SfProgress: iconic 2px inner-padding sandwich track (#806fa0 edge + #e8dbbe track + #b34a12 orange fill) --- */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="progress"] [data-sf-part="track"] {
+  height: var(--sf-comp-progress-height);
+  padding: var(--sf-comp-progress-padding);
+  border: var(--sf-border-width) solid var(--sf-comp-progress-border);
+  border-radius: var(--sf-radius-none);
+  background: var(--sf-color-progress-track);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="progress"] [data-sf-part="fill"] {
+  border-radius: var(--sf-radius-none);
+  background: var(--sf-color-progress);
+}
+
+/* --- SfTabs: handheld cartridge selector tray + cobalt 3D active tab --- */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="tabs"] [data-sf-part="list"] {
+  padding: var(--sf-space-1);
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-panel);
+  background: var(--sf-comp-tabs-tray-bg);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="tabs"] [data-sf-part="trigger"] {
+  border: var(--sf-border-width) solid transparent;
+  border-radius: var(--sf-radius-control);
+  color: var(--sf-color-text);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="tabs"] [data-sf-part="trigger"][data-sf-state="active"] {
+  background: var(--sf-color-accent);
+  border-color: var(--sf-comp-button-border);
+  color: var(--sf-color-text-on-accent);
+  box-shadow: var(--sf-comp-tabs-active-shadow);
+}
+
+/* --- SfTimerDisplay: high-readability LCD counter module with 3D physical keycaps --- */
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="timer-display"][data-sf-part="root"] {
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-radius-panel);
+  background: var(--sf-comp-timer-bg);
+  box-shadow: var(--sf-comp-timer-shadow);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="timer-display"] > [data-sf-part="label"] {
+  font-family: var(--sf-font-mono);
+  letter-spacing: var(--sf-shell-tracking);
+}
+
+:where(.sf-theme-night-handheld, [data-sf-portal-theme="night-handheld"]) [data-sf-component="timer-display"] > [data-sf-part="digits"] {
+  font-family: var(--sf-font-display);
+  font-size: var(--sf-comp-timer-font-size);
+  font-weight: var(--sf-comp-timer-font-weight);
+  color: var(--sf-color-timer);
+}

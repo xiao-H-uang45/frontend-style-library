@@ -1,0 +1,83 @@
+/* Core skeleton styles for SfSelect (native <select> + geometrically centered chevron, L1 + L2 fallback only). */
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"][data-sf-part="root"]) {
+  display: grid;
+  align-content: start;
+  gap: var(--sf-space-2);
+  min-width: 0;
+  text-align: left;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"] [data-sf-part="label"]) {
+  display: block;
+  margin: 0;
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-font-size-sm);
+  font-weight: var(--sf-font-weight-strong);
+  line-height: var(--sf-line-height-tight);
+  color: var(--sf-color-text);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"] [data-sf-part="wrap"]) {
+  position: relative;
+  min-width: 0;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"] [data-sf-part="control"]) {
+  display: block;
+  appearance: none;
+  width: var(--sf-control-width-full);
+  min-width: 0;
+  min-height: var(--sf-control-height-md);
+  padding: var(--sf-space-2) var(--sf-space-10) var(--sf-space-2) var(--sf-space-3);
+  border: var(--sf-border-width) solid var(--sf-comp-select-border, var(--sf-color-border));
+  border-radius: var(--sf-comp-select-radius, var(--sf-radius-control));
+  background: var(--sf-comp-select-bg, var(--sf-color-surface));
+  color: var(--sf-color-text);
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-font-size-body);
+  line-height: var(--sf-line-height-body);
+  cursor: pointer;
+  transition:
+    border-color var(--sf-motion-fast) var(--sf-motion-easing),
+    box-shadow var(--sf-motion-fast) var(--sf-motion-easing),
+    background-color var(--sf-motion-fast) var(--sf-motion-easing);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"] [data-sf-part="control"][aria-invalid="true"]) {
+  border-color: var(--sf-color-error);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"] [data-sf-part="control"]:focus-visible) {
+  outline: var(--sf-focus-ring);
+  outline-offset: var(--sf-focus-ring-offset);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"] [data-sf-part="control"]:disabled) {
+  opacity: var(--sf-opacity-disabled);
+  cursor: not-allowed;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"] [data-sf-part="chevron"]) {
+  position: absolute;
+  top: 50%;
+  right: var(--sf-space-4);
+  width: var(--sf-space-3);
+  height: var(--sf-space-2);
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--sf-comp-select-chevron, var(--sf-color-text));
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"] [data-sf-part="help"]) {
+  margin: 0;
+  font-size: var(--sf-font-size-sm);
+  line-height: var(--sf-line-height-body);
+  color: var(--sf-color-text-muted);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="select"] [data-sf-part="error"]) {
+  margin: 0;
+  font-size: var(--sf-font-size-sm);
+  line-height: var(--sf-line-height-body);
+  color: var(--sf-color-error);
+}

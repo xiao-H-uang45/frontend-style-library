@@ -5,14 +5,29 @@
   "layer": "components",
   "engine": "reka-ui",
   "version": "2.0.0-draft.1",
-  "status": "Implemented",
+  "status": "Verified",
   "description": "基于 Reka UI 无头原语封装的模态对话框模具，支持焦点陷阱、背景隔离、Escape 关闭、焦点恢复与 Portal 主题自动穿透。",
   "anatomy": {
     "component": "dialog",
-    "parts": ["root", "overlay", "content", "header", "title", "description", "body", "footer", "close"],
-    "states": ["open", "closed"]
+    "parts": [
+      "root",
+      "overlay",
+      "content",
+      "header",
+      "title",
+      "description",
+      "body",
+      "footer",
+      "close"
+    ],
+    "states": [
+      "open",
+      "closed"
+    ]
   },
-  "internalDeps": ["SfButton"],
+  "internalDeps": [
+    "SfButton"
+  ],
   "npmDeps": {
     "reka-ui": "^2.12.0"
   },
@@ -23,9 +38,37 @@
     "meta.json"
   ],
   "evidence": {
-    "source": { "status": "passed", "reference": "core/components/SfDialog/SfDialog.vue" },
-    "api": { "status": "passed", "reference": "core/components/SfDialog/SfDialog.spec.ts" },
-    "independentPreview": { "status": "passed", "reference": "workbench/App.vue" },
-    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+    "source": {
+      "status": "passed",
+      "reference": "core/components/SfDialog/SfDialog.vue"
+    },
+    "api": {
+      "status": "passed",
+      "reference": "core/components/SfDialog/SfDialog.spec.ts"
+    },
+    "independentPreview": {
+      "status": "passed",
+      "reference": "workbench/App.vue"
+    },
+    "licenseAudit": {
+      "status": "passed",
+      "reference": "THIRD_PARTY_NOTICES.md"
+    },
+    "interactionTests": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+    },
+    "tokenAudit": {
+      "status": "passed",
+      "reference": "reports/v2-factory-audit.json"
+    },
+    "visualAudit": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+    },
+    "humanAcceptance": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    }
   }
 }

@@ -1,0 +1,264 @@
+/* Pomodoro V2 Application Layout Styles
+ * 100% tokenized using registered pixel-art (--sf-*) tokens.
+ * Scoped under .sf-theme; zero :root pollution; zero hardcoded colors/dimensions.
+ */
+
+.sf-theme.pomo-body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--sf-color-background);
+}
+
+.sf-theme .pomo-shell {
+  max-width: var(--sf-layout-max-width);
+  margin: 0 auto;
+  padding: var(--sf-space-6) var(--sf-space-4) var(--sf-space-10);
+  display: grid;
+  gap: var(--sf-space-5);
+}
+
+.sf-theme .pomo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sf-space-4);
+  padding: var(--sf-space-5);
+  background-color: var(--sf-color-surface);
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  box-shadow: var(--sf-shadow-surface);
+}
+
+.sf-theme .pomo-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sf-space-3);
+  min-width: 0;
+}
+
+.sf-theme .pomo-tomato-mark {
+  width: var(--sf-space-10);
+  height: var(--sf-space-10);
+  flex: none;
+  display: block;
+}
+
+.sf-theme .pomo-brand__text {
+  display: grid;
+  gap: var(--sf-space-1);
+  min-width: 0;
+}
+
+.sf-theme .pomo-title {
+  font-size: var(--sf-font-size-heading);
+  line-height: var(--sf-line-height-tight);
+  color: var(--sf-color-text);
+  overflow-wrap: anywhere;
+}
+
+.sf-theme .pomo-subtitle {
+  font-size: var(--sf-font-size-sm);
+  color: var(--sf-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.sf-theme .pomo-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sf-space-2);
+}
+
+.sf-theme .pomo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-1);
+  padding: var(--sf-space-1) var(--sf-space-3);
+  background-color: var(--sf-color-surface-muted);
+  border: var(--sf-border-width) solid var(--sf-color-border-subtle);
+  font-size: var(--sf-font-size-xs);
+  font-weight: var(--sf-font-weight-strong);
+  color: var(--sf-color-text);
+}
+
+.sf-theme .pomo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--sf-space-5);
+  align-items: start;
+}
+
+.sf-theme .pomo-stack {
+  display: grid;
+  gap: var(--sf-space-4);
+  min-width: 0;
+}
+
+.sf-theme .pomo-preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sf-space-2);
+  padding-top: var(--sf-space-3);
+  border-top: var(--sf-border-width) solid var(--sf-color-border-subtle);
+}
+
+.sf-theme .pomo-preset-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sf-space-2);
+}
+
+.sf-theme .pomo-notice {
+  padding: var(--sf-space-3) var(--sf-space-4);
+  background-color: var(--sf-color-surface-muted);
+  border: var(--sf-border-width) solid var(--sf-color-border-subtle);
+  font-size: var(--sf-font-size-sm);
+  color: var(--sf-color-text);
+  overflow-wrap: anywhere;
+}
+
+.sf-theme .pomo-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sf-space-3);
+}
+
+.sf-theme .pomo-stat-card {
+  padding: var(--sf-space-3);
+  background-color: var(--sf-color-surface-muted);
+  border: var(--sf-border-width) solid var(--sf-color-border-subtle);
+  display: grid;
+  gap: var(--sf-space-1);
+  min-width: 0;
+}
+
+.sf-theme .pomo-stat-label {
+  font-size: var(--sf-font-size-xs);
+  color: var(--sf-color-text-muted);
+}
+
+.sf-theme .pomo-stat-value {
+  font-family: var(--sf-font-display);
+  font-size: var(--sf-font-size-title);
+  color: var(--sf-color-text);
+}
+
+.sf-theme .pomo-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sf-space-3);
+  align-items: end;
+}
+
+.sf-theme .pomo-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sf-space-2);
+}
+
+.sf-theme .pomo-record-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sf-space-2);
+}
+
+.sf-theme .pomo-record-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sf-space-2);
+  padding: var(--sf-space-3);
+  background-color: var(--sf-color-surface-muted);
+  border: var(--sf-border-width) solid var(--sf-color-border-subtle);
+}
+
+.sf-theme .pomo-record-main {
+  display: grid;
+  gap: var(--sf-space-1);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sf-theme .pomo-record-title {
+  font-weight: var(--sf-font-weight-strong);
+  color: var(--sf-color-text);
+  overflow-wrap: anywhere;
+}
+
+.sf-theme .pomo-record-meta {
+  font-size: var(--sf-font-size-xs);
+  color: var(--sf-color-text-muted);
+}
+
+.sf-theme .pomo-record-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sf-space-1) var(--sf-space-2);
+  background-color: var(--sf-color-surface);
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  font-size: var(--sf-font-size-xs);
+  font-weight: var(--sf-font-weight-strong);
+  color: var(--sf-color-text);
+}
+
+.sf-theme .pomo-empty {
+  padding: var(--sf-space-5);
+  text-align: center;
+  background-color: var(--sf-color-surface-muted);
+  border: var(--sf-border-width) dashed var(--sf-color-border);
+  color: var(--sf-color-text-muted);
+}
+
+.sf-theme .pomo-guide-list {
+  margin: 0;
+  padding-left: var(--sf-space-5);
+  display: grid;
+  gap: var(--sf-space-2);
+  color: var(--sf-color-text);
+}
+
+.sf-theme .pomo-dialog-form {
+  display: grid;
+  gap: var(--sf-space-4);
+}
+
+.sf-theme .pomo-footer-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sf-space-2);
+  font-size: var(--sf-font-size-xs);
+  color: var(--sf-color-text-muted);
+  padding-top: var(--sf-space-3);
+  border-top: var(--sf-border-width) solid var(--sf-color-border-subtle);
+}
+
+@media (max-width: 48rem) {
+  .sf-theme .pomo-shell {
+    padding: var(--sf-space-4) var(--sf-space-3) var(--sf-space-8);
+    gap: var(--sf-space-4);
+  }
+
+  .sf-theme .pomo-header {
+    padding: var(--sf-space-4);
+  }
+
+  .sf-theme .pomo-grid,
+  .sf-theme .pomo-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-theme .pomo-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sf-space-2);
+  }
+}

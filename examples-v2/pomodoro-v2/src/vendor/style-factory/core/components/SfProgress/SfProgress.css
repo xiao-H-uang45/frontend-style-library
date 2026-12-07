@@ -1,0 +1,65 @@
+/* Core skeleton styles for SfProgress (skin-agnostic, L1 + L2 fallback only). */
+@keyframes sf-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="progress"][data-sf-part="root"]) {
+  display: grid;
+  gap: var(--sf-space-2);
+  min-width: 0;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="progress"] [data-sf-part="header"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sf-space-2);
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-font-size-sm);
+  line-height: var(--sf-line-height-tight);
+  color: var(--sf-color-text);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="progress"] [data-sf-part="label"]) {
+  font-weight: var(--sf-font-weight-strong);
+  overflow-wrap: anywhere;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="progress"] [data-sf-part="value"]) {
+  font-variant-numeric: tabular-nums;
+  color: var(--sf-color-text-muted);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="progress"] [data-sf-part="track"]) {
+  position: relative;
+  display: block;
+  width: var(--sf-control-width-full);
+  height: var(--sf-comp-progress-height, var(--sf-space-4));
+  padding: var(--sf-comp-progress-padding, var(--sf-radius-none));
+  border: var(--sf-border-width) solid var(--sf-comp-progress-border, var(--sf-color-border));
+  border-radius: var(--sf-comp-progress-radius, var(--sf-radius-control));
+  background: var(--sf-color-progress-track);
+  overflow: hidden;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="progress"] [data-sf-part="fill"]) {
+  display: block;
+  height: 100%;
+  border-radius: var(--sf-comp-progress-fill-radius, var(--sf-radius-none));
+  background: var(--sf-comp-progress-fill, var(--sf-color-progress));
+  transition: width var(--sf-motion-standard) var(--sf-motion-easing);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="progress"][data-sf-state="loading"] [data-sf-part="fill"]) {
+  width: 38%;
+  animation-name: sf-progress-slide;
+  animation-duration: calc(var(--sf-motion-standard) * 8);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}

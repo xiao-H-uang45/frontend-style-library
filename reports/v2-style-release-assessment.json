@@ -1,0 +1,1127 @@
+{
+  "schemaVersion": 2,
+  "date": "2026-12-07",
+  "reviewReport": "reports/2026-12-07-V2-RELEASE-REVIEW.md",
+  "stage3Report": "reports/2026-12-07-V2-STAGE3-MIGRATION.md",
+  "factoryAuditReport": "reports/v2-factory-audit.json",
+  "crossProjectEvidence": {
+    "businessA": "examples-v2/pomodoro-v2/consumption-report.json",
+    "businessB": "examples-v2/reading-v2/consumption-report.json"
+  },
+  "summary": {
+    "stylesEvaluated": 2,
+    "coreAssetsEvaluated": 10,
+    "extensionsEvaluated": 2,
+    "allVerifiedReady": true,
+    "allStableBlockedOnlyByReleaseAcceptance": true,
+    "currentProductionReadyCount": 0,
+    "excludedDraftStyles": [
+      {
+        "id": "soft-aura",
+        "version": "2.0.0-draft.2",
+        "status": "Draft",
+        "directionConfirmed": false,
+        "productionReady": false,
+        "reason": "跨流派架构压测对照皮肤，未经业务方向确认，不纳入 V2.0.0 正式生产发行范围"
+      }
+    ]
+  },
+  "styles": [
+    {
+      "id": "pixel-art",
+      "kind": "style",
+      "layer": "styles",
+      "currentVersion": "2.0.0-draft.2",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "styles/pixel-art/v2/skin.css"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "styles/pixel-art/USAGE.md"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/App.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "styles/pixel-art/assets-manifest.json"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "examples-v2/pomodoro-v2/consumption-report.json"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "pixel-art",
+          "version": "2.0.0-draft.2",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "pixel-art",
+          "version": "2.0.0-draft.2",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "night-handheld",
+      "kind": "style",
+      "layer": "styles",
+      "currentVersion": "2.0.0-draft.3",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "styles/night-handheld/v2/skin.css"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "styles/night-handheld/USAGE.md"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/App.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "styles/night-handheld/assets-manifest.json"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "examples-v2/reading-v2/consumption-report.json"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "night-handheld",
+          "version": "2.0.0-draft.3",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "night-handheld",
+          "version": "2.0.0-draft.3",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    }
+  ],
+  "coreAssets": [
+    {
+      "id": "SfButton",
+      "kind": "core",
+      "layer": "components",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/components/SfButton/SfButton.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/components/SfButton/SfButton.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/App.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfButton",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfButton",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "SfCheckbox",
+      "kind": "core",
+      "layer": "components",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/components/SfCheckbox/SfCheckbox.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/components/SfCheckbox/SfCheckbox.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/panels/StyleStage.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfCheckbox",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfCheckbox",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "SfDateInput",
+      "kind": "core",
+      "layer": "components",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/components/SfDateInput/SfDateInput.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/components/SfDateInput/SfDateInput.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/panels/StyleStage.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfDateInput",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfDateInput",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "SfDialog",
+      "kind": "core",
+      "layer": "components",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/components/SfDialog/SfDialog.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/components/SfDialog/SfDialog.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/App.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfDialog",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfDialog",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "SfInput",
+      "kind": "core",
+      "layer": "components",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/components/SfInput/SfInput.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/components/SfInput/SfInput.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/panels/StyleStage.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfInput",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfInput",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "SfPanel",
+      "kind": "core",
+      "layer": "components",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/components/SfPanel/SfPanel.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/components/SfPanel/SfPanel.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/App.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfPanel",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfPanel",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "SfProgress",
+      "kind": "core",
+      "layer": "components",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/components/SfProgress/SfProgress.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/components/SfProgress/SfProgress.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/panels/StyleStage.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfProgress",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfProgress",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "SfSelect",
+      "kind": "core",
+      "layer": "components",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/components/SfSelect/SfSelect.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/components/SfSelect/SfSelect.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/panels/StyleStage.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfSelect",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfSelect",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "SfTabs",
+      "kind": "core",
+      "layer": "components",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/components/SfTabs/SfTabs.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/components/SfTabs/SfTabs.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/panels/StyleStage.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfTabs",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfTabs",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "SfTimerDisplay",
+      "kind": "core",
+      "layer": "blocks",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "core/blocks/SfTimerDisplay/SfTimerDisplay.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "core/blocks/SfTimerDisplay/SfTimerDisplay.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/panels/StyleStage.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "examples-v2/pomodoro-v2/consumption-report.json"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "SfTimerDisplay",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "SfTimerDisplay",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "id": "NightHandheldFrame",
+      "kind": "extension",
+      "layer": "extensions",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/panels/StyleStage.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "examples-v2/reading-v2/consumption-report.json"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "NightHandheldFrame",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "NightHandheldFrame",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    },
+    {
+      "id": "NightMilestone",
+      "kind": "extension",
+      "layer": "extensions",
+      "currentVersion": "2.0.0-draft.1",
+      "proposedReleaseVersion": "2.0.0",
+      "currentStatus": "Verified",
+      "productionReady": false,
+      "evidence": {
+        "source": {
+          "status": "passed",
+          "reference": "styles/night-handheld/v2/extensions/NightMilestone/NightMilestone.vue"
+        },
+        "api": {
+          "status": "passed",
+          "reference": "styles/night-handheld/v2/extensions/NightMilestone/NightMilestone.spec.ts"
+        },
+        "independentPreview": {
+          "status": "passed",
+          "reference": "workbench/panels/StyleStage.vue"
+        },
+        "licenseAudit": {
+          "status": "passed",
+          "reference": "THIRD_PARTY_NOTICES.md"
+        },
+        "interactionTests": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+        },
+        "tokenAudit": {
+          "status": "passed",
+          "reference": "reports/v2-factory-audit.json"
+        },
+        "visualAudit": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+        },
+        "humanAcceptance": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "crossProjectReuse": {
+          "status": "passed",
+          "reference": "examples-v2/reading-v2/consumption-report.json"
+        },
+        "compatibility": {
+          "status": "passed",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+        },
+        "releaseAcceptance": {
+          "status": "pending",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
+          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+        }
+      },
+      "transitions": [
+        {
+          "asset": "NightMilestone",
+          "version": "2.0.0-draft.1",
+          "from": "Implemented",
+          "to": "Verified",
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        },
+        {
+          "asset": "NightMilestone",
+          "version": "2.0.0-draft.1",
+          "from": "Verified",
+          "to": "Stable",
+          "allowed": false,
+          "problems": [
+            "missing passed evidence: releaseAcceptance"
+          ],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+        }
+      ]
+    }
+  ]
+}

@@ -4,8 +4,8 @@
   "name": "Night Handheld Milestone Strip",
   "layer": "extensions",
   "engine": "native",
-  "version": "2.0.0-draft.1",
-  "status": "Verified",
+  "version": "2.0.0",
+  "status": "Stable",
   "description": "夜读掌机专属屏内里程碑徽章条扩展件，纯展示无业务状态，徽章文案与图标全部由外部传入并消费 V2 --sf-* / --sf-shell-* 令牌。",
   "anatomy": {
     "component": "night-milestone",
@@ -60,6 +60,20 @@
     "humanAcceptance": {
       "status": "passed",
       "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    },
+    "crossProjectReuse": {
+      "status": "passed",
+      "reference": "examples-v2/reading-v2/consumption-report.json"
+    },
+    "compatibility": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+    },
+    "releaseAcceptance": {
+      "status": "passed",
+      "date": "2026-12-07",
+      "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
     }
   }
 }

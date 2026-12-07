@@ -1,14 +1,14 @@
-# V2 发行复核表（待最终拍板）
+# V2 发行复核表（V2.0.0 正式发行已验收）
 
 - **日期**：2026-12-07
 - **分支与工作区**：`v2-factory`（独立工作区 `/Users/lomzxz/orca/workspaces/frontend-style-library/v2-factory`，未触碰原 `main` 目录且未推送远端）
-- **治理阶段对应**：对应既有 P04/P05/P07/P08/P09/P10 口径下的 V2 组件工厂全量复用实证与正式发行复核；当前仅完成复核包提交，**尚未执行 `Stable` 晋升、`main` 合并或 `v2.0.0` 打标**。
-- **当前生命周期状态（严格诚实，绝不提前 Stable）**：
-  - `core/` 10 件无皮肤模具（9 Components + 1 Block）：**`Verified`**（`productionReady: false`）
-  - `night-handheld` 2 件硬件扩展（`NightHandheldFrame`、`NightMilestone`）：**`Verified`**（`productionReady: false`）
-  - `pixel-art`（`2.0.0-draft.2`）与 `night-handheld`（`2.0.0-draft.3`）V2 风格包：**`Verified`**（`productionReady: false`）
-  - `soft-aura`（`2.0.0-draft.2`）实验对照皮肤：保持 **`Draft`**（`directionConfirmed: false`、`productionReady: false`）
-  - 完整逐项生命周期评估单见 [v2-style-release-assessment.json](v2-style-release-assessment.json)：全部 10+2 件资产与双复古风格包的 `Implemented → Verified` 均已通过，`Verified → Stable` 仅余 `releaseAcceptance: "pending"` 一项待用户最终拍板。
+- **治理阶段对应**：对应既有 P04/P05/P07/P08/P09/P10 口径下的 V2 组件工厂全量复用实证与正式发行晋升；已获用户正式发行批复，完成拟发行范围 **`Stable 2.0.0`** 晋升（`soft-aura` 继续保持 `Draft`），为下一步快进合入 `main` 并打 `v2.0.0` 标签做好提交准备。
+- **发行后生命周期状态（严格按用户批复范围晋升）**：
+  - `core/` 10 件无皮肤模具（9 Components + 1 Block）：**`2.0.0 Stable`**
+  - `night-handheld` 2 件硬件扩展（`NightHandheldFrame`、`NightMilestone`）：**`2.0.0 Stable`**
+  - `pixel-art`（`2.0.0`）与 `night-handheld`（`2.0.0`）V2 风格包：**`2.0.0 Stable`**（`productionReady: true`）
+  - `soft-aura`（`2.0.0-draft.2`）实验对照皮肤：继续保持 **`Draft`**（`directionConfirmed: false`、`productionReady: false`）
+  - 完整逐项生命周期评估单见 [v2-style-release-assessment.json](v2-style-release-assessment.json)：全部 10+2 件资产与双复古风格包的 `Verified → Stable` 评估均已补齐 `releaseAcceptance: "passed"`（`allowed: true`、`releaseVersion: "2.0.0"`）。
 
 ---
 
@@ -16,14 +16,14 @@
 
 ### 1.1 拟纳入 V2.0.0 正式发行的范围（拍板后统一晋升至 `Stable` / `2.0.0`）
 
-| 类别 | 拟发行内容 | 当前状态 | 拟发行版本 | 关键路径 |
+| 类别 | 正式发行内容 | 发行后状态 | 发行版本 | 关键路径 |
 | :--- | :--- | :--- | :--- | :--- |
-| `core/` 通用模具（10 件） | `SfButton`、`SfPanel`、`SfDialog`（Reka UI）、`SfInput`、`SfDateInput`、`SfCheckbox`、`SfSelect`、`SfProgress`、`SfTabs`（Reka UI）、`SfTimerDisplay`（Block） | `Verified`（`productionReady: false`） | `2.0.0` | `core/components/*`、`core/blocks/*`、`core/styles/*`、`core/contracts/*`、`core/index.ts` |
-| `pixel-art` V2 风格包 | Meadow 田园像素皮肤 + `tomato` 业务强调色 + 授权 `FusionPixel` 像素字体与 OFL 上游许可 | `Verified`（`productionReady: false`） | `2.0.0` | `styles/pixel-art/v2/*`、`styles/pixel-art/assets/fonts/fusion-pixel/*` |
-| `night-handheld` V2 风格包 | 夜读掌机硬件皮肤 + 2 件专属硬件扩展（`NightHandheldFrame`、`NightMilestone`） | `Verified`（`productionReady: false`） | `2.0.0` | `styles/night-handheld/v2/*`、`styles/night-handheld/v2/extensions/*` |
-| `factory/` 数据驱动流水线（5 脚本） | `build-tokens.mjs`、`build-registry.mjs`、`audit-factory.mjs`、`scaffold-component.mjs`、`sync-consumer.mjs`（含 `init`/`add`/`diff`/`update`/`verify` 与防篡改 `style-lock.json`） | 已完成实证 | `2.0.0` | `factory/*.mjs`、`factory/lib/*.mjs`、`v2/registry.json` |
+| `core/` 通用模具（10 件） | `SfButton`、`SfPanel`、`SfDialog`（Reka UI）、`SfInput`、`SfDateInput`、`SfCheckbox`、`SfSelect`、`SfProgress`、`SfTabs`（Reka UI）、`SfTimerDisplay`（Block） | `Stable` | `2.0.0` | `core/components/*`、`core/blocks/*`、`core/styles/*`、`core/contracts/*`、`core/index.ts` |
+| `pixel-art` V2 风格包 | Meadow 田园像素皮肤 + `tomato` 业务强调色 + 授权 `FusionPixel` 像素字体与 OFL 上游许可 | `Stable`（`productionReady: true`） | `2.0.0` | `styles/pixel-art/v2/*`、`styles/pixel-art/assets/fonts/fusion-pixel/*` |
+| `night-handheld` V2 风格包 | 夜读掌机硬件皮肤 + 2 件专属硬件扩展（`NightHandheldFrame`、`NightMilestone`） | `Stable`（`productionReady: true`） | `2.0.0` | `styles/night-handheld/v2/*`、`styles/night-handheld/v2/extensions/*` |
+| `factory/` 数据驱动流水线（5 脚本） | `build-tokens.mjs`、`build-registry.mjs`、`audit-factory.mjs`、`scaffold-component.mjs`、`sync-consumer.mjs`（含 `init`/`add`/`diff`/`update`/`verify` 与防篡改 `style-lock.json`） | `Stable`（`factoryVersion: "2.0.0"`） | `2.0.0` | `factory/*.mjs`、`factory/lib/*.mjs`、`v2/registry.json` |
 | 双模式 Skill 规范与检视脚本 | `skills/style-builder`、`skills/style-consumer` 及兼容 V1/V2 的 `inspect-style.mjs` | 已完成实证 | `2.0.0` | `skills/style-builder/*`、`skills/style-consumer/*` |
-| 离线检阅台与双业务实证模板 | V2 多风格检阅台 `workbench/` + 两类独立消费实证应用 `examples-v2/pomodoro-v2` 与 `examples-v2/reading-v2` | 已完成实证 | 随 `2.0.0` 归档 | `workbench/*`、`examples-v2/*` |
+| 离线检阅台与双业务实证模板 | V2 多风格检阅台 `workbench/` + 两类独立消费实证应用 `examples-v2/pomodoro-v2` 与 `examples-v2/reading-v2`（已按 `--require-stable` 重新同步） | 已完成实证 | 随 `2.0.0` 归档 | `workbench/*`、`examples-v2/*` |
 
 ### 1.2 明确排除在 V2.0.0 正式生产发行之外的项目
 
@@ -57,7 +57,7 @@
 
 | 实证维度 | 业务 A：`examples-v2/pomodoro-v2`（番茄专注计时与复盘） | 业务 B：`examples-v2/reading-v2`（夜读学习清单与里程碑打卡） |
 | :--- | :--- | :--- |
-| 消费风格与模式 | `pixel-art`（`2.0.0-draft.2`，`Verified`）+ `tomato` 强调 + `--with-fonts`（FusionPixel OFL） | `night-handheld`（`2.0.0-draft.3`，`Verified`）+ 双硬件扩展（`NightHandheldFrame`、`NightMilestone`）+ `--no-fonts` |
+| 消费风格与模式 | `pixel-art`（`2.0.0`，`Stable`）+ `tomato` 强调 + `--with-fonts --require-stable`（FusionPixel OFL） | `night-handheld`（`2.0.0`，`Stable`）+ 双硬件扩展（`NightHandheldFrame`、`NightMilestone`）+ `--no-fonts --require-stable` |
 | 复用资产清单 | `SfButton`（自动展开）、`SfPanel`、`SfInput`、`SfDateInput`、`SfSelect`、`SfCheckbox`、`SfProgress`、`SfTabs`、`SfDialog`、`SfTimerDisplay` | `SfButton`（自动展开）、`SfPanel`、`SfInput`、`SfDateInput`、`SfSelect`、`SfCheckbox`、`SfProgress`、`SfTabs`、`SfDialog`、`NightHandheldFrame`、`NightMilestone` |
 | 冻结分母复用率 | **10 / 10 = 100%**（目标 ≥ 80%） | **11 / 11 = 100%**（目标 ≥ 80%） |
 | 重复通用组件实现数 | **0** | **0** |
@@ -79,13 +79,15 @@
 
 ## 3. 三份离线验收单文件入口与 SHA-256 指纹
 
-以下 3 份单文件 HTML 均已校验零 `<script src>`、零 `<link rel="stylesheet">`、零外链请求且内嵌完整上游开源许可（Vue MIT + Reka UI MIT/NOTICE；含像素字体者额外内嵌 Base64 `.woff2` 与 FusionPixel SIL OFL 许可），可直接双击在本地浏览器离线验收：
+以下 3 份单文件 HTML 为 **`Stable 2.0.0` 正式发行重导出产物**，均已校验零 `<script src>`、零 `<link rel="stylesheet">`、零外链请求且内嵌完整上游开源许可（Vue MIT + Reka UI MIT/NOTICE；含像素字体者额外内嵌 Base64 `.woff2` 与 FusionPixel SIL OFL 许可），可直接双击在本地浏览器离线打开：
 
-| 离线单文件 | 用途 | 文件大小（Bytes） | SHA-256 |
+| 离线单文件 | 用途与展示版本 | 文件大小（Bytes） | SHA-256 |
 | :--- | :--- | ---: | :--- |
-| [dist-v2/workbench-standalone.html](../dist-v2/workbench-standalone.html) | Stage 3 全量 10+2 多风格离线检阅台（已于 2026-12-07 获人工视觉验收） | `1,258,210` | `452bd7ab4df5b0dc20680b9b8097194592f316d3d31d84cf2c0031ec9d2505b1` |
-| [dist-v2/pomodoro-v2-standalone.html](../dist-v2/pomodoro-v2-standalone.html) | 业务 A：番茄专注计时与复盘（`pixel-art` + `tomato` + FusionPixel） | `1,134,774` | `ae4d7e9fcd848bf2256ee30867cff727110757a31bf05e391fbad137a71c6d81` |
-| [dist-v2/reading-v2-standalone.html](../dist-v2/reading-v2-standalone.html) | 业务 B：夜读清单与里程碑打卡（`night-handheld` + 双硬件扩展） | `215,103` | `8746c24fe2bbee96cd63905c974b68b4bb761523a400b8f2d46ac76f0f823ec4` |
+| [dist-v2/workbench-standalone.html](../dist-v2/workbench-standalone.html) | V2.0.0 全量 10+2 多风格离线检阅台（明确展示 `pixel-art` / `night-handheld` 及 10+2 件资产为 **`2.0.0 Stable`**，`soft-aura` 为 **`Draft`**） | `1,272,587` | `d8fada38e92abf38d5f129b07d76cd85bfc399a5da9a9dd426ef014a7d70b570` |
+| [dist-v2/pomodoro-v2-standalone.html](../dist-v2/pomodoro-v2-standalone.html) | 业务 A：番茄专注计时与复盘（`pixel-art 2.0.0 Stable` + `tomato` + FusionPixel，`--require-stable` 同步） | `1,134,784` | `fe12b7b8b1c3ab4c5e06f823ea90ab3c9245268d72cf09e80f9ee775d2507b61` |
+| [dist-v2/reading-v2-standalone.html](../dist-v2/reading-v2-standalone.html) | 业务 B：夜读清单与里程碑打卡（`night-handheld 2.0.0 Stable` + 双硬件扩展，`--require-stable` 同步） | `215,113` | `45815db83d903ea927fd119ca658aa338922cac8c5e5e5277c92277b6b8164a9` |
+
+> 历史复核基线留档（晋升 `Stable` 前送审版本）：检阅台 `452bd7ab4df5b0dc20680b9b8097194592f316d3d31d84cf2c0031ec9d2505b1`（`1,258,210` B）、业务 A `ae4d7e9fcd848bf2256ee30867cff727110757a31bf05e391fbad137a71c6d81`（`1,134,774` B）、业务 B `8746c24fe2bbee96cd63905c974b68b4bb761523a400b8f2d46ac76f0f823ec4`（`215,103` B）。
 
 ---
 
@@ -119,3 +121,26 @@
 - 若认可当前范围、证据与残余边界，请回复：**「按此范围发行 V2」**
   - 获批后我们将按门禁把 10 件 `core` 模具、2 件 `night-handheld` 扩展及 `pixel-art` / `night-handheld` V2 风格包正式由 `Verified` 晋升至 **`Stable`（`2.0.0`，`productionReady: true`）**，保持 `soft-aura` 为 `Draft`，重跑全量 V1/V2 校验并按您的指示决定是否合入 `main` 与打 `v2.0.0` 标签。
 - 若有任意视觉细节、交互或发行范围需要调整，请直接指出，我们在 `v2-factory` 分支继续修正后再复核。
+
+---
+
+## 正式发行验收
+
+- **验收日期**：2026-12-07
+- **用户批复原文**：`按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）`
+- **正式发行范围（统一晋升至 `2.0.0 Stable`）**：
+  1. **10 件 `core/` 无皮肤通用模具（`2.0.0 Stable`）**：`SfButton`、`SfPanel`、`SfDialog`（Reka UI）、`SfInput`、`SfDateInput`、`SfCheckbox`、`SfSelect`、`SfProgress`、`SfTabs`（Reka UI）、`SfTimerDisplay`（Block）。
+  2. **2 件 `night-handheld` 硬件扩展（`2.0.0 Stable`）**：`NightHandheldFrame`、`NightMilestone`。
+  3. **`pixel-art` V2 风格包（`2.0.0 Stable`，`productionReady: true`）**：Meadow 田园像素皮肤 + `tomato` 业务强调色 + 授权 `FusionPixel` 像素字体（`styles/pixel-art/v2/assets-manifest.json`，`Stable`、`OFL-1.1` 及 3 份上游许可完整随行）。
+  4. **`night-handheld` V2 风格包（`2.0.0 Stable`，`productionReady: true`）**：夜读掌机实体硬件皮肤与 2 件专属硬件扩展。
+  5. **`factory/` 5 脚本与双模式 `skills/`（`factoryVersion: "2.0.0"`）**：`build-tokens.mjs`、`build-registry.mjs`、`audit-factory.mjs`、`scaffold-component.mjs`、`sync-consumer.mjs` 及兼容 V1/V2 的 `skills/style-builder`、`skills/style-consumer`（含 `inspect-style.mjs`）。
+- **明确不晋升 / 保留边界**：
+  - `soft-aura`（`2.0.0-draft.2`）继续保持 **`Draft`**（`directionConfirmed: false`、`productionReady: false`），在 `--require-stable` 门禁下继续被准确拦截。
+  - V1 资产与路径（根 `registry.json` `schemaVersion: 1`、`reports/status.json`、`styles/pixel-art/{tokens.*,components/*,assets-manifest.json}`、`styles/night-handheld/{tokens.*,components/*}` 及 V1 脚本）零修改、零中断共存。
+  - 残余边界（物理手机真机触控/输入法、OS 级 `prefers-reduced-motion` 实机切换、跨 OS / 其他 Node 版本干净 `npm ci` 及 P06 通用美术素材包）如实保留，未在本次宣称覆盖。
+- **发行后产物与 `--require-stable` 复验摘要**：
+  - 离线检阅台与双业务应用已以 `Stable 2.0.0` 重新同步（`sync-consumer init ... --require-stable`）并重新导出；检阅台明确展示 `Factory 2.0.0`、`pixel-art` / `night-handheld` 及 10+2 件资产为 **`2.0.0 Stable`**，`soft-aura` 为 **`Draft`**。
+  - 最终 `Stable 2.0.0` 三份离线单文件精确字节大小与 SHA-256 指纹：
+    - `dist-v2/workbench-standalone.html`：`1,272,587` Bytes / `d8fada38e92abf38d5f129b07d76cd85bfc399a5da9a9dd426ef014a7d70b570`
+    - `dist-v2/pomodoro-v2-standalone.html`：`1,134,784` Bytes / `fe12b7b8b1c3ab4c5e06f823ea90ab3c9245268d72cf09e80f9ee775d2507b61`
+    - `dist-v2/reading-v2-standalone.html`：`215,113` Bytes / `45815db83d903ea927fd119ca658aa338922cac8c5e5e5277c92277b6b8164a9`

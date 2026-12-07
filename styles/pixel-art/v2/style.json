@@ -3,11 +3,11 @@
   "id": "pixel-art",
   "name": "Meadow · 田园像素",
   "variant": "meadow",
-  "version": "2.0.0-draft.2",
-  "status": "Verified",
+  "version": "2.0.0",
+  "status": "Stable",
   "updatedAt": "2026-12-07",
   "directionConfirmed": true,
-  "productionReady": false,
+  "productionReady": true,
   "themeClass": "sf-theme sf-theme-pixel-art",
   "legacyThemeClass": "sf-theme-meadow",
   "design": "styles/pixel-art/DESIGN.md",
@@ -43,20 +43,66 @@
       "artifact": "dist-v2/workbench-standalone.html",
       "artifactSha256": "452bd7ab4df5b0dc20680b9b8097194592f316d3d31d84cf2c0031ec9d2505b1",
       "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    },
+    "v2ReleaseAcceptance": {
+      "date": "2026-12-07",
+      "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+      "version": "2.0.0",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
     }
   },
   "evidence": {
-    "source": { "status": "passed", "reference": "styles/pixel-art/v2/skin.css" },
-    "api": { "status": "passed", "reference": "styles/pixel-art/USAGE.md" },
-    "independentPreview": { "status": "passed", "reference": "workbench/App.vue" },
-    "licenseAudit": { "status": "passed", "reference": "styles/pixel-art/assets-manifest.json" },
-    "interactionTests": { "status": "passed", "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml" },
-    "tokenAudit": { "status": "passed", "reference": "reports/v2-factory-audit.json" },
-    "visualAudit": { "status": "passed", "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据" },
-    "humanAcceptance": { "status": "passed", "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录" }
+    "source": {
+      "status": "passed",
+      "reference": "styles/pixel-art/v2/skin.css"
+    },
+    "api": {
+      "status": "passed",
+      "reference": "styles/pixel-art/USAGE.md"
+    },
+    "independentPreview": {
+      "status": "passed",
+      "reference": "workbench/App.vue"
+    },
+    "licenseAudit": {
+      "status": "passed",
+      "reference": "styles/pixel-art/v2/assets-manifest.json"
+    },
+    "interactionTests": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#25-真实浏览器实测orca-内置-chromium-浏览器直接加载离线-filedist-v2workbench-standalonehtml"
+    },
+    "tokenAudit": {
+      "status": "passed",
+      "reference": "reports/v2-factory-audit.json"
+    },
+    "visualAudit": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#3-归档截图证据"
+    },
+    "humanAcceptance": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    },
+    "crossProjectReuse": {
+      "status": "passed",
+      "reference": "examples-v2/pomodoro-v2/consumption-report.json"
+    },
+    "compatibility": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+    },
+    "releaseAcceptance": {
+      "status": "passed",
+      "date": "2026-12-07",
+      "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
+    }
   },
   "validation": {
     "stage3Report": "reports/2026-12-07-V2-STAGE3-MIGRATION.md",
-    "factoryAudit": "reports/v2-factory-audit.json"
+    "factoryAudit": "reports/v2-factory-audit.json",
+    "releaseReview": "reports/2026-12-07-V2-RELEASE-REVIEW.md",
+    "releaseAssessment": "reports/v2-style-release-assessment.json"
   }
 }

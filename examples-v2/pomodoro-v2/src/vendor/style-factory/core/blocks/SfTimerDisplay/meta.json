@@ -4,8 +4,8 @@
   "name": "TimerDisplay",
   "layer": "blocks",
   "engine": "native",
-  "version": "2.0.0-draft.1",
-  "status": "Verified",
+  "version": "2.0.0",
+  "status": "Stable",
   "description": "纯展示倒计时组合块，内部复用 SfButton，仅负责格式化显示与派发 start/pause/reset 动作，绝不内置时钟、存储或业务奖励。",
   "anatomy": {
     "component": "timer-display",
@@ -65,6 +65,20 @@
     "humanAcceptance": {
       "status": "passed",
       "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    },
+    "crossProjectReuse": {
+      "status": "passed",
+      "reference": "examples-v2/pomodoro-v2/consumption-report.json"
+    },
+    "compatibility": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+    },
+    "releaseAcceptance": {
+      "status": "passed",
+      "date": "2026-12-07",
+      "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
     }
   }
 }

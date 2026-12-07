@@ -81,6 +81,12 @@ body {
   color: #7c4b0c;
 }
 
+.wb-badge--stable {
+  background: #e9f6ec;
+  border-color: #5b9e6c;
+  color: #1f5c31;
+}
+
 .wb-badge--reka {
   background: #efeaff;
   border-color: #a995d6;

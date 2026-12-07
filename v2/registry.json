@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "factoryVersion": "2.0.0-alpha.1",
+  "factoryVersion": "2.0.0",
   "updatedAt": "2026-12-07",
   "lifecycle": [
     "Draft",
@@ -33,8 +33,8 @@
         "name": "Button",
         "layer": "components",
         "engine": "native",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "button",
           "parts": [
@@ -64,7 +64,7 @@
           {
             "path": "core/components/SfButton/meta.json",
             "role": "meta",
-            "sha256": "cd5cac968c5cf3680e9c3eb288650513232f740d51e37d46d76cfa881267b27b"
+            "sha256": "abb7062e8a008fdecb1b3cf59aacd52f506cb773eff1cf9b5aef282c7a3d1b16"
           }
         ],
         "evidence": {
@@ -99,6 +99,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       },
@@ -107,8 +121,8 @@
         "name": "Checkbox",
         "layer": "components",
         "engine": "native",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "checkbox",
           "parts": [
@@ -139,7 +153,7 @@
           {
             "path": "core/components/SfCheckbox/meta.json",
             "role": "meta",
-            "sha256": "718eb10bd07a8e4c55957ca1def16c8df1a06e95989eb457bb7a033ee3837646"
+            "sha256": "71821b5fb48f61f77a146b7cf7b70a536c1f32bd807804af6d6b1bdd4c15e297"
           }
         ],
         "evidence": {
@@ -174,6 +188,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       },
@@ -182,8 +210,8 @@
         "name": "DateInput",
         "layer": "components",
         "engine": "native",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "date-input",
           "parts": [
@@ -215,7 +243,7 @@
           {
             "path": "core/components/SfDateInput/meta.json",
             "role": "meta",
-            "sha256": "f98710e12d554fc3821d4040a586c2e848dc1788b9212feee154e3d962fa6fbe"
+            "sha256": "795071ee6d91ff2adfe85f339c9d0bdfbe7871c854f72e17bb50072870eb1525"
           }
         ],
         "evidence": {
@@ -250,6 +278,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       },
@@ -258,8 +300,8 @@
         "name": "Dialog",
         "layer": "components",
         "engine": "reka-ui",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "dialog",
           "parts": [
@@ -298,7 +340,7 @@
           {
             "path": "core/components/SfDialog/meta.json",
             "role": "meta",
-            "sha256": "2cd9caaaff2576839c4c35fd4840f9161f9451cfa8b1701ba4b3e2cb6d32a23e"
+            "sha256": "1b58eb01a78e290d5fbfa6d17ad7257b74d3b1b210015b139664482bd16ae763"
           }
         ],
         "evidence": {
@@ -333,6 +375,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       },
@@ -341,8 +397,8 @@
         "name": "Input",
         "layer": "components",
         "engine": "native",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "input",
           "parts": [
@@ -374,7 +430,7 @@
           {
             "path": "core/components/SfInput/meta.json",
             "role": "meta",
-            "sha256": "9fd5b83784cb9732f88ee7b87058ae9b0b3caa4ebb171e6e9943dce7d6c7520a"
+            "sha256": "1a6c9f28eb1ce5be56a0e8cda181899ba058a2c159544d5d0c45b219e803aa7c"
           }
         ],
         "evidence": {
@@ -409,6 +465,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       },
@@ -417,8 +487,8 @@
         "name": "Panel",
         "layer": "components",
         "engine": "native",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "panel",
           "parts": [
@@ -447,7 +517,7 @@
           {
             "path": "core/components/SfPanel/meta.json",
             "role": "meta",
-            "sha256": "6d1f433b972f71d26328007d29fb575366975507347853d9f0f363da5d697dc7"
+            "sha256": "f6066a4e186412b959e403085767b4512be66a64919b16342d7ad785a0597d99"
           }
         ],
         "evidence": {
@@ -482,6 +552,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       },
@@ -490,8 +574,8 @@
         "name": "Progress",
         "layer": "components",
         "engine": "native",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "progress",
           "parts": [
@@ -524,7 +608,7 @@
           {
             "path": "core/components/SfProgress/meta.json",
             "role": "meta",
-            "sha256": "3d4584d5fae394419ce9276f7fbcbce7db3fa63ec962492a0f400fc47c62bd27"
+            "sha256": "31ba0a2e4d89b9ce74ad1724fbc1f2aa9e3a2846133dd6d6bae22e24258c82ec"
           }
         ],
         "evidence": {
@@ -559,6 +643,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       },
@@ -567,8 +665,8 @@
         "name": "Select",
         "layer": "components",
         "engine": "native",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "select",
           "parts": [
@@ -602,7 +700,7 @@
           {
             "path": "core/components/SfSelect/meta.json",
             "role": "meta",
-            "sha256": "fc9b74a24f1ebe8ac2f51c452d63b270103dc698e5f5de3e19dc47524b9aa011"
+            "sha256": "7cd9815681f4c74a87558517d314619c49ba2eabf82dd0d93325ccb5c53b01e0"
           }
         ],
         "evidence": {
@@ -637,6 +735,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       },
@@ -645,8 +757,8 @@
         "name": "Tabs",
         "layer": "components",
         "engine": "reka-ui",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "tabs",
           "parts": [
@@ -679,7 +791,7 @@
           {
             "path": "core/components/SfTabs/meta.json",
             "role": "meta",
-            "sha256": "4ba1b32bed724ac8a3abb31c50021f0ae729455bd30037c1fa3f326bb03e40b2"
+            "sha256": "89ff353dc3525eb5f850a2a327c4c784823ec39dfaf39e5d16cfa711ce14b181"
           }
         ],
         "evidence": {
@@ -714,6 +826,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       }
@@ -724,8 +850,8 @@
         "name": "TimerDisplay",
         "layer": "blocks",
         "engine": "native",
-        "version": "2.0.0-draft.1",
-        "status": "Verified",
+        "version": "2.0.0",
+        "status": "Stable",
         "anatomy": {
           "component": "timer-display",
           "parts": [
@@ -760,7 +886,7 @@
           {
             "path": "core/blocks/SfTimerDisplay/meta.json",
             "role": "meta",
-            "sha256": "575f3198b755998910ef4249c4c3daae66c70356498cec62b531110e71a2ae56"
+            "sha256": "c2cfbd6f1015774513fd901073533b5606672d75d51cdaea29ce33e66f8b258d"
           }
         ],
         "evidence": {
@@ -795,6 +921,20 @@
           "humanAcceptance": {
             "status": "passed",
             "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+          },
+          "crossProjectReuse": {
+            "status": "passed",
+            "reference": "examples-v2/pomodoro-v2/consumption-report.json"
+          },
+          "compatibility": {
+            "status": "passed",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+          },
+          "releaseAcceptance": {
+            "status": "passed",
+            "date": "2026-12-07",
+            "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+            "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
           }
         }
       }
@@ -806,10 +946,10 @@
       "name": "夜读掌机",
       "themeClass": "sf-theme sf-theme-night-handheld",
       "legacyThemeClass": "sf-theme-night-handheld",
-      "version": "2.0.0-draft.3",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "directionConfirmed": true,
-      "productionReady": false,
+      "productionReady": true,
       "businessThemes": [],
       "design": "styles/night-handheld/DESIGN.md",
       "usage": "styles/night-handheld/USAGE.md",
@@ -837,8 +977,8 @@
           "name": "Night Handheld Hardware Frame",
           "layer": "extensions",
           "engine": "native",
-          "version": "2.0.0-draft.1",
-          "status": "Verified",
+          "version": "2.0.0",
+          "status": "Stable",
           "anatomy": {
             "component": "night-handheld-frame",
             "parts": [
@@ -871,7 +1011,7 @@
             {
               "path": "styles/night-handheld/v2/extensions/NightHandheldFrame/meta.json",
               "role": "meta",
-              "sha256": "13431ab8059c532b65e0a6c63fdd0c4d75f806dd999f1fcc1235e16da3d1d04f"
+              "sha256": "1fe0bae47366c1fa1478dd7c87195b26b7608f87f401a2fa0541cabf9f6578e1"
             }
           ],
           "evidence": {
@@ -906,6 +1046,20 @@
             "humanAcceptance": {
               "status": "passed",
               "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+            },
+            "crossProjectReuse": {
+              "status": "passed",
+              "reference": "examples-v2/reading-v2/consumption-report.json"
+            },
+            "compatibility": {
+              "status": "passed",
+              "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+            },
+            "releaseAcceptance": {
+              "status": "passed",
+              "date": "2026-12-07",
+              "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+              "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
             }
           }
         },
@@ -914,8 +1068,8 @@
           "name": "Night Handheld Milestone Strip",
           "layer": "extensions",
           "engine": "native",
-          "version": "2.0.0-draft.1",
-          "status": "Verified",
+          "version": "2.0.0",
+          "status": "Stable",
           "anatomy": {
             "component": "night-milestone",
             "parts": [
@@ -945,7 +1099,7 @@
             {
               "path": "styles/night-handheld/v2/extensions/NightMilestone/meta.json",
               "role": "meta",
-              "sha256": "4e0ebd2cb301588b70fcf1fcbd90a9db251999c7910ca70b1820e9c61902aa22"
+              "sha256": "e1d49958f222bfa1a295f12eadf74448c97e11cf9283186881faad1bb2d72c87"
             }
           ],
           "evidence": {
@@ -980,6 +1134,20 @@
             "humanAcceptance": {
               "status": "passed",
               "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+            },
+            "crossProjectReuse": {
+              "status": "passed",
+              "reference": "examples-v2/reading-v2/consumption-report.json"
+            },
+            "compatibility": {
+              "status": "passed",
+              "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+            },
+            "releaseAcceptance": {
+              "status": "passed",
+              "date": "2026-12-07",
+              "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+              "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
             }
           }
         }
@@ -998,11 +1166,19 @@
           "artifact": "dist-v2/workbench-standalone.html",
           "artifactSha256": "452bd7ab4df5b0dc20680b9b8097194592f316d3d31d84cf2c0031ec9d2505b1",
           "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "v2ReleaseAcceptance": {
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "version": "2.0.0",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "validation": {
         "stage3Report": "reports/2026-12-07-V2-STAGE3-MIGRATION.md",
-        "factoryAudit": "reports/v2-factory-audit.json"
+        "factoryAudit": "reports/v2-factory-audit.json",
+        "releaseReview": "reports/2026-12-07-V2-RELEASE-REVIEW.md",
+        "releaseAssessment": "reports/v2-style-release-assessment.json"
       }
     },
     {
@@ -1011,10 +1187,10 @@
       "variant": "meadow",
       "themeClass": "sf-theme sf-theme-pixel-art",
       "legacyThemeClass": "sf-theme-meadow",
-      "version": "2.0.0-draft.2",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "directionConfirmed": true,
-      "productionReady": false,
+      "productionReady": true,
       "businessThemes": [
         "tomato"
       ],
@@ -1052,8 +1228,8 @@
             "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt"
           ],
           "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce",
-          "status": "Implemented",
-          "browserVerified": false
+          "status": "Stable",
+          "browserVerified": true
         }
       ],
       "acceptance": {
@@ -1069,11 +1245,19 @@
           "artifact": "dist-v2/workbench-standalone.html",
           "artifactSha256": "452bd7ab4df5b0dc20680b9b8097194592f316d3d31d84cf2c0031ec9d2505b1",
           "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+        },
+        "v2ReleaseAcceptance": {
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "version": "2.0.0",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "validation": {
         "stage3Report": "reports/2026-12-07-V2-STAGE3-MIGRATION.md",
-        "factoryAudit": "reports/v2-factory-audit.json"
+        "factoryAudit": "reports/v2-factory-audit.json",
+        "releaseReview": "reports/2026-12-07-V2-RELEASE-REVIEW.md",
+        "releaseAssessment": "reports/v2-style-release-assessment.json"
       }
     },
     {

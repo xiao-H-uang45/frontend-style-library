@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "styleVersion": "2.0.0",
+  "assets": [
+    {
+      "id": "fusion-pixel-12-zh-hans",
+      "kind": "font",
+      "path": "styles/pixel-art/assets/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.woff2",
+      "author": "TakWolf and upstream font authors",
+      "source": "https://github.com/TakWolf/fusion-pixel-font",
+      "license": "OFL-1.1",
+      "licenses": [
+        "styles/pixel-art/assets/fonts/fusion-pixel/OFL.txt",
+        "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/ark-pixel.txt",
+        "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/cubic-11.txt",
+        "styles/pixel-art/assets/fonts/fusion-pixel/LICENSES/galmuri.txt"
+      ],
+      "sha256": "037fb51624ec39500a6be28f7eac4aa6a8c9366205b2344dd2b4f182879519ce",
+      "version": "unknown upstream build; exact bytes hashed",
+      "state": "Stable",
+      "status": "Stable",
+      "browserVerified": true,
+      "nativePixelSize": 12,
+      "usage": "short headings and numerals; system font for body",
+      "commercialUse": "per included OFL text",
+      "redistribution": "with original notices and applicable OFL conditions",
+      "modified": false
+    }
+  ],
+  "productionReady": true,
+  "evidence": {
+    "browserVerification": "reports/2026-12-07-V2-RELEASE-REVIEW.md#23-真实浏览器端到端实测orca-内置-chromium直接加载-file-离线单文件",
+    "releaseAcceptance": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
+  },
+  "sceneAssets": "Original tomato business study remains in apps/gallery; P06 general-purpose artwork pack remains out of V2.0.0 scope."
+}

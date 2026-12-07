@@ -36,7 +36,10 @@ function createTempFactorySandbox() {
     'styles/night-handheld/assets-manifest.json',
     'styles/soft-aura/v2',
     'reports/2026-12-07-V2-STAGE3-MIGRATION.md',
-    'reports/v2-factory-audit.json'
+    'reports/2026-12-07-V2-RELEASE-REVIEW.md',
+    'reports/v2-factory-audit.json',
+    'examples-v2/pomodoro-v2/consumption-report.json',
+    'examples-v2/reading-v2/consumption-report.json'
   ]) {
     cpSync(join(REPO_ROOT, rel), join(dir, rel), { recursive: true })
   }
@@ -150,29 +153,37 @@ test('build-tokens detects drift, missing L1 keys, <44px control height, forbidd
   }
 })
 
-test('build-registry verifies real V2 registry, SHA-256 hashes, 3 styles, NightHandheldFrame extension, and catches circular deps', () => {
+test('build-registry verifies real V2.0.0 Stable registry, SHA-256 hashes, 3 styles, NightHandheldFrame extension, and catches circular deps', () => {
   const res = buildRegistry({ root: REPO_ROOT, check: true })
   assert.equal(res.ok, true)
   const reg = JSON.parse(readFileSync(join(REPO_ROOT, 'v2/registry.json'), 'utf8'))
   assert.equal(reg.schemaVersion, 2)
+  assert.equal(reg.factoryVersion, '2.0.0')
   assert.equal(reg.styles.length, 3)
-  for (const style of reg.styles) {
-    assert.notEqual(style.status, 'Stable')
-    assert.equal(style.productionReady, false)
-  }
+
   const pixelArt = reg.styles.find(s => s.id === 'pixel-art')
   assert.ok(pixelArt)
-  assert.equal(pixelArt.status, 'Verified')
+  assert.equal(pixelArt.version, '2.0.0')
+  assert.equal(pixelArt.status, 'Stable')
+  assert.equal(pixelArt.directionConfirmed, true)
+  assert.equal(pixelArt.productionReady, true)
+  assert.ok(pixelArt.assets.some(a => a.id === 'fusion-pixel-12-zh-hans' && a.status === 'Stable'))
+
   const handheld = reg.styles.find(s => s.id === 'night-handheld')
   assert.ok(handheld)
-  assert.equal(handheld.status, 'Verified')
-  assert.ok(handheld.extensions.some(e => e.id === 'NightHandheldFrame' && e.status === 'Verified'))
-  assert.ok(handheld.extensions.some(e => e.id === 'NightMilestone' && e.status === 'Verified'))
+  assert.equal(handheld.version, '2.0.0')
+  assert.equal(handheld.status, 'Stable')
+  assert.equal(handheld.directionConfirmed, true)
+  assert.equal(handheld.productionReady, true)
+  assert.ok(handheld.extensions.some(e => e.id === 'NightHandheldFrame' && e.version === '2.0.0' && e.status === 'Stable'))
+  assert.ok(handheld.extensions.some(e => e.id === 'NightMilestone' && e.version === '2.0.0' && e.status === 'Stable'))
+
   assert.equal(reg.core.components.length, 9)
   assert.equal(reg.core.blocks.length, 1)
   assert.equal(reg.core.blocks[0].id, 'SfTimerDisplay')
   for (const item of [...reg.core.components, ...reg.core.blocks]) {
-    assert.equal(item.status, 'Verified', `${item.id} should be Verified after Stage 3 human visual acceptance`)
+    assert.equal(item.version, '2.0.0', `${item.id} should be released as 2.0.0`)
+    assert.equal(item.status, 'Stable', `${item.id} should be Stable after V2.0.0 release acceptance`)
   }
 
   const softAura = reg.styles.find(s => s.id === 'soft-aura')
@@ -478,22 +489,8 @@ test('sync-consumer real Stage 2 molds (SfButton/SfPanel/SfDialog) full Monorepo
       dependencies: { vue: '3.5.33', 'reka-ui': '2.12.0' }
     }, null, 2))
 
-    // 1. --require-stable rejects Implemented (non-Stable) Stage 2 molds and style
-    assert.throws(
-      () => initConsumer({
-        source: REPO_ROOT,
-        target: webTarget,
-        lock: webLock,
-        style: 'pixel-art',
-        components: ['SfDialog'],
-        accent: 'tomato',
-        withFonts: true,
-        requireStable: true
-      }),
-      /--require-stable rejected non-Stable/
-    )
-
-    // 2. init pixel-art with SfDialog -> auto-expands internalDeps ["SfButton"], declares reka-ui, records registrySha256
+    // 1. init pixel-art with SfDialog under --require-stable succeeds for V2.0.0 Stable,
+    //    auto-expands internalDeps ["SfButton"], declares reka-ui, and records registrySha256
     const initCli = runSyncCli([
       'init',
       '--source', REPO_ROOT,
@@ -502,14 +499,18 @@ test('sync-consumer real Stage 2 molds (SfButton/SfPanel/SfDialog) full Monorepo
       '--style', 'pixel-art',
       '--components', 'SfDialog',
       '--accent', 'tomato',
-      '--with-fonts'
+      '--with-fonts',
+      '--require-stable'
     ])
     assert.equal(initCli.status, 0, initCli.stderr)
 
     const lockDoc = JSON.parse(readFileSync(webLock, 'utf8'))
     assert.equal(lockDoc.schemaVersion, 2)
+    assert.equal(lockDoc.source.factoryVersion, '2.0.0')
+    assert.equal(lockDoc.source.requireStable, true)
     assert.equal(lockDoc.style.id, 'pixel-art')
-    assert.equal(lockDoc.style.status, 'Verified')
+    assert.equal(lockDoc.style.version, '2.0.0')
+    assert.equal(lockDoc.style.status, 'Stable')
     assert.equal(lockDoc.style.businessTheme, 'tomato')
     assert.ok(/^[a-f0-9]{64}$/.test(lockDoc.source.registrySha256))
     assert.deepEqual(lockDoc.components.map(c => c.id), ['SfButton', 'SfDialog'])
@@ -574,18 +575,6 @@ test('sync-consumer real Stage 2 molds (SfButton/SfPanel/SfDialog) full Monorepo
       dependencies: { vue: '3.5.33', 'reka-ui': '2.12.0' }
     }, null, 2))
 
-    assert.throws(
-      () => initConsumer({
-        source: REPO_ROOT,
-        target: handheldTarget,
-        lock: handheldLock,
-        style: 'night-handheld',
-        components: ['SfButton', 'SfPanel', 'SfDialog'],
-        requireStable: true
-      }),
-      /--require-stable rejected non-Stable/
-    )
-
     const initNight = runSyncCli([
       'init',
       '--source', REPO_ROOT,
@@ -594,12 +583,15 @@ test('sync-consumer real Stage 2 molds (SfButton/SfPanel/SfDialog) full Monorepo
       '--style', 'night-handheld',
       '--components', 'SfButton,SfPanel,SfDialog',
       '--extensions', 'NightHandheldFrame',
-      '--no-fonts'
+      '--no-fonts',
+      '--require-stable'
     ])
     assert.equal(initNight.status, 0, initNight.stderr)
     const nightLockDoc = JSON.parse(readFileSync(handheldLock, 'utf8'))
+    assert.equal(nightLockDoc.source.requireStable, true)
     assert.equal(nightLockDoc.style.id, 'night-handheld')
-    assert.equal(nightLockDoc.style.status, 'Verified')
+    assert.equal(nightLockDoc.style.version, '2.0.0')
+    assert.equal(nightLockDoc.style.status, 'Stable')
     assert.ok(nightLockDoc.files.some(f => f.sourcePath === 'styles/night-handheld/v2/skin.css'))
     assert.ok(nightLockDoc.files.some(f => f.sourcePath === 'styles/night-handheld/v2/extensions/NightHandheldFrame/NightHandheldFrame.vue'))
     assert.deepEqual(nightLockDoc.components.map(c => c.id), ['SfButton', 'SfDialog', 'SfPanel'])
@@ -686,7 +678,8 @@ test('Stage 3 end-to-end consumer sync across two distinct business sandboxes (B
       '--style', 'pixel-art',
       '--accent', 'tomato',
       '--components', 'SfPanel,SfProgress,SfTabs,SfDialog,SfTimerDisplay,SfDateInput',
-      '--with-fonts'
+      '--with-fonts',
+      '--require-stable'
     ])
     assert.equal(initA.status, 0, initA.stderr)
 
@@ -761,7 +754,8 @@ test('Stage 3 end-to-end consumer sync across two distinct business sandboxes (B
       '--style', 'night-handheld',
       '--components', 'SfPanel,SfInput,SfSelect,SfCheckbox,SfProgress,SfDialog',
       '--extensions', 'NightHandheldFrame,NightMilestone',
-      '--no-fonts'
+      '--no-fonts',
+      '--require-stable'
     ])
     assert.equal(initB.status, 0, initB.stderr)
 
@@ -814,12 +808,14 @@ test('Stage 3 end-to-end consumer sync across two distinct business sandboxes (B
   }
 })
 
-test('skills/style-consumer/scripts/inspect-style.mjs supports V2 registry (schemaVersion: 2), verifies hashes, and respects --require-stable', () => {
-  const pixel = inspectStyle(REPO_ROOT, 'pixel-art', { registry: 'v2/registry.json' })
+test('skills/style-consumer/scripts/inspect-style.mjs supports V2 registry (schemaVersion: 2), verifies hashes, allows Stable styles under --require-stable, and still blocks Draft soft-aura', () => {
+  const pixel = inspectStyle(REPO_ROOT, 'pixel-art', { registry: 'v2/registry.json', requireStable: true })
   assert.equal(pixel.schemaVersion, 2)
+  assert.equal(pixel.factoryVersion, '2.0.0')
   assert.equal(pixel.style.id, 'pixel-art')
-  assert.equal(pixel.style.status, 'Verified')
-  assert.equal(pixel.style.productionReady, false)
+  assert.equal(pixel.style.version, '2.0.0')
+  assert.equal(pixel.style.status, 'Stable')
+  assert.equal(pixel.style.productionReady, true)
   assert.deepEqual(pixel.style.businessThemes, ['tomato'])
   assert.ok(pixel.runtimeContract.vue)
   assert.ok(pixel.runtimeContract['reka-ui'])
@@ -827,33 +823,37 @@ test('skills/style-consumer/scripts/inspect-style.mjs supports V2 registry (sche
   assert.equal(pixel.core.blocks.length, 1)
   assert.equal(pixel.core.blocks[0].id, 'SfTimerDisplay')
   assert.equal(pixel.assets.length, 1)
+  assert.equal(pixel.assets[0].status, 'Stable')
   assert.ok(pixel.verifiedHashes >= 35)
 
-  const handheld = inspectStyle(REPO_ROOT, 'night-handheld', { registry: 'v2/registry.json' })
+  const handheld = inspectStyle(REPO_ROOT, 'night-handheld', { registry: 'v2/registry.json', requireStable: true })
   assert.equal(handheld.schemaVersion, 2)
   assert.equal(handheld.style.id, 'night-handheld')
+  assert.equal(handheld.style.version, '2.0.0')
+  assert.equal(handheld.style.status, 'Stable')
+  assert.equal(handheld.style.productionReady, true)
   assert.deepEqual(handheld.extensions.map(e => e.id), ['NightHandheldFrame', 'NightMilestone'])
 
   const softAura = inspectStyle(REPO_ROOT, 'soft-aura', { registry: 'v2/registry.json' })
   assert.equal(softAura.style.status, 'Draft')
   assert.equal(softAura.style.directionConfirmed, false)
+  assert.equal(softAura.style.productionReady, false)
 
-  // --require-stable blocks all non-Stable V2 styles
-  for (const id of ['pixel-art', 'night-handheld', 'soft-aura']) {
-    assert.throws(
-      () => inspectStyle(REPO_ROOT, id, { registry: 'v2/registry.json', requireStable: true }),
-      /not Stable/
-    )
-  }
+  // --require-stable still accurately rejects Draft soft-aura
+  assert.throws(
+    () => inspectStyle(REPO_ROOT, 'soft-aura', { registry: 'v2/registry.json', requireStable: true }),
+    /not Stable/
+  )
 
-  // CLI mode with --registry v2/registry.json
+  // CLI mode with --registry v2/registry.json --require-stable
   const cliOut = execFileSync(
     process.execPath,
-    [join(REPO_ROOT, 'skills/style-consumer/scripts/inspect-style.mjs'), REPO_ROOT, 'night-handheld', '--registry', 'v2/registry.json'],
+    [join(REPO_ROOT, 'skills/style-consumer/scripts/inspect-style.mjs'), REPO_ROOT, 'night-handheld', '--registry', 'v2/registry.json', '--require-stable'],
     { encoding: 'utf8' }
   )
   const parsedCli = JSON.parse(cliOut)
   assert.equal(parsedCli.schemaVersion, 2)
+  assert.equal(parsedCli.style.status, 'Stable')
   assert.equal(parsedCli.extensions.length, 2)
 
   // Tamper check on V2 registry file hash

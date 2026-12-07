@@ -16,35 +16,122 @@
     "桌面 1280px 与移动 390px 窄屏下掌机外壳与屏内控件均无裁切、零横向溢出，支持离线零外链单文件导出"
   ],
   "criticalInteractions": [
-    { "id": "reading-dialog-empty-validation", "description": "打开新增夜读任务弹窗后空提交，触发 SfInput 错误态与 role=\"alert\" 提示" },
-    { "id": "reading-dialog-add-long-zh", "description": "填入超长中文书名/章节、目标日期与优先级保存，列表新增且进度条与 NightMilestone 实时刷新" },
-    { "id": "reading-checkbox-item-and-indeterminate", "description": "勾选单条夜读任务与顶部全选/半选复选框（indeterminate），实时同步完成率与里程碑文案" },
-    { "id": "reading-tabs-keyboard-nav", "description": "使用键盘 ArrowRight/ArrowLeft/Home/End 在今日书单、筛选查询、打卡说明之间切换" },
-    { "id": "reading-filter-status-priority", "description": "在筛选查询标签页按状态与优先级筛选阅读清单" },
-    { "id": "reading-persistence-localstorage", "description": "新增与打卡状态写入 localStorage，刷新页面后正确恢复" },
-    { "id": "reading-handheld-frame-responsive", "description": "桌面与 390px 窄屏下 NightHandheldFrame 机身、内屏与按钮无裁切、零横向溢出" }
+    {
+      "id": "reading-dialog-empty-validation",
+      "description": "打开新增夜读任务弹窗后空提交，触发 SfInput 错误态与 role=\"alert\" 提示"
+    },
+    {
+      "id": "reading-dialog-add-long-zh",
+      "description": "填入超长中文书名/章节、目标日期与优先级保存，列表新增且进度条与 NightMilestone 实时刷新"
+    },
+    {
+      "id": "reading-checkbox-item-and-indeterminate",
+      "description": "勾选单条夜读任务与顶部全选/半选复选框（indeterminate），实时同步完成率与里程碑文案"
+    },
+    {
+      "id": "reading-tabs-keyboard-nav",
+      "description": "使用键盘 ArrowRight/ArrowLeft/Home/End 在今日书单、筛选查询、打卡说明之间切换"
+    },
+    {
+      "id": "reading-filter-status-priority",
+      "description": "在筛选查询标签页按状态与优先级筛选阅读清单"
+    },
+    {
+      "id": "reading-persistence-localstorage",
+      "description": "新增与打卡状态写入 localStorage，刷新页面后正确恢复"
+    },
+    {
+      "id": "reading-handheld-frame-responsive",
+      "description": "桌面与 390px 窄屏下 NightHandheldFrame 机身、内屏与按钮无裁切、零横向溢出"
+    }
   ],
   "style": {
     "id": "night-handheld",
     "variant": null,
     "businessTheme": null,
-    "version": "2.0.0-draft.3",
+    "version": "2.0.0",
     "registry": "v2/registry.json",
-    "status": "Verified",
-    "acceptanceScope": "Stage 3 离线检阅台人工视觉验收通过（SHA-256 452bd7ab...），当前处于 Verified 待 V2 正式发行复核"
+    "status": "Stable",
+    "acceptanceScope": "V2.0.0 正式发行已验收（Stable 2.0.0，已按 --require-stable 重新同步并导出离线单文件）"
   },
   "componentNeeds": [
-    { "need": "掌机实体外观主容器", "componentId": "NightHandheldFrame", "componentVersion": "2.0.0-draft.1", "layer": "extensions", "reason": "承载整页主交互屏与钴蓝实体机身装饰，100% 复用风格专属扩展件" },
-    { "need": "屏内阅读里程碑徽章条", "componentId": "NightMilestone", "componentVersion": "2.0.0-draft.1", "layer": "extensions", "reason": "根据阅读完成度实时渲染里程碑等级与提示文案" },
-    { "need": "3D 实体键帽动作按钮", "componentId": "SfButton", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "由 sync-consumer 经 SfDialog 自动展开，承载新增任务、筛选重置与弹窗提交" },
-    { "need": "屏内分组卡片容器", "componentId": "SfPanel", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "承载书单列表、筛选结果与打卡说明卡片" },
-    { "need": "书名/章节文本输入与校验", "componentId": "SfInput", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "新增任务弹窗输入书名与章节，空提交展示 role=\"alert\" 错误提示" },
-    { "need": "目标完成日期选择", "componentId": "SfDateInput", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "新增任务弹窗与筛选面板使用原生日期选择" },
-    { "need": "优先级与状态筛选下拉", "componentId": "SfSelect", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "新增任务弹窗选择优先级，筛选面板按状态/优先级过滤" },
-    { "need": "阅读打卡与批量半选复选框", "componentId": "SfCheckbox", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "单条阅读完成勾选及顶部批量全选/半选态（indeterminate）控制" },
-    { "need": "阅读完成度进度条", "componentId": "SfProgress", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "呈现标志性 2px 夹心橘色轨道与当前完成百分比" },
-    { "need": "卡带托盘标签导航", "componentId": "SfTabs", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "切换今日书单、筛选查询与打卡说明三视图" },
-    { "need": "新增夜读任务弹窗", "componentId": "SfDialog", "componentVersion": "2.0.0-draft.1", "layer": "components", "reason": "Reka UI 模态框承载深色液晶标题带表单与 Escape 焦点恢复" }
+    {
+      "need": "掌机实体外观主容器",
+      "componentId": "NightHandheldFrame",
+      "componentVersion": "2.0.0",
+      "layer": "extensions",
+      "reason": "承载整页主交互屏与钴蓝实体机身装饰，100% 复用风格专属扩展件"
+    },
+    {
+      "need": "屏内阅读里程碑徽章条",
+      "componentId": "NightMilestone",
+      "componentVersion": "2.0.0",
+      "layer": "extensions",
+      "reason": "根据阅读完成度实时渲染里程碑等级与提示文案"
+    },
+    {
+      "need": "3D 实体键帽动作按钮",
+      "componentId": "SfButton",
+      "componentVersion": "2.0.0",
+      "layer": "components",
+      "reason": "由 sync-consumer 经 SfDialog 自动展开，承载新增任务、筛选重置与弹窗提交"
+    },
+    {
+      "need": "屏内分组卡片容器",
+      "componentId": "SfPanel",
+      "componentVersion": "2.0.0",
+      "layer": "components",
+      "reason": "承载书单列表、筛选结果与打卡说明卡片"
+    },
+    {
+      "need": "书名/章节文本输入与校验",
+      "componentId": "SfInput",
+      "componentVersion": "2.0.0",
+      "layer": "components",
+      "reason": "新增任务弹窗输入书名与章节，空提交展示 role=\"alert\" 错误提示"
+    },
+    {
+      "need": "目标完成日期选择",
+      "componentId": "SfDateInput",
+      "componentVersion": "2.0.0",
+      "layer": "components",
+      "reason": "新增任务弹窗与筛选面板使用原生日期选择"
+    },
+    {
+      "need": "优先级与状态筛选下拉",
+      "componentId": "SfSelect",
+      "componentVersion": "2.0.0",
+      "layer": "components",
+      "reason": "新增任务弹窗选择优先级，筛选面板按状态/优先级过滤"
+    },
+    {
+      "need": "阅读打卡与批量半选复选框",
+      "componentId": "SfCheckbox",
+      "componentVersion": "2.0.0",
+      "layer": "components",
+      "reason": "单条阅读完成勾选及顶部批量全选/半选态（indeterminate）控制"
+    },
+    {
+      "need": "阅读完成度进度条",
+      "componentId": "SfProgress",
+      "componentVersion": "2.0.0",
+      "layer": "components",
+      "reason": "呈现标志性 2px 夹心橘色轨道与当前完成百分比"
+    },
+    {
+      "need": "卡带托盘标签导航",
+      "componentId": "SfTabs",
+      "componentVersion": "2.0.0",
+      "layer": "components",
+      "reason": "切换今日书单、筛选查询与打卡说明三视图"
+    },
+    {
+      "need": "新增夜读任务弹窗",
+      "componentId": "SfDialog",
+      "componentVersion": "2.0.0",
+      "layer": "components",
+      "reason": "Reka UI 模态框承载深色液晶标题带表单与 Escape 焦点恢复"
+    }
   ],
   "applicableExistingKinds": [
     "SfButton",
@@ -60,8 +147,16 @@
     "NightMilestone"
   ],
   "businessOnly": [
-    { "name": "readingChecklistStoreAndMilestoneRules", "location": "examples-v2/reading-v2/src/logic.ts", "reason": "书单增删改查、批量全选/半选计算、筛选条件、里程碑文案推导与 localStorage 持久化属于业务逻辑" },
-    { "name": "nightSkyHeaderIllustration", "location": "examples-v2/reading-v2/src/App.vue", "reason": "基于 --sf-art-night-* 令牌绘制的屏内微型夜空装饰条，属当前业务专属视觉点缀" }
+    {
+      "name": "readingChecklistStoreAndMilestoneRules",
+      "location": "examples-v2/reading-v2/src/logic.ts",
+      "reason": "书单增删改查、批量全选/半选计算、筛选条件、里程碑文案推导与 localStorage 持久化属于业务逻辑"
+    },
+    {
+      "name": "nightSkyHeaderIllustration",
+      "location": "examples-v2/reading-v2/src/App.vue",
+      "reason": "基于 --sf-art-night-* 令牌绘制的屏内微型夜空装饰条，属当前业务专属视觉点缀"
+    }
   ],
   "missingCapabilities": []
 }

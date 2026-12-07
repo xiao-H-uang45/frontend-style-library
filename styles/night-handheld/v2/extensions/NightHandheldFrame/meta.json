@@ -4,8 +4,8 @@
   "name": "Night Handheld Hardware Frame",
   "layer": "extensions",
   "engine": "native",
-  "version": "2.0.0-draft.1",
-  "status": "Verified",
+  "version": "2.0.0",
+  "status": "Stable",
   "description": "夜读掌机专属物理机身外壳扩展件（钴蓝不对称圆角机身、顶部铭牌电源灯、12px 深色液晶屏框与底部装饰控制键），全部消费 V2 --sf-* / --sf-shell-* / --sf-art-* 令牌。",
   "anatomy": {
     "component": "night-handheld-frame",
@@ -63,6 +63,20 @@
     "humanAcceptance": {
       "status": "passed",
       "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    },
+    "crossProjectReuse": {
+      "status": "passed",
+      "reference": "examples-v2/reading-v2/consumption-report.json"
+    },
+    "compatibility": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+    },
+    "releaseAcceptance": {
+      "status": "passed",
+      "date": "2026-12-07",
+      "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
     }
   }
 }

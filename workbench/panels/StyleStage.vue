@@ -29,6 +29,7 @@ export type WorkbenchUiState =
 export interface StyleStageProps {
   styleId: WorkbenchStyleId
   styleName: string
+  styleVersion?: string
   styleStatus: string
   themeClass: string
   genreHint: string
@@ -218,7 +219,7 @@ function handleTimerReset(seconds = 1500) {
             class="wb-stage__status"
             :class="isDraft ? 'wb-stage__status--draft' : 'wb-stage__status--impl'"
           >
-            {{ styleStatus }}<template v-if="isDraft"> · 对照皮肤</template>
+            <template v-if="styleVersion">{{ styleVersion }} </template>{{ styleStatus }}<template v-if="isDraft"> · 对照皮肤</template>
           </span>
         </div>
         <p class="wb-stage__genre">{{ genreHint }}</p>
@@ -539,7 +540,7 @@ function handleTimerReset(seconds = 1500) {
     </component>
 
     <p v-if="isHandheld" class="wb-stage__ext-note" data-wb-handheld-ext-note>
-      <strong>专属硬件扩展（2 件）：</strong>外层钴蓝机身由 <code>NightHandheldFrame</code>（Implemented）提供，屏内里程碑条由 <code>NightMilestone</code>（Implemented）提供；其余 10 件 <code>core/components</code> 与 <code>core/blocks</code> 与另外两套风格共享同一份零分支源码。
+      <strong>专属硬件扩展（2 件）：</strong>外层钴蓝机身由 <code>NightHandheldFrame</code>（{{ styleVersion || '2.0.0' }} {{ styleStatus }}）提供，屏内里程碑条由 <code>NightMilestone</code>（{{ styleVersion || '2.0.0' }} {{ styleStatus }}）提供；其余 10 件 <code>core/components</code> 与 <code>core/blocks</code> 与另外两套风格共享同一份零分支源码。
     </p>
   </div>
 </template>

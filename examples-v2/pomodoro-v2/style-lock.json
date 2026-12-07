@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "syncedAt": "2026-12-07T08:14:05.850Z",
+  "syncedAt": "2026-12-07T08:45:16.559Z",
   "source": {
-    "factoryVersion": "2.0.0-alpha.1",
-    "commit": "1334b3b7166f37d8d3f7ad0e74dd0df97960978a",
-    "registrySha256": "902f5ff0d5b3bda79f8f3f42458b3a0180094d85cc4580dce3ceff542a319118",
-    "requireStable": false
+    "factoryVersion": "2.0.0",
+    "commit": "34446872fbfdbbf84554e502d90f18a26f74ccd7",
+    "registrySha256": "ec5644156626ddb3fad3da56a3a12aded14d2646f53f866ea266232133283c92",
+    "requireStable": true
   },
   "targetDir": "src/vendor/style-factory",
   "withFonts": true,
   "style": {
     "id": "pixel-art",
-    "version": "2.0.0-draft.2",
-    "status": "Verified",
+    "version": "2.0.0",
+    "status": "Stable",
     "themeClass": "sf-theme sf-theme-pixel-art",
     "businessTheme": "tomato"
   },
@@ -23,62 +23,62 @@
   "components": [
     {
       "id": "SfButton",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "native"
     },
     {
       "id": "SfCheckbox",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "native"
     },
     {
       "id": "SfDateInput",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "native"
     },
     {
       "id": "SfDialog",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "reka-ui"
     },
     {
       "id": "SfInput",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "native"
     },
     {
       "id": "SfPanel",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "native"
     },
     {
       "id": "SfProgress",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "native"
     },
     {
       "id": "SfSelect",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "native"
     },
     {
       "id": "SfTabs",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "reka-ui"
     },
     {
       "id": "SfTimerDisplay",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "engine": "native"
     }
   ],
@@ -101,7 +101,7 @@
       "sourcePath": "core/blocks/SfTimerDisplay/meta.json",
       "localPath": "src/vendor/style-factory/core/blocks/SfTimerDisplay/meta.json",
       "role": "meta",
-      "sha256": "575f3198b755998910ef4249c4c3daae66c70356498cec62b531110e71a2ae56"
+      "sha256": "c2cfbd6f1015774513fd901073533b5606672d75d51cdaea29ce33e66f8b258d"
     },
     {
       "sourcePath": "core/blocks/SfTimerDisplay/SfTimerDisplay.css",
@@ -119,7 +119,7 @@
       "sourcePath": "core/components/SfButton/meta.json",
       "localPath": "src/vendor/style-factory/core/components/SfButton/meta.json",
       "role": "meta",
-      "sha256": "cd5cac968c5cf3680e9c3eb288650513232f740d51e37d46d76cfa881267b27b"
+      "sha256": "abb7062e8a008fdecb1b3cf59aacd52f506cb773eff1cf9b5aef282c7a3d1b16"
     },
     {
       "sourcePath": "core/components/SfButton/SfButton.css",
@@ -137,7 +137,7 @@
       "sourcePath": "core/components/SfCheckbox/meta.json",
       "localPath": "src/vendor/style-factory/core/components/SfCheckbox/meta.json",
       "role": "meta",
-      "sha256": "718eb10bd07a8e4c55957ca1def16c8df1a06e95989eb457bb7a033ee3837646"
+      "sha256": "71821b5fb48f61f77a146b7cf7b70a536c1f32bd807804af6d6b1bdd4c15e297"
     },
     {
       "sourcePath": "core/components/SfCheckbox/SfCheckbox.css",
@@ -155,7 +155,7 @@
       "sourcePath": "core/components/SfDateInput/meta.json",
       "localPath": "src/vendor/style-factory/core/components/SfDateInput/meta.json",
       "role": "meta",
-      "sha256": "f98710e12d554fc3821d4040a586c2e848dc1788b9212feee154e3d962fa6fbe"
+      "sha256": "795071ee6d91ff2adfe85f339c9d0bdfbe7871c854f72e17bb50072870eb1525"
     },
     {
       "sourcePath": "core/components/SfDateInput/SfDateInput.css",
@@ -173,7 +173,7 @@
       "sourcePath": "core/components/SfDialog/meta.json",
       "localPath": "src/vendor/style-factory/core/components/SfDialog/meta.json",
       "role": "meta",
-      "sha256": "2cd9caaaff2576839c4c35fd4840f9161f9451cfa8b1701ba4b3e2cb6d32a23e"
+      "sha256": "1b58eb01a78e290d5fbfa6d17ad7257b74d3b1b210015b139664482bd16ae763"
     },
     {
       "sourcePath": "core/components/SfDialog/SfDialog.css",
@@ -191,7 +191,7 @@
       "sourcePath": "core/components/SfInput/meta.json",
       "localPath": "src/vendor/style-factory/core/components/SfInput/meta.json",
       "role": "meta",
-      "sha256": "9fd5b83784cb9732f88ee7b87058ae9b0b3caa4ebb171e6e9943dce7d6c7520a"
+      "sha256": "1a6c9f28eb1ce5be56a0e8cda181899ba058a2c159544d5d0c45b219e803aa7c"
     },
     {
       "sourcePath": "core/components/SfInput/SfInput.css",
@@ -209,7 +209,7 @@
       "sourcePath": "core/components/SfPanel/meta.json",
       "localPath": "src/vendor/style-factory/core/components/SfPanel/meta.json",
       "role": "meta",
-      "sha256": "6d1f433b972f71d26328007d29fb575366975507347853d9f0f363da5d697dc7"
+      "sha256": "f6066a4e186412b959e403085767b4512be66a64919b16342d7ad785a0597d99"
     },
     {
       "sourcePath": "core/components/SfPanel/SfPanel.css",
@@ -227,7 +227,7 @@
       "sourcePath": "core/components/SfProgress/meta.json",
       "localPath": "src/vendor/style-factory/core/components/SfProgress/meta.json",
       "role": "meta",
-      "sha256": "3d4584d5fae394419ce9276f7fbcbce7db3fa63ec962492a0f400fc47c62bd27"
+      "sha256": "31ba0a2e4d89b9ce74ad1724fbc1f2aa9e3a2846133dd6d6bae22e24258c82ec"
     },
     {
       "sourcePath": "core/components/SfProgress/SfProgress.css",
@@ -245,7 +245,7 @@
       "sourcePath": "core/components/SfSelect/meta.json",
       "localPath": "src/vendor/style-factory/core/components/SfSelect/meta.json",
       "role": "meta",
-      "sha256": "fc9b74a24f1ebe8ac2f51c452d63b270103dc698e5f5de3e19dc47524b9aa011"
+      "sha256": "7cd9815681f4c74a87558517d314619c49ba2eabf82dd0d93325ccb5c53b01e0"
     },
     {
       "sourcePath": "core/components/SfSelect/SfSelect.css",
@@ -263,7 +263,7 @@
       "sourcePath": "core/components/SfTabs/meta.json",
       "localPath": "src/vendor/style-factory/core/components/SfTabs/meta.json",
       "role": "meta",
-      "sha256": "4ba1b32bed724ac8a3abb31c50021f0ae729455bd30037c1fa3f326bb03e40b2"
+      "sha256": "89ff353dc3525eb5f850a2a327c4c784823ec39dfaf39e5d16cfa711ce14b181"
     },
     {
       "sourcePath": "core/components/SfTabs/SfTabs.css",

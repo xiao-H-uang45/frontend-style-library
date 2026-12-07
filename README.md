@@ -1,11 +1,20 @@
 # Frontend Style Factory
 
-个人前端风格资产流水线。V1 提供 Meadow 和夜读掌机，两套风格包均为 `0.1.0 Stable`。兼容范围见 [V1 发行记录](reports/2026-12-05-V1-RELEASE-REVIEW.md#正式发行验收)。
+个人前端风格资产流水线。V1 提供 Meadow 和夜读掌机，两套风格包均为 `0.1.0 Stable`；**V2.0.0 已正式发行**（10 件 `core/` 无皮肤模具 + 2 件 `night-handheld` 硬件扩展 + `pixel-art` / `night-handheld` V2 风格包均为 `2.0.0 Stable`，`soft-aura` 保持 `Draft` 对照），与 V1 资产严格物理隔离、零中断共存。兼容与验收范围见 [V1 发行记录](reports/2026-12-05-V1-RELEASE-REVIEW.md#正式发行验收) 与 [V2 发行复核表](reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收)。
 
 ```sh
+# V1 默认兼容检视（根 registry.json，schemaVersion: 1）
 node skills/style-consumer/scripts/inspect-style.mjs . pixel-art --require-stable
 node skills/style-consumer/scripts/inspect-style.mjs . night-handheld --require-stable
+
+# V2.0.0 Stable 检视与源码同步（v2/registry.json，schemaVersion: 2）
+node skills/style-consumer/scripts/inspect-style.mjs . pixel-art --registry v2/registry.json --require-stable
+node skills/style-consumer/scripts/inspect-style.mjs . night-handheld --registry v2/registry.json --require-stable
+node factory/sync-consumer.mjs init --source . --target <app>/src/vendor/style-factory --lock <app>/style-lock.json --style pixel-art --accent tomato --components SfPanel,SfDialog,SfTimerDisplay --with-fonts --require-stable
+node factory/sync-consumer.mjs verify --lock <app>/style-lock.json --json
 ```
+
+V2 工厂常用命令：`npm run v2:tokens`、`npm run v2:tokens:check`、`npm run v2:registry`、`npm run v2:registry:check`、`npm run v2:audit`、`npm run v2:test`、`npm run v2:workbench:export`、`npm run v2:typecheck:apps`、`npm run v2:export:apps`、`npm run v2:verify:apps`。离线检阅台与双业务实证产物位于 `dist-v2/`（`workbench-standalone.html`、`pomodoro-v2-standalone.html`、`reading-v2-standalone.html`）。
 
 2026-12-03 用户已确认田园番茄方向及按钮/配色基线。完整番茄业务模板已实现，复用九类组件；22 项 Node、24 项 DOM 测试及独立构建通过。已用真实浏览器验证计时、刷新、一次完成记账、原生弹窗与桌面/移动布局。完整番茄业务已获人工验收。两份项目内规范已独立调用；第二个学习任务管理器已完成，18 项业务测试与桌面/移动检查通过，修正版也已获人工验收。个人技能目录安装及部分完整验证仍未完成。
 

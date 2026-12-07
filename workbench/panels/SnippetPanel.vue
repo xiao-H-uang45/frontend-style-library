@@ -92,7 +92,12 @@ const syncCommand = computed(() => {
   if (props.accent) {
     parts.push(`  --accent ${props.accent} \\`)
   }
-  parts.push(props.styleId === 'pixel-art' ? '  --with-fonts' : '  --no-fonts')
+  if (props.styleId === 'soft-aura') {
+    parts.push('  --no-fonts')
+  } else {
+    parts.push(props.styleId === 'pixel-art' ? '  --with-fonts \\' : '  --no-fonts \\')
+    parts.push('  --require-stable')
+  }
   parts.push('')
   parts.push('# 校验只读同步区零篡改与许可完整（含自动展开 internalDeps 如 SfButton）：')
   parts.push(`node factory/sync-consumer.mjs verify --lock ${targetApp}/style-lock.json --json`)

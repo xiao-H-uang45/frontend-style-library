@@ -9,17 +9,17 @@
   },
   "consumedStyle": {
     "id": "pixel-art",
-    "version": "2.0.0-draft.2",
-    "status": "Verified",
+    "version": "2.0.0",
+    "status": "Stable",
     "schemaVersion": 2,
     "businessTheme": "tomato"
   },
   "styleLock": {
     "path": "examples-v2/pomodoro-v2/style-lock.json",
-    "registrySha256": "902f5ff0d5b3bda79f8f3f42458b3a0180094d85cc4580dce3ceff542a319118",
-    "factoryVersion": "2.0.0-alpha.1",
-    "commit": "1334b3b7166f37d8d3f7ad0e74dd0df97960978a",
-    "requireStable": false,
+    "registrySha256": "ec5644156626ddb3fad3da56a3a12aded14d2646f53f866ea266232133283c92",
+    "factoryVersion": "2.0.0",
+    "commit": "34446872fbfdbbf84554e502d90f18a26f74ccd7",
+    "requireStable": true,
     "verifyResult": {
       "ok": true,
       "checkedFiles": 43,
@@ -35,8 +35,8 @@
       "id": "SfButton",
       "layer": "components",
       "engine": "native",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/components/SfButton/SfButton.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/components/SfButton/SfButton.vue",
       "sha256": "02378400dfb5d5128a25501d8ec2cca39bb320960778ea0e414b92fd184a7485"
@@ -45,8 +45,8 @@
       "id": "SfCheckbox",
       "layer": "components",
       "engine": "native",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/components/SfCheckbox/SfCheckbox.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/components/SfCheckbox/SfCheckbox.vue",
       "sha256": "5ce605cfe3f0117ef3f4a24f2a5b512d07bd07290a5d303136904fc2b66a651a"
@@ -55,8 +55,8 @@
       "id": "SfDateInput",
       "layer": "components",
       "engine": "native",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/components/SfDateInput/SfDateInput.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/components/SfDateInput/SfDateInput.vue",
       "sha256": "946a848786ce0ffca4cff62e8b480aab44cb8027fe15ae4c5f6f394afdb47eb9"
@@ -65,8 +65,8 @@
       "id": "SfDialog",
       "layer": "components",
       "engine": "reka-ui",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/components/SfDialog/SfDialog.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/components/SfDialog/SfDialog.vue",
       "sha256": "257df9d726b85ef15957f6de20dae39fa1fbaed72040b46e4a66d8ac253bfb8e"
@@ -75,8 +75,8 @@
       "id": "SfInput",
       "layer": "components",
       "engine": "native",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/components/SfInput/SfInput.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/components/SfInput/SfInput.vue",
       "sha256": "c64d61f147eedeadab38a7c66906607b708adb1b17b334e39449f469f168aaeb"
@@ -85,8 +85,8 @@
       "id": "SfPanel",
       "layer": "components",
       "engine": "native",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/components/SfPanel/SfPanel.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/components/SfPanel/SfPanel.vue",
       "sha256": "97b89a7ccddda7c76e25a75221666cc2f84ec1c219c16bf8b784ea1d28894c82"
@@ -95,8 +95,8 @@
       "id": "SfProgress",
       "layer": "components",
       "engine": "native",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/components/SfProgress/SfProgress.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/components/SfProgress/SfProgress.vue",
       "sha256": "f450b0b3fc7268f54896ed8ba45bacee71e54278bf048b6a219b35679c0b0028"
@@ -105,8 +105,8 @@
       "id": "SfSelect",
       "layer": "components",
       "engine": "native",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/components/SfSelect/SfSelect.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/components/SfSelect/SfSelect.vue",
       "sha256": "9b3acc5d7111514b05a9328865f75f5564b42ea35d5918ec20133e6d77344ffb"
@@ -115,8 +115,8 @@
       "id": "SfTabs",
       "layer": "components",
       "engine": "reka-ui",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/components/SfTabs/SfTabs.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/components/SfTabs/SfTabs.vue",
       "sha256": "edb01c9e2092076b1c93216812d347e6354b33dee2c3a03904ebadee1e508a73"
@@ -125,8 +125,8 @@
       "id": "SfTimerDisplay",
       "layer": "blocks",
       "engine": "native",
-      "version": "2.0.0-draft.1",
-      "status": "Verified",
+      "version": "2.0.0",
+      "status": "Stable",
       "sourcePath": "core/blocks/SfTimerDisplay/SfTimerDisplay.vue",
       "consumedPath": "examples-v2/pomodoro-v2/src/vendor/style-factory/core/blocks/SfTimerDisplay/SfTimerDisplay.vue",
       "sha256": "b4ebd7f9fb13f923ec4839a6f36f353ff0b1dad7d22c36d29d0dc0c17cd94338"
@@ -201,8 +201,8 @@
     "standaloneExport": {
       "status": "passed",
       "path": "dist-v2/pomodoro-v2-standalone.html",
-      "bytes": 1134774,
-      "sha256": "ae4d7e9fcd848bf2256ee30867cff727110757a31bf05e391fbad137a71c6d81",
+      "bytes": 1134784,
+      "sha256": "fe12b7b8b1c3ab4c5e06f823ea90ab3c9245268d72cf09e80f9ee775d2507b61",
       "zeroExternalLinks": true
     },
     "unitTests": "passed",
@@ -262,7 +262,8 @@
       "mobile-390"
     ],
     "issues": [],
-    "humanAcceptance": "pending"
+    "humanAcceptance": "passed",
+    "releaseAcceptanceReference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
   },
   "businessOnly": [
     "examples-v2/pomodoro-v2/src/logic.ts (timer settings/record filtering/localStorage persistence)",
@@ -270,7 +271,6 @@
   ],
   "returnCandidates": [],
   "limitations": [
-    "真实浏览器核验覆盖 macOS Orca 内置 Chromium（1280px 桌面与 390px 模拟移动视口），未在物理手机实机或 OS 级 prefers-reduced-motion 辅助功能层复测",
-    "人工视觉验收标记为 pending，待用户审阅《V2 发行复核表》及离线单文件后拍板"
+    "真实浏览器核验覆盖 macOS Orca 内置 Chromium（1280px 桌面与 390px 模拟移动视口），未在物理手机实机或 OS 级 prefers-reduced-motion 辅助功能层复测"
   ]
 }

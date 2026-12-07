@@ -496,8 +496,8 @@ onBeforeUnmount(() => {
     </SfDialog>
 
     <footer class="pomo-footer-note">
-      <span>只读同步目录：src/vendor/style-factory（style-lock.json 零篡改校验）</span>
-      <span>风格：pixel-art 2.0.0-draft.2 (Verified) · 强调：tomato</span>
+      <span>只读同步目录：src/vendor/style-factory（style-lock.json 零篡改校验 · --require-stable）</span>
+      <span>风格：pixel-art 2.0.0 (Stable) · 强调：tomato</span>
     </footer>
   </main>
 </template>

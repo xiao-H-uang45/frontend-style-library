@@ -314,7 +314,7 @@ export function buildRegistry({ root = '.', outputPath = null, indexOutputPath =
 
   const registry = {
     schemaVersion: 2,
-    factoryVersion: '2.0.0-alpha.1',
+    factoryVersion: '2.0.0',
     updatedAt,
     lifecycle: LIFECYCLE_STATES,
     runtimeContract: {

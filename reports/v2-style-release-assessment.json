@@ -13,8 +13,16 @@
     "coreAssetsEvaluated": 10,
     "extensionsEvaluated": 2,
     "allVerifiedReady": true,
-    "allStableBlockedOnlyByReleaseAcceptance": true,
-    "currentProductionReadyCount": 0,
+    "allStableBlockedOnlyByReleaseAcceptance": false,
+    "allStableApproved": true,
+    "releaseVersion": "2.0.0",
+    "currentProductionReadyCount": 2,
+    "releaseAcceptance": {
+      "status": "passed",
+      "date": "2026-12-07",
+      "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
+    },
     "excludedDraftStyles": [
       {
         "id": "soft-aura",
@@ -31,10 +39,10 @@
       "id": "pixel-art",
       "kind": "style",
       "layer": "styles",
-      "currentVersion": "2.0.0-draft.2",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -77,9 +85,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -94,25 +103,26 @@
         },
         {
           "asset": "pixel-art",
-          "version": "2.0.0-draft.2",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.2",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "night-handheld",
       "kind": "style",
       "layer": "styles",
-      "currentVersion": "2.0.0-draft.3",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -155,9 +165,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -172,16 +183,17 @@
         },
         {
           "asset": "night-handheld",
-          "version": "2.0.0-draft.3",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.3",
+      "releaseVersion": "2.0.0"
     }
   ],
   "coreAssets": [
@@ -189,10 +201,10 @@
       "id": "SfButton",
       "kind": "core",
       "layer": "components",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -235,9 +247,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -252,25 +265,26 @@
         },
         {
           "asset": "SfButton",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "SfCheckbox",
       "kind": "core",
       "layer": "components",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -313,9 +327,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -330,25 +345,26 @@
         },
         {
           "asset": "SfCheckbox",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "SfDateInput",
       "kind": "core",
       "layer": "components",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -391,9 +407,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -408,25 +425,26 @@
         },
         {
           "asset": "SfDateInput",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "SfDialog",
       "kind": "core",
       "layer": "components",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -469,9 +487,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -486,25 +505,26 @@
         },
         {
           "asset": "SfDialog",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "SfInput",
       "kind": "core",
       "layer": "components",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -547,9 +567,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -564,25 +585,26 @@
         },
         {
           "asset": "SfInput",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "SfPanel",
       "kind": "core",
       "layer": "components",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -625,9 +647,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -642,25 +665,26 @@
         },
         {
           "asset": "SfPanel",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "SfProgress",
       "kind": "core",
       "layer": "components",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -703,9 +727,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -720,25 +745,26 @@
         },
         {
           "asset": "SfProgress",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "SfSelect",
       "kind": "core",
       "layer": "components",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -781,9 +807,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -798,25 +825,26 @@
         },
         {
           "asset": "SfSelect",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "SfTabs",
       "kind": "core",
       "layer": "components",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -859,9 +887,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -876,25 +905,26 @@
         },
         {
           "asset": "SfTabs",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "SfTimerDisplay",
       "kind": "core",
       "layer": "blocks",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -937,9 +967,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -954,16 +985,17 @@
         },
         {
           "asset": "SfTimerDisplay",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     }
   ],
   "extensions": [
@@ -971,10 +1003,10 @@
       "id": "NightHandheldFrame",
       "kind": "extension",
       "layer": "extensions",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -1017,9 +1049,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -1034,25 +1067,26 @@
         },
         {
           "asset": "NightHandheldFrame",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     },
     {
       "id": "NightMilestone",
       "kind": "extension",
       "layer": "extensions",
-      "currentVersion": "2.0.0-draft.1",
+      "currentVersion": "2.0.0",
       "proposedReleaseVersion": "2.0.0",
-      "currentStatus": "Verified",
-      "productionReady": false,
+      "currentStatus": "Stable",
+      "productionReady": true,
       "evidence": {
         "source": {
           "status": "passed",
@@ -1095,9 +1129,10 @@
           "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
         },
         "releaseAcceptance": {
-          "status": "pending",
-          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#5-残余边界与待拍板决定项",
-          "note": "待用户审阅《V2 发行复核表》及 3 份离线单文件并明确回复「按此范围发行 V2」后方可晋升 Stable"
+          "status": "passed",
+          "date": "2026-12-07",
+          "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+          "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
         }
       },
       "transitions": [
@@ -1112,16 +1147,17 @@
         },
         {
           "asset": "NightMilestone",
-          "version": "2.0.0-draft.1",
+          "version": "2.0.0",
           "from": "Verified",
           "to": "Stable",
-          "allowed": false,
-          "problems": [
-            "missing passed evidence: releaseAcceptance"
-          ],
-          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable"
+          "allowed": true,
+          "problems": [],
+          "scope": "policy assessment only; automated checks never auto-promote assets to Verified or Stable",
+          "releaseVersion": "2.0.0"
         }
-      ]
+      ],
+      "previousVersion": "2.0.0-draft.1",
+      "releaseVersion": "2.0.0"
     }
   ]
 }

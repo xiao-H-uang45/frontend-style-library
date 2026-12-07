@@ -4,8 +4,8 @@
   "name": "Tabs",
   "layer": "components",
   "engine": "reka-ui",
-  "version": "2.0.0-draft.1",
-  "status": "Verified",
+  "version": "2.0.0",
+  "status": "Stable",
   "description": "基于 Reka UI TabsRoot/List/Trigger/Content 封装的标签页模具，支持自动激活、左右键/Home/End 跳过禁用项导航与回落契约。",
   "anatomy": {
     "component": "tabs",
@@ -63,6 +63,20 @@
     "humanAcceptance": {
       "status": "passed",
       "reference": "reports/2026-12-07-V2-STAGE3-MIGRATION.md#4-人工视觉验收记录2026-12-07-补录"
+    },
+    "crossProjectReuse": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#22-两类真实业务应用端到端复用实证crossprojectreuse"
+    },
+    "compatibility": {
+      "status": "passed",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#2-全量验证实证汇总"
+    },
+    "releaseAcceptance": {
+      "status": "passed",
+      "date": "2026-12-07",
+      "quote": "按此范围发行 V2，合入 main 并打 v2.0.0 标签（保留 V1 兼容零中断）",
+      "reference": "reports/2026-12-07-V2-RELEASE-REVIEW.md#正式发行验收"
     }
   }
 }

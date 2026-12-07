@@ -368,8 +368,8 @@ function resetFilters() {
     </SfDialog>
 
     <footer class="read-page-foot">
-      <span>只读同步区：src/vendor/style-factory（style-lock.json 零篡改）</span>
-      <span>风格：night-handheld 2.0.0-draft.3 (Verified)</span>
+      <span>只读同步区：src/vendor/style-factory（style-lock.json 零篡改 · --require-stable）</span>
+      <span>风格：night-handheld 2.0.0 (Stable)</span>
     </footer>
   </main>
 </template>

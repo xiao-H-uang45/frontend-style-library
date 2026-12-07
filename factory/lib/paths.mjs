@@ -60,9 +60,11 @@ export function discoverStyles(rootDir = '.') {
           : existsSync(join(styleDir, 'fonts.css'))
             ? join(styleDir, 'fonts.css')
             : null,
-        assetsManifestFile: existsSync(join(styleDir, 'assets-manifest.json'))
-          ? join(styleDir, 'assets-manifest.json')
-          : null,
+        assetsManifestFile: existsSync(join(configDir, 'assets-manifest.json'))
+          ? join(configDir, 'assets-manifest.json')
+          : existsSync(join(styleDir, 'assets-manifest.json'))
+            ? join(styleDir, 'assets-manifest.json')
+            : null,
         extensionsDir: extensionsDirs[0] || null,
         extensionsDirs
       })

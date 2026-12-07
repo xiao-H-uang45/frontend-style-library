@@ -64,6 +64,20 @@ const allExtensions = computed(() =>
   )
 )
 
+const stableStyleCount = computed(() =>
+  registry.styles.filter(s => s.status === 'Stable' && s.productionReady).length
+)
+
+const draftStyleCount = computed(() =>
+  registry.styles.filter(s => s.status === 'Draft').length
+)
+
+function statusBadgeClass(status: string) {
+  if (status === 'Stable') return 'wb-badge--stable'
+  if (status === 'Draft') return 'wb-badge--draft'
+  return 'wb-badge--warn'
+}
+
 const activePrimaryStyleId = computed<WorkbenchStyleId>(() => {
   if (styleMode.value === 'pixel-art' || styleMode.value === 'night-handheld' || styleMode.value === 'soft-aura') {
     return styleMode.value
@@ -116,7 +130,7 @@ function selectStyleMode(mode: StyleMode) {
     <header class="wb-header">
       <div class="wb-header__top">
         <div>
-          <h1 class="wb-header__title">Frontend Style Factory V2 · Stage 3 全量多风格离线检阅台</h1>
+          <h1 class="wb-header__title">Frontend Style Factory V{{ registry.factoryVersion }} · 全量多风格离线检阅台</h1>
           <p class="wb-header__subtitle">
             全量 10 件零风格条件分支 core 模具（9 Components + 1 Block）+ 2 件 night-handheld 专属硬件扩展，三流派同屏实时对照与离线验收
           </p>
@@ -124,7 +138,7 @@ function selectStyleMode(mode: StyleMode) {
         <div class="wb-badge-row">
           <span class="wb-badge">Factory {{ registry.factoryVersion }}</span>
           <span class="wb-badge">Core {{ registry.core.components.length }}+{{ registry.core.blocks.length }} · Ext {{ allExtensions.length }}</span>
-          <span class="wb-badge wb-badge--warn">复古双风格最高 Implemented · soft-aura 为 Draft 对照</span>
+          <span class="wb-badge wb-badge--stable">复古双风格 2.0.0 Stable · soft-aura 保持 Draft 对照</span>
         </div>
       </div>
 
@@ -133,21 +147,25 @@ function selectStyleMode(mode: StyleMode) {
         <div class="wb-genre-card" role="listitem">
           <div class="wb-genre-card__head">
             <strong>① Meadow · 田园像素</strong>
-            <span class="wb-badge wb-badge--warn">Implemented</span>
+            <span class="wb-badge" :class="statusBadgeClass(styleMap['pixel-art'].meta.status)">
+              {{ styleMap['pixel-art'].meta.version }} {{ styleMap['pixel-art'].meta.status }}
+            </span>
           </div>
           <p>4px 方形像素破口 + 2px 橄榄方框表单 + 锁定青绿进度 + 锁定蓝灰倒计时 + <code>tomato</code> 强调</p>
         </div>
         <div class="wb-genre-card" role="listitem">
           <div class="wb-genre-card__head">
             <strong>② 夜读掌机 · 实体硬件</strong>
-            <span class="wb-badge wb-badge--warn">Implemented</span>
+            <span class="wb-badge" :class="statusBadgeClass(styleMap['night-handheld'].meta.status)">
+              {{ styleMap['night-handheld'].meta.version }} {{ styleMap['night-handheld'].meta.status }}
+            </span>
           </div>
           <p><code>NightHandheldFrame</code> + <code>NightMilestone</code> + 3D 键帽 + 2px 夹心橘色进度轨 + 卡带标签</p>
         </div>
         <div class="wb-genre-card wb-genre-card--draft" role="listitem">
           <div class="wb-genre-card__head">
             <strong>③ Soft Aura · 现代柔光</strong>
-            <span class="wb-badge wb-badge--draft">Draft · 压测对照</span>
+            <span class="wb-badge wb-badge--draft">{{ styleMap['soft-aura'].meta.status }} · 压测对照</span>
           </div>
           <p>12px 柔光表单 + 8px 渐变细长进度 + 胶囊分段标签 + 24px <code>blur(10px)</code> 毛玻璃弹层</p>
         </div>
@@ -258,7 +276,7 @@ function selectStyleMode(mode: StyleMode) {
       </div>
 
       <p class="wb-note">
-        视口与治理提示：桌面缩窗（1280 / 768 / 390）仅作布局自查；真机触控手感、原生日期弹窗与字体渲染请使用手机浏览器打开本离线单文件 HTML 进行人工验收。所有 Stage 3 新迁入资产与风格包在人工视觉验收前最高登记为 <strong>Implemented</strong>（<code>soft-aura</code> 保持 <strong>Draft</strong>），绝不自动晋升。
+        视口与治理提示：桌面缩窗（1280 / 768 / 390）仅作布局自查；真机触控手感、原生日期弹窗与 OS 级减弱动效仍建议在物理手机浏览器复核。当前 10 件 <code>core</code> 模具、2 件 <code>night-handheld</code> 扩展及 <code>pixel-art</code> / <code>night-handheld</code> V2 风格包已按用户正式发行批复晋升为 <strong>2.0.0 Stable</strong>（<code>productionReady: true</code>）；<code>soft-aura</code> 继续保持 <strong>Draft</strong> 实验对照，绝不自动晋升。
       </p>
     </header>
 
@@ -278,6 +296,7 @@ function selectStyleMode(mode: StyleMode) {
               v-if="showPixelStage"
               style-id="pixel-art"
               :style-name="styleMap['pixel-art'].meta.name"
+              :style-version="styleMap['pixel-art'].meta.version"
               :style-status="styleMap['pixel-art'].meta.status"
               :theme-class="styleMap['pixel-art'].meta.themeClass"
               :genre-hint="styleMap['pixel-art'].genreHint"
@@ -288,6 +307,7 @@ function selectStyleMode(mode: StyleMode) {
               v-if="showHandheldStage"
               style-id="night-handheld"
               :style-name="styleMap['night-handheld'].meta.name"
+              :style-version="styleMap['night-handheld'].meta.version"
               :style-status="styleMap['night-handheld'].meta.status"
               :theme-class="styleMap['night-handheld'].meta.themeClass"
               :genre-hint="styleMap['night-handheld'].genreHint"
@@ -298,6 +318,7 @@ function selectStyleMode(mode: StyleMode) {
               v-if="showSoftAuraStage"
               style-id="soft-aura"
               :style-name="styleMap['soft-aura'].meta.name"
+              :style-version="styleMap['soft-aura'].meta.version"
               :style-status="styleMap['soft-aura'].meta.status"
               :theme-class="styleMap['soft-aura'].meta.themeClass"
               :genre-hint="styleMap['soft-aura'].genreHint"
@@ -314,7 +335,7 @@ function selectStyleMode(mode: StyleMode) {
       <div class="wb-section__head">
         <h2 id="wb-assets-heading" class="wb-section__title">二、V2 全量资产与生命周期清单（源自 v2/registry.json）</h2>
         <span class="wb-section__meta">
-          Core Components {{ registry.core.components.length }} 件 · Core Blocks {{ registry.core.blocks.length }} 件 · 专属扩展 {{ allExtensions.length }} 件 · V2 风格包 {{ registry.styles.length }} 套 · productionReady 均为 false
+          Core Components {{ registry.core.components.length }} 件 · Core Blocks {{ registry.core.blocks.length }} 件 · 专属扩展 {{ allExtensions.length }} 件 · Stable 风格包 {{ stableStyleCount }} 套（productionReady: true）· Draft 对照 {{ draftStyleCount }} 套
         </span>
       </div>
 
@@ -338,7 +359,7 @@ function selectStyleMode(mode: StyleMode) {
                 </span>
               </td>
               <td class="wb-mono">{{ asset.version }}</td>
-              <td><span class="wb-badge wb-badge--warn">{{ asset.status }}</span></td>
+              <td><span class="wb-badge" :class="statusBadgeClass(asset.status)">{{ asset.status }}</span></td>
               <td class="wb-mono">
                 <template v-if="asset.internalDeps.length">internal: {{ asset.internalDeps.join(', ') }}</template>
                 <template v-if="Object.keys(asset.npmDeps).length">
@@ -351,7 +372,7 @@ function selectStyleMode(mode: StyleMode) {
               <td class="wb-mono"><strong>ext:{{ ext.id }}</strong>（{{ ext.ownerStyleId }}）</td>
               <td><span class="wb-badge wb-badge--ext">风格专属硬件扩展</span></td>
               <td class="wb-mono">{{ ext.version }}</td>
-              <td><span class="wb-badge wb-badge--warn">{{ ext.status }}</span></td>
+              <td><span class="wb-badge" :class="statusBadgeClass(ext.status)">{{ ext.status }}</span></td>
               <td class="wb-mono">归属 {{ ext.ownerStyleId }} · {{ ext.files.length }} 同步文件</td>
             </tr>
             <tr v-for="style in registry.styles" :key="style.id">
@@ -359,7 +380,7 @@ function selectStyleMode(mode: StyleMode) {
               <td><span class="wb-badge">V2 风格包</span></td>
               <td class="wb-mono">{{ style.version }}</td>
               <td>
-                <span class="wb-badge" :class="style.status === 'Draft' ? 'wb-badge--draft' : 'wb-badge--warn'">
+                <span class="wb-badge" :class="statusBadgeClass(style.status)">
                   {{ style.status }} · directionConfirmed={{ style.directionConfirmed }} · productionReady={{ style.productionReady }}
                 </span>
               </td>

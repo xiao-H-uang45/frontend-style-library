@@ -264,7 +264,7 @@ function buildNoticesText({ absSource, requiredNpmDeps, syncedAssets }) {
 }
 
 function buildStyleCssEntry(files) {
-  const orderedRoles = ['core-style', 'tokens', 'fonts', 'skin', 'style']
+  const orderedRoles = ['core-style', 'tokens', 'fonts', 'style', 'skin']
   const cssImports = []
   for (const role of orderedRoles) {
     for (const f of files) {

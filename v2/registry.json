@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "factoryVersion": "2.0.0-alpha.1",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "lifecycle": [
     "Draft",
     "Candidate",
@@ -87,6 +87,125 @@
         }
       },
       {
+        "id": "SfCheckbox",
+        "name": "Checkbox",
+        "layer": "components",
+        "engine": "native",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "checkbox",
+          "parts": [
+            "root",
+            "control",
+            "label"
+          ],
+          "states": [
+            "checked",
+            "unchecked",
+            "indeterminate",
+            "disabled"
+          ]
+        },
+        "internalDeps": [],
+        "npmDeps": {},
+        "files": [
+          {
+            "path": "core/components/SfCheckbox/SfCheckbox.vue",
+            "role": "component",
+            "sha256": "5ce605cfe3f0117ef3f4a24f2a5b512d07bd07290a5d303136904fc2b66a651a"
+          },
+          {
+            "path": "core/components/SfCheckbox/SfCheckbox.css",
+            "role": "style",
+            "sha256": "3582b4d8be49dbf6f84eeacb86957c8d425fad1953e187ffeb2179b58bf134c8"
+          },
+          {
+            "path": "core/components/SfCheckbox/meta.json",
+            "role": "meta",
+            "sha256": "cc182bba4c7b294ce9521a2d91e6461f8e4cb51419fc895d7217418cb9e5bbc1"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/components/SfCheckbox/SfCheckbox.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/components/SfCheckbox/SfCheckbox.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/panels/StyleStage.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
+      },
+      {
+        "id": "SfDateInput",
+        "name": "DateInput",
+        "layer": "components",
+        "engine": "native",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "date-input",
+          "parts": [
+            "root",
+            "label",
+            "control",
+            "help",
+            "error"
+          ],
+          "states": [
+            "idle",
+            "invalid",
+            "disabled"
+          ]
+        },
+        "internalDeps": [],
+        "npmDeps": {},
+        "files": [
+          {
+            "path": "core/components/SfDateInput/SfDateInput.vue",
+            "role": "component",
+            "sha256": "946a848786ce0ffca4cff62e8b480aab44cb8027fe15ae4c5f6f394afdb47eb9"
+          },
+          {
+            "path": "core/components/SfDateInput/SfDateInput.css",
+            "role": "style",
+            "sha256": "e2b149f90bacc5cd46b06265563f9351de839de28e2b6b4d6fcfcba3e21bf0bd"
+          },
+          {
+            "path": "core/components/SfDateInput/meta.json",
+            "role": "meta",
+            "sha256": "face69f7f2bf64395ff91969e004288702242e27da22a712a449cead47be5ae9"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/components/SfDateInput/SfDateInput.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/components/SfDateInput/SfDateInput.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/panels/StyleStage.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
+      },
+      {
         "id": "SfDialog",
         "name": "Dialog",
         "layer": "components",
@@ -154,6 +273,66 @@
         }
       },
       {
+        "id": "SfInput",
+        "name": "Input",
+        "layer": "components",
+        "engine": "native",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "input",
+          "parts": [
+            "root",
+            "label",
+            "control",
+            "help",
+            "error"
+          ],
+          "states": [
+            "idle",
+            "invalid",
+            "disabled"
+          ]
+        },
+        "internalDeps": [],
+        "npmDeps": {},
+        "files": [
+          {
+            "path": "core/components/SfInput/SfInput.vue",
+            "role": "component",
+            "sha256": "c64d61f147eedeadab38a7c66906607b708adb1b17b334e39449f469f168aaeb"
+          },
+          {
+            "path": "core/components/SfInput/SfInput.css",
+            "role": "style",
+            "sha256": "0117c6da76e5ee1d503b625752080928c6f2c4690f442529f96ff189d1265ca3"
+          },
+          {
+            "path": "core/components/SfInput/meta.json",
+            "role": "meta",
+            "sha256": "69c6ac35af4cfd920a8da2e8748f3b687e48e98cfa51709780fa8f7293fff0d3"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/components/SfInput/SfInput.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/components/SfInput/SfInput.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/panels/StyleStage.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
+      },
+      {
         "id": "SfPanel",
         "name": "Panel",
         "layer": "components",
@@ -183,7 +362,7 @@
           {
             "path": "core/components/SfPanel/SfPanel.css",
             "role": "style",
-            "sha256": "33deb01724bac370861a72156fa1b2e1e5a5a6f0bb42ac38dc0b1db471800067"
+            "sha256": "8220945a82fd8cc0721eea7824d64b89b2ca4227441902dc7b9ccd961f213d69"
           },
           {
             "path": "core/components/SfPanel/meta.json",
@@ -209,9 +388,257 @@
             "reference": "THIRD_PARTY_NOTICES.md"
           }
         }
+      },
+      {
+        "id": "SfProgress",
+        "name": "Progress",
+        "layer": "components",
+        "engine": "native",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "progress",
+          "parts": [
+            "root",
+            "header",
+            "label",
+            "value",
+            "track",
+            "fill"
+          ],
+          "states": [
+            "idle",
+            "loading",
+            "completed"
+          ]
+        },
+        "internalDeps": [],
+        "npmDeps": {},
+        "files": [
+          {
+            "path": "core/components/SfProgress/SfProgress.vue",
+            "role": "component",
+            "sha256": "f450b0b3fc7268f54896ed8ba45bacee71e54278bf048b6a219b35679c0b0028"
+          },
+          {
+            "path": "core/components/SfProgress/SfProgress.css",
+            "role": "style",
+            "sha256": "5f83a9aaaba16aed4da3b0a4e90880f8a7d9f7991502dad3c40936fbdf1c059b"
+          },
+          {
+            "path": "core/components/SfProgress/meta.json",
+            "role": "meta",
+            "sha256": "0fe2ca682a54bbc34aa8131546d7b087eea6af62c808d7d403bd96a37cbeb732"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/components/SfProgress/SfProgress.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/components/SfProgress/SfProgress.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/panels/StyleStage.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
+      },
+      {
+        "id": "SfSelect",
+        "name": "Select",
+        "layer": "components",
+        "engine": "native",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "select",
+          "parts": [
+            "root",
+            "label",
+            "wrap",
+            "control",
+            "chevron",
+            "help",
+            "error"
+          ],
+          "states": [
+            "idle",
+            "invalid",
+            "disabled"
+          ]
+        },
+        "internalDeps": [],
+        "npmDeps": {},
+        "files": [
+          {
+            "path": "core/components/SfSelect/SfSelect.vue",
+            "role": "component",
+            "sha256": "9b3acc5d7111514b05a9328865f75f5564b42ea35d5918ec20133e6d77344ffb"
+          },
+          {
+            "path": "core/components/SfSelect/SfSelect.css",
+            "role": "style",
+            "sha256": "9dd97cd9c4f745895f631a36ae7ec0141c2a59a40e99ab9921e75c1861fcf626"
+          },
+          {
+            "path": "core/components/SfSelect/meta.json",
+            "role": "meta",
+            "sha256": "1ac904e64c5730f3af67d22af2159de266597ce9c34b3089af6c01c488f12e2c"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/components/SfSelect/SfSelect.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/components/SfSelect/SfSelect.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/panels/StyleStage.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
+      },
+      {
+        "id": "SfTabs",
+        "name": "Tabs",
+        "layer": "components",
+        "engine": "reka-ui",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "tabs",
+          "parts": [
+            "root",
+            "list",
+            "trigger",
+            "panel"
+          ],
+          "states": [
+            "active",
+            "inactive",
+            "disabled"
+          ]
+        },
+        "internalDeps": [],
+        "npmDeps": {
+          "reka-ui": "^2.12.0"
+        },
+        "files": [
+          {
+            "path": "core/components/SfTabs/SfTabs.vue",
+            "role": "component",
+            "sha256": "edb01c9e2092076b1c93216812d347e6354b33dee2c3a03904ebadee1e508a73"
+          },
+          {
+            "path": "core/components/SfTabs/SfTabs.css",
+            "role": "style",
+            "sha256": "96b80b13f8526f3dc94d9d2ea939d55d629bc30f64962c7d1161ee9fb831b0ac"
+          },
+          {
+            "path": "core/components/SfTabs/meta.json",
+            "role": "meta",
+            "sha256": "84842c0417b0bf1e221db10d39aee2fcb2a49919b85b66824735dc0385181991"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/components/SfTabs/SfTabs.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/components/SfTabs/SfTabs.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/panels/StyleStage.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
       }
     ],
-    "blocks": []
+    "blocks": [
+      {
+        "id": "SfTimerDisplay",
+        "name": "TimerDisplay",
+        "layer": "blocks",
+        "engine": "native",
+        "version": "2.0.0-draft.1",
+        "status": "Implemented",
+        "anatomy": {
+          "component": "timer-display",
+          "parts": [
+            "root",
+            "label",
+            "digits",
+            "caption",
+            "actions"
+          ],
+          "states": [
+            "running",
+            "paused",
+            "completed",
+            "disabled"
+          ]
+        },
+        "internalDeps": [
+          "SfButton"
+        ],
+        "npmDeps": {},
+        "files": [
+          {
+            "path": "core/blocks/SfTimerDisplay/SfTimerDisplay.vue",
+            "role": "component",
+            "sha256": "b4ebd7f9fb13f923ec4839a6f36f353ff0b1dad7d22c36d29d0dc0c17cd94338"
+          },
+          {
+            "path": "core/blocks/SfTimerDisplay/SfTimerDisplay.css",
+            "role": "style",
+            "sha256": "34941e3103209b21a7649beadd7a3dae5b086295ed54c3079634ee7f719936e1"
+          },
+          {
+            "path": "core/blocks/SfTimerDisplay/meta.json",
+            "role": "meta",
+            "sha256": "e65c8b0fcdbf9690105bbb621e8a26b32d4b77cf469a0afd2653d5ec36f41e6d"
+          }
+        ],
+        "evidence": {
+          "source": {
+            "status": "passed",
+            "reference": "core/blocks/SfTimerDisplay/SfTimerDisplay.vue"
+          },
+          "api": {
+            "status": "passed",
+            "reference": "core/blocks/SfTimerDisplay/SfTimerDisplay.spec.ts"
+          },
+          "independentPreview": {
+            "status": "passed",
+            "reference": "workbench/panels/StyleStage.vue"
+          },
+          "licenseAudit": {
+            "status": "passed",
+            "reference": "THIRD_PARTY_NOTICES.md"
+          }
+        }
+      }
+    ]
   },
   "styles": [
     {
@@ -219,7 +646,7 @@
       "name": "夜读掌机",
       "themeClass": "sf-theme sf-theme-night-handheld",
       "legacyThemeClass": "sf-theme-night-handheld",
-      "version": "2.0.0-draft.2",
+      "version": "2.0.0-draft.3",
       "status": "Implemented",
       "directionConfirmed": true,
       "productionReady": false,
@@ -231,12 +658,12 @@
         {
           "path": "styles/night-handheld/v2/tokens.css",
           "role": "tokens",
-          "sha256": "cb6642f613bb58d223012e2b2633d50baddf5dcce9e6211e68170c315f4f5eb8"
+          "sha256": "2167906c23524289aedf967a2331d431d8c191f59b48a4cc63609707a6b12c08"
         },
         {
           "path": "styles/night-handheld/v2/skin.css",
           "role": "skin",
-          "sha256": "47a21f200928876b23a5ca017844934f7db76e747a563278970d2927bd342597"
+          "sha256": "6747637e49f0473f99e2fe4d03d7d1e342db30c780147bf3333df04b8bfcbe84"
         },
         {
           "path": "styles/night-handheld/fonts.css",
@@ -305,12 +732,75 @@
               "reference": "THIRD_PARTY_NOTICES.md"
             }
           }
+        },
+        {
+          "id": "NightMilestone",
+          "name": "Night Handheld Milestone Strip",
+          "layer": "extensions",
+          "engine": "native",
+          "version": "2.0.0-draft.1",
+          "status": "Implemented",
+          "anatomy": {
+            "component": "night-milestone",
+            "parts": [
+              "root",
+              "icon",
+              "content",
+              "title",
+              "description"
+            ],
+            "states": [
+              "idle"
+            ]
+          },
+          "internalDeps": [],
+          "npmDeps": {},
+          "files": [
+            {
+              "path": "styles/night-handheld/v2/extensions/NightMilestone/NightMilestone.vue",
+              "role": "component",
+              "sha256": "4bd296bbff39bd769bdea2f12a79e36b9adf4795c91ba342b0e8b28beeb9ca83"
+            },
+            {
+              "path": "styles/night-handheld/v2/extensions/NightMilestone/NightMilestone.css",
+              "role": "style",
+              "sha256": "d4c3eda5f942cf280dd8d772b71b0a124d36eaa35a1c9b803028a19e0ae2c2b2"
+            },
+            {
+              "path": "styles/night-handheld/v2/extensions/NightMilestone/meta.json",
+              "role": "meta",
+              "sha256": "a95e67f451c3283e708ad887b48b72ec0f9952c72c54a4da9ad4dcd8bf383adb"
+            }
+          ],
+          "evidence": {
+            "source": {
+              "status": "passed",
+              "reference": "styles/night-handheld/v2/extensions/NightMilestone/NightMilestone.vue"
+            },
+            "api": {
+              "status": "passed",
+              "reference": "styles/night-handheld/v2/extensions/NightMilestone/NightMilestone.spec.ts"
+            },
+            "independentPreview": {
+              "status": "passed",
+              "reference": "workbench/panels/StyleStage.vue"
+            },
+            "licenseAudit": {
+              "status": "passed",
+              "reference": "THIRD_PARTY_NOTICES.md"
+            }
+          }
         }
       ],
       "assets": [],
       "acceptance": {
         "v1BaselineRef": "v1.0.0",
-        "v2Stage2Note": "Stage 2 upgraded hardware skin (3D tactile keycaps, LCD cartridge panel, dark-bezel system modal, and V2 NightHandheldFrame extension); pending human visual acceptance on standalone workbench before Verified/Stable."
+        "v2Stage2Acceptance": {
+          "date": "2026-12-07",
+          "quote": "验收通过，继续进入 Stage 3 全量迁移既有组件",
+          "artifactSha256": "da3fa4ebf0d3af598de52a1bf05862c211d1ff6afd75f0a67c36d8c62fac41ec"
+        },
+        "v2Stage3Note": "Stage 3 Implemented hardware skin covering all 10 core molds plus NightHandheldFrame and NightMilestone extensions; pending full-catalog offline workbench human visual acceptance before Verified/Stable."
       },
       "validation": {}
     },
@@ -320,7 +810,7 @@
       "variant": "meadow",
       "themeClass": "sf-theme sf-theme-pixel-art",
       "legacyThemeClass": "sf-theme-meadow",
-      "version": "2.0.0-draft.1",
+      "version": "2.0.0-draft.2",
       "status": "Implemented",
       "directionConfirmed": true,
       "productionReady": false,
@@ -334,12 +824,12 @@
         {
           "path": "styles/pixel-art/v2/tokens.css",
           "role": "tokens",
-          "sha256": "3fca1f1f7e3e200ce46f6c39762c639f220af2b31ba110b2b792d14118f52058"
+          "sha256": "ce6d0445f570211889fb4c13898d49833a8a850e462bab13afea2e841a411c9e"
         },
         {
           "path": "styles/pixel-art/v2/skin.css",
           "role": "skin",
-          "sha256": "a4cf5ec9d0b63a44089d1c5370e4bc3f3b90259c25c83a1b1f87fae76e92e000"
+          "sha256": "a6ad225a8e7f8a82d5e924e60f0ba5b44a0c3e78e0fecd31a7e7aad863c52a0e"
         },
         {
           "path": "styles/pixel-art/fonts.css",
@@ -367,7 +857,12 @@
       ],
       "acceptance": {
         "v1BaselineRef": "v1.0.0",
-        "v2Stage2Note": "Stage 2 Implemented skin covering SfButton/SfPanel/SfDialog; pending human visual acceptance on standalone workbench before Verified/Stable."
+        "v2Stage2Acceptance": {
+          "date": "2026-12-07",
+          "quote": "验收通过，继续进入 Stage 3 全量迁移既有组件",
+          "artifactSha256": "da3fa4ebf0d3af598de52a1bf05862c211d1ff6afd75f0a67c36d8c62fac41ec"
+        },
+        "v2Stage3Note": "Stage 3 Implemented skin covering all 10 core molds (9 components + 1 block); pending full-catalog offline workbench human visual acceptance before Verified/Stable."
       },
       "validation": {}
     },
@@ -375,7 +870,7 @@
       "id": "soft-aura",
       "name": "Soft Aura · 现代柔光（实验对照）",
       "themeClass": "sf-theme sf-theme-soft-aura",
-      "version": "2.0.0-draft.1",
+      "version": "2.0.0-draft.2",
       "status": "Draft",
       "directionConfirmed": false,
       "productionReady": false,
@@ -389,12 +884,12 @@
         {
           "path": "styles/soft-aura/v2/tokens.css",
           "role": "tokens",
-          "sha256": "278884b5defa14ef5eaf16b0c215761833079e4457f21316eb72a6e204dc8c0e"
+          "sha256": "44e7805991b5c4441ebb58bb8687ac7edbf3cb1ec33ab2881532f8c36a34b045"
         },
         {
           "path": "styles/soft-aura/v2/skin.css",
           "role": "skin",
-          "sha256": "c18f3e3cbb93762f43ffcac551ff51c2d894d7ab8731d0b123634f55b6798cfd"
+          "sha256": "b3c989daf9c088b8b3ef172a4c8eda3579b74bf5370cdbfd514d1dd79d515f43"
         },
         {
           "path": "styles/soft-aura/v2/fonts.css",

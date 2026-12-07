@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "SfProgress",
+  "name": "Progress",
+  "layer": "components",
+  "engine": "native",
+  "version": "2.0.0-draft.1",
+  "status": "Implemented",
+  "description": "原生语义进度条模具，支持确定/不确定进度、边界裁剪与 root/header/label/value/track/fill 部件钩子。",
+  "anatomy": {
+    "component": "progress",
+    "parts": ["root", "header", "label", "value", "track", "fill"],
+    "states": ["idle", "loading", "completed"]
+  },
+  "internalDeps": [],
+  "npmDeps": {},
+  "files": [
+    "SfProgress.vue",
+    "SfProgress.css",
+    "SfProgress.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": { "status": "passed", "reference": "core/components/SfProgress/SfProgress.vue" },
+    "api": { "status": "passed", "reference": "core/components/SfProgress/SfProgress.spec.ts" },
+    "independentPreview": { "status": "passed", "reference": "workbench/panels/StyleStage.vue" },
+    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+  }
+}

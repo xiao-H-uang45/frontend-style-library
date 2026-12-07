@@ -1,0 +1,46 @@
+/* Core skeleton styles for SfTimerDisplay block (pure presentation, L1 + L2 fallback only). */
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="timer-display"][data-sf-part="root"]) {
+  display: grid;
+  justify-items: center;
+  gap: var(--sf-space-3);
+  padding: var(--sf-comp-timer-padding, var(--sf-space-4));
+  border: var(--sf-border-width) solid var(--sf-comp-timer-border, var(--sf-color-border-subtle));
+  border-radius: var(--sf-comp-timer-radius, var(--sf-radius-panel));
+  background: var(--sf-comp-timer-bg, var(--sf-color-surface));
+  text-align: center;
+  min-width: 0;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="timer-display"] > [data-sf-part="label"]) {
+  margin: 0;
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-font-size-sm);
+  font-weight: var(--sf-font-weight-strong);
+  line-height: var(--sf-line-height-tight);
+  color: var(--sf-color-text);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="timer-display"] > [data-sf-part="digits"]) {
+  font-family: var(--sf-font-display);
+  font-size: var(--sf-comp-timer-font-size, var(--sf-font-size-display));
+  font-weight: var(--sf-comp-timer-font-weight, var(--sf-font-weight-normal));
+  line-height: var(--sf-line-height-tight);
+  font-variant-numeric: tabular-nums;
+  color: var(--sf-color-timer);
+  overflow-wrap: anywhere;
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="timer-display"] > [data-sf-part="caption"]) {
+  margin: 0;
+  font-size: var(--sf-font-size-sm);
+  line-height: var(--sf-line-height-body);
+  color: var(--sf-color-text-muted);
+}
+
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="timer-display"] > [data-sf-part="actions"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sf-space-3);
+}

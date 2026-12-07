@@ -104,6 +104,16 @@
   --sf-comp-progress-border: #806fa0;
   --sf-comp-progress-height: 14px;
   --sf-comp-progress-padding: 2px;
+  --sf-comp-input-bg: #fff7e4;
+  --sf-comp-input-shadow: inset 0 2px 0 rgba(128, 112, 159, 0.22);
+  --sf-comp-checkbox-shadow: inset 0 1px 0 rgba(128, 112, 159, 0.24), 0 2px 0 #80709f;
+  --sf-comp-checkbox-checked-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 0 #24286e;
+  --sf-comp-tabs-tray-bg: #ebddf2;
+  --sf-comp-tabs-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 0 #24286e;
+  --sf-comp-timer-bg: #fff7e4;
+  --sf-comp-timer-shadow: inset 0 0 0 2px #dbbad3, inset 0 3px 0 rgba(128, 112, 159, 0.16);
+  --sf-comp-timer-font-size: 2.5rem;
+  --sf-comp-timer-font-weight: 700;
 
   /* L3 style extension tokens */
   --sf-shell-bg: #555bbd;

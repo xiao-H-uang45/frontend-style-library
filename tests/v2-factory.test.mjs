@@ -11,6 +11,7 @@ import { auditFactory } from '../factory/audit-factory.mjs'
 import { contrastRatio, parseColor } from '../factory/lib/contrast.mjs'
 import { scaffoldComponent } from '../factory/scaffold-component.mjs'
 import { addConsumer, diffConsumer, initConsumer, updateConsumer, verifyConsumer } from '../factory/sync-consumer.mjs'
+import { inspectStyle } from '../skills/style-consumer/scripts/inspect-style.mjs'
 import { verifyStandaloneHtml } from '../workbench/export-standalone.mjs'
 
 const REPO_ROOT = resolve('.')
@@ -161,6 +162,10 @@ test('build-registry verifies real V2 registry, SHA-256 hashes, 3 styles, NightH
   const handheld = reg.styles.find(s => s.id === 'night-handheld')
   assert.ok(handheld)
   assert.ok(handheld.extensions.some(e => e.id === 'NightHandheldFrame' && e.status === 'Implemented'))
+  assert.ok(handheld.extensions.some(e => e.id === 'NightMilestone' && e.status === 'Implemented'))
+  assert.equal(reg.core.components.length, 9)
+  assert.equal(reg.core.blocks.length, 1)
+  assert.equal(reg.core.blocks[0].id, 'SfTimerDisplay')
 
   const softAura = reg.styles.find(s => s.id === 'soft-aura')
   assert.ok(softAura)
@@ -192,7 +197,7 @@ test('audit-factory passes on real repo and accurately blocks hardcoded CSS, unk
   assert.equal(report.ok, true, report.problems.join('\n'))
   assert.equal(report.summary.requiredL1Tokens, 75)
   assert.equal(report.summary.stylesAudited, 3)
-  assert.equal(report.summary.componentsAudited, 4)
+  assert.equal(report.summary.componentsAudited, 12)
   assert.equal(report.summary.cssTokenCoverage, 1)
   assert.equal(report.summary.isolationViolations, 0)
   assert.ok(report.notVerified.length >= 4)
@@ -289,13 +294,14 @@ test('scaffold-component generates valid 4-file scaffolds and rejects duplicates
     // Extension without --style refused
     assert.throws(() => scaffoldComponent({ root: sandbox, name: 'NightMeter2', engine: 'native', layer: 'extensions' }), /--style <id> is required/)
 
-    // All scaffolded assets (+ existing NightHandheldFrame extension in sandbox) build into registry and pass audit cleanly
+    // All scaffolded assets (+ existing NightHandheldFrame & NightMilestone extensions in sandbox) build into registry and pass audit cleanly
     buildRegistry({ root: sandbox })
     const audit = auditFactory({ root: sandbox, writeReport: false })
     assert.equal(audit.ok, true, audit.problems.join('\n'))
-    assert.equal(audit.summary.componentsAudited, 4)
+    assert.equal(audit.summary.componentsAudited, 5)
     assert.ok(audit.anatomyAudit.some(a => a.id === 'NightMeter'))
     assert.ok(audit.anatomyAudit.some(a => a.id === 'NightHandheldFrame'))
+    assert.ok(audit.anatomyAudit.some(a => a.id === 'NightMilestone'))
   } finally {
     rmSync(sandbox, { recursive: true, force: true })
   }
@@ -649,4 +655,215 @@ test('standalone offline V2 workbench HTML satisfies zero external links, embedd
   const html = readFileSync(standalonePath, 'utf8')
   const check = verifyStandaloneHtml(html)
   assert.equal(check.ok, true, check.problems.join('\n'))
+})
+
+test('Stage 3 end-to-end consumer sync across two distinct business sandboxes (Business A pomodoro-v2 + Business B reading-v2)', () => {
+  const consumerRoot = mkdtempSync(join(tmpdir(), 'sf-v2-stage3-biz-'))
+  try {
+    // --- Business A: Pomodoro app (apps/pomodoro-v2) with pixel-art + tomato + fonts + SfTimerDisplay auto-expanding SfButton ---
+    const pomoDir = join(consumerRoot, 'apps/pomodoro-v2')
+    const pomoTarget = join(pomoDir, 'src/vendor/style-factory')
+    const pomoLock = join(pomoDir, 'style-lock.json')
+    mkdirSync(pomoDir, { recursive: true })
+    writeFileSync(join(pomoDir, 'package.json'), JSON.stringify({
+      name: '@biz-a/pomodoro-v2',
+      dependencies: { vue: '3.5.33', 'reka-ui': '2.12.0' }
+    }, null, 2))
+
+    const initA = runSyncCli([
+      'init',
+      '--source', REPO_ROOT,
+      '--target', pomoTarget,
+      '--lock', pomoLock,
+      '--style', 'pixel-art',
+      '--accent', 'tomato',
+      '--components', 'SfPanel,SfProgress,SfTabs,SfDialog,SfTimerDisplay,SfDateInput',
+      '--with-fonts'
+    ])
+    assert.equal(initA.status, 0, initA.stderr)
+
+    const lockAText = readFileSync(pomoLock, 'utf8')
+    const lockA = JSON.parse(lockAText)
+    assert.equal(lockA.schemaVersion, 2)
+    assert.equal(lockA.style.id, 'pixel-art')
+    assert.equal(lockA.style.businessTheme, 'tomato')
+    assert.ok(/^[a-f0-9]{64}$/.test(lockA.source.registrySha256))
+    assert.ok(lockA.source.commit && lockA.source.commit !== 'unknown')
+    // Auto-expanded internalDeps: SfButton added alongside 6 requested items
+    assert.deepEqual(
+      lockA.components.map(c => c.id),
+      ['SfButton', 'SfDateInput', 'SfDialog', 'SfPanel', 'SfProgress', 'SfTabs', 'SfTimerDisplay']
+    )
+    assert.ok(lockA.requiredNpmDeps.vue)
+    assert.ok(lockA.requiredNpmDeps['reka-ui'])
+    assert.ok(lockA.assets.some(a => a.id === 'fusion-pixel-12-zh-hans' && a.license === 'OFL-1.1'))
+    assert.ok(!lockAText.includes(REPO_ROOT), 'Business A style-lock.json must never leak source absolute path')
+
+    const noticesA = readFileSync(join(pomoDir, lockA.noticesFile), 'utf8')
+    assert.ok(noticesA.includes('Reka UI'))
+    assert.ok(noticesA.includes('SIL OPEN FONT LICENSE'))
+
+    const indexAText = readFileSync(join(pomoTarget, 'index.ts'), 'utf8')
+    for (const id of ['SfButton', 'SfDateInput', 'SfDialog', 'SfPanel', 'SfProgress', 'SfTabs', 'SfTimerDisplay']) {
+      assert.ok(indexAText.includes(`export { default as ${id} }`), `index.ts missing export ${id}`)
+    }
+
+    const verifyAOk = runSyncCli(['verify', '--lock', pomoLock, '--json'])
+    assert.equal(verifyAOk.status, 0, verifyAOk.stderr)
+    const verifyAJson = JSON.parse(verifyAOk.stdout)
+    assert.equal(verifyAJson.ok, true)
+    assert.deepEqual(verifyAJson.tamperedFiles, [])
+    assert.deepEqual(verifyAJson.missingDependencies, [])
+
+    // Tamper SfTimerDisplay.vue -> blocked by verify --json and update
+    const timerEntry = lockA.files.find(f => f.sourcePath === 'core/blocks/SfTimerDisplay/SfTimerDisplay.vue')
+    assert.ok(timerEntry)
+    const timerAbs = join(pomoDir, timerEntry.localPath)
+    const origTimer = readFileSync(timerAbs, 'utf8')
+    writeFileSync(timerAbs, origTimer + '\n<!-- unauthorized consumer timer hack -->\n')
+
+    const verifyATamper = runSyncCli(['verify', '--lock', pomoLock, '--json'])
+    assert.notEqual(verifyATamper.status, 0)
+    const tamperAJson = JSON.parse(verifyATamper.stdout)
+    assert.equal(tamperAJson.ok, false)
+    assert.deepEqual(tamperAJson.tamperedFiles, [timerEntry.localPath])
+
+    const updateABlocked = runSyncCli(['update', '--lock', pomoLock, '--source', REPO_ROOT])
+    assert.notEqual(updateABlocked.status, 0)
+    assert.match(updateABlocked.stderr, /local tamper\/integrity errors/)
+
+    writeFileSync(timerAbs, origTimer)
+    assert.equal(verifyConsumer({ lock: pomoLock }).ok, true)
+
+    // --- Business B: Reading check-in app (apps/reading-v2) with night-handheld + 6 core molds + 2 handheld extensions ---
+    const readingDir = join(consumerRoot, 'apps/reading-v2')
+    const readingTarget = join(readingDir, 'src/vendor/style-factory')
+    const readingLock = join(readingDir, 'style-lock.json')
+    mkdirSync(readingDir, { recursive: true })
+    writeFileSync(join(readingDir, 'package.json'), JSON.stringify({
+      name: '@biz-b/reading-v2',
+      dependencies: { vue: '3.5.33', 'reka-ui': '2.12.0' }
+    }, null, 2))
+
+    const initB = runSyncCli([
+      'init',
+      '--source', REPO_ROOT,
+      '--target', readingTarget,
+      '--lock', readingLock,
+      '--style', 'night-handheld',
+      '--components', 'SfPanel,SfInput,SfSelect,SfCheckbox,SfProgress,SfDialog',
+      '--extensions', 'NightHandheldFrame,NightMilestone',
+      '--no-fonts'
+    ])
+    assert.equal(initB.status, 0, initB.stderr)
+
+    const lockBText = readFileSync(readingLock, 'utf8')
+    const lockB = JSON.parse(lockBText)
+    assert.equal(lockB.style.id, 'night-handheld')
+    assert.deepEqual(
+      lockB.components.map(c => c.id),
+      ['SfButton', 'SfCheckbox', 'SfDialog', 'SfInput', 'SfPanel', 'SfProgress', 'SfSelect']
+    )
+    assert.deepEqual(lockB.extensions.map(e => e.id), ['NightHandheldFrame', 'NightMilestone'])
+    assert.ok(!lockBText.includes(REPO_ROOT), 'Business B style-lock.json must never leak source absolute path')
+    for (const entry of [...lockB.files, ...lockB.generatedFiles]) {
+      assert.ok(!isAbsolute(entry.localPath), `Absolute localPath leaked in Business B: ${entry.localPath}`)
+    }
+
+    const indexBText = readFileSync(join(readingTarget, 'index.ts'), 'utf8')
+    for (const id of ['SfButton', 'SfPanel', 'SfInput', 'SfSelect', 'SfCheckbox', 'SfProgress', 'SfDialog', 'NightHandheldFrame', 'NightMilestone']) {
+      assert.ok(indexBText.includes(`export { default as ${id} }`), `Business B index.ts missing export ${id}`)
+    }
+
+    // add -> diff -> update -> verify --json full loop on Business B
+    const addB = runSyncCli([
+      'add',
+      '--lock', readingLock,
+      '--source', REPO_ROOT,
+      '--components', 'SfTabs'
+    ])
+    assert.equal(addB.status, 0, addB.stderr)
+    const afterAddB = JSON.parse(readFileSync(readingLock, 'utf8'))
+    assert.ok(afterAddB.components.some(c => c.id === 'SfTabs'))
+
+    const diffB = diffConsumer({ lock: readingLock, source: REPO_ROOT })
+    assert.equal(diffB.ok, true)
+    assert.equal(diffB.hasChanges, false)
+
+    const updateB = updateConsumer({ lock: readingLock, source: REPO_ROOT })
+    assert.equal(updateB.ok, true)
+
+    const verifyB = runSyncCli(['verify', '--lock', readingLock, '--json'])
+    assert.equal(verifyB.status, 0, verifyB.stderr)
+    const verifyBJson = JSON.parse(verifyB.stdout)
+    assert.equal(verifyBJson.ok, true)
+    assert.deepEqual(verifyBJson.tamperedFiles, [])
+    assert.deepEqual(verifyBJson.missingFiles, [])
+    assert.deepEqual(verifyBJson.missingLicenses, [])
+    assert.deepEqual(verifyBJson.missingDependencies, [])
+  } finally {
+    rmSync(consumerRoot, { recursive: true, force: true })
+  }
+})
+
+test('skills/style-consumer/scripts/inspect-style.mjs supports V2 registry (schemaVersion: 2), verifies hashes, and respects --require-stable', () => {
+  const pixel = inspectStyle(REPO_ROOT, 'pixel-art', { registry: 'v2/registry.json' })
+  assert.equal(pixel.schemaVersion, 2)
+  assert.equal(pixel.style.id, 'pixel-art')
+  assert.equal(pixel.style.status, 'Implemented')
+  assert.equal(pixel.style.productionReady, false)
+  assert.deepEqual(pixel.style.businessThemes, ['tomato'])
+  assert.ok(pixel.runtimeContract.vue)
+  assert.ok(pixel.runtimeContract['reka-ui'])
+  assert.equal(pixel.core.components.length, 9)
+  assert.equal(pixel.core.blocks.length, 1)
+  assert.equal(pixel.core.blocks[0].id, 'SfTimerDisplay')
+  assert.equal(pixel.assets.length, 1)
+  assert.ok(pixel.verifiedHashes >= 35)
+
+  const handheld = inspectStyle(REPO_ROOT, 'night-handheld', { registry: 'v2/registry.json' })
+  assert.equal(handheld.schemaVersion, 2)
+  assert.equal(handheld.style.id, 'night-handheld')
+  assert.deepEqual(handheld.extensions.map(e => e.id), ['NightHandheldFrame', 'NightMilestone'])
+
+  const softAura = inspectStyle(REPO_ROOT, 'soft-aura', { registry: 'v2/registry.json' })
+  assert.equal(softAura.style.status, 'Draft')
+  assert.equal(softAura.style.directionConfirmed, false)
+
+  // --require-stable blocks all non-Stable V2 styles
+  for (const id of ['pixel-art', 'night-handheld', 'soft-aura']) {
+    assert.throws(
+      () => inspectStyle(REPO_ROOT, id, { registry: 'v2/registry.json', requireStable: true }),
+      /not Stable/
+    )
+  }
+
+  // CLI mode with --registry v2/registry.json
+  const cliOut = execFileSync(
+    process.execPath,
+    [join(REPO_ROOT, 'skills/style-consumer/scripts/inspect-style.mjs'), REPO_ROOT, 'night-handheld', '--registry', 'v2/registry.json'],
+    { encoding: 'utf8' }
+  )
+  const parsedCli = JSON.parse(cliOut)
+  assert.equal(parsedCli.schemaVersion, 2)
+  assert.equal(parsedCli.extensions.length, 2)
+
+  // Tamper check on V2 registry file hash
+  const sandbox = createTempFactorySandbox()
+  try {
+    buildTokens({ root: sandbox })
+    scaffoldComponent({ root: sandbox, name: 'SfProbe', engine: 'native' })
+    buildRegistry({ root: sandbox })
+    const okBefore = inspectStyle(sandbox, 'pixel-art', { registry: 'v2/registry.json' })
+    assert.equal(okBefore.schemaVersion, 2)
+
+    const probeVue = join(sandbox, 'core/components/SfProbe/SfProbe.vue')
+    writeFileSync(probeVue, readFileSync(probeVue, 'utf8') + '\n<!-- tampered -->\n')
+    assert.throws(
+      () => inspectStyle(sandbox, 'pixel-art', { registry: 'v2/registry.json' }),
+      /File hash mismatch/
+    )
+  } finally {
+    rmSync(sandbox, { recursive: true, force: true })
+  }
 })

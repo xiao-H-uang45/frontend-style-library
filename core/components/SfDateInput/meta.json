@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "SfDateInput",
+  "name": "DateInput",
+  "layer": "components",
+  "engine": "native",
+  "version": "2.0.0-draft.1",
+  "status": "Implemented",
+  "description": "保留原生 <input type=\"date\"> 交互体验的日期输入模具，支持 YYYY-MM-DD / 空值绑定、min/max 与完整 ARIA 关联。",
+  "anatomy": {
+    "component": "date-input",
+    "parts": ["root", "label", "control", "help", "error"],
+    "states": ["idle", "invalid", "disabled"]
+  },
+  "internalDeps": [],
+  "npmDeps": {},
+  "files": [
+    "SfDateInput.vue",
+    "SfDateInput.css",
+    "SfDateInput.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": { "status": "passed", "reference": "core/components/SfDateInput/SfDateInput.vue" },
+    "api": { "status": "passed", "reference": "core/components/SfDateInput/SfDateInput.spec.ts" },
+    "independentPreview": { "status": "passed", "reference": "workbench/panels/StyleStage.vue" },
+    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+  }
+}

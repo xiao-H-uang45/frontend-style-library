@@ -85,6 +85,20 @@
   --sf-comp-button-border: var(--sf-color-accent);
   --sf-comp-button-text: var(--sf-color-text-on-accent);
   --sf-comp-button-shadow-filter: drop-shadow(var(--sf-shadow-offset) var(--sf-shadow-offset) 0 var(--sf-color-shadow));
+  --sf-comp-input-bg: var(--sf-color-surface);
+  --sf-comp-input-border: var(--sf-color-border);
+  --sf-comp-input-radius: var(--sf-radius-none);
+  --sf-comp-select-bg: var(--sf-color-surface);
+  --sf-comp-select-border: var(--sf-color-border);
+  --sf-comp-select-radius: var(--sf-radius-none);
+  --sf-comp-checkbox-radius: var(--sf-radius-none);
+  --sf-comp-progress-height: var(--sf-space-4);
+  --sf-comp-progress-border: var(--sf-color-border);
+  --sf-comp-progress-radius: var(--sf-radius-none);
+  --sf-comp-tabs-active-bg: var(--sf-color-surface-muted);
+  --sf-comp-tabs-active-border: var(--sf-color-border);
+  --sf-comp-timer-bg: var(--sf-color-surface);
+  --sf-comp-timer-border: var(--sf-color-border-subtle);
   --sf-comp-timer-font-size: var(--sf-font-size-display);
 
   /* L3 style extension tokens */

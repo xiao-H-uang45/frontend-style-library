@@ -9,7 +9,7 @@
   overflow-wrap: anywhere;
 }
 
-:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] [data-sf-part="header"]) {
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] > [data-sf-part="header"]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -19,7 +19,7 @@
   border-bottom: var(--sf-border-width-subtle) solid var(--sf-color-border-subtle);
 }
 
-:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] [data-sf-part="title"]) {
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] > [data-sf-part="header"] > [data-sf-part="title"]) {
   margin: 0;
   font-family: var(--sf-font-body);
   font-size: var(--sf-font-size-title);
@@ -28,7 +28,7 @@
   color: var(--sf-color-text);
 }
 
-:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] [data-sf-part="actions"]) {
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] > [data-sf-part="header"] > [data-sf-part="actions"]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -36,11 +36,11 @@
   margin-left: auto;
 }
 
-:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] [data-sf-part="body"]) {
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] > [data-sf-part="body"]) {
   padding: var(--sf-space-5);
 }
 
-:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] [data-sf-part="footer"]) {
+:where(.sf-theme, [data-sf-portal-theme]) :where([data-sf-component="panel"] > [data-sf-part="footer"]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

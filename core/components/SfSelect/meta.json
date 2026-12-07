@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "SfSelect",
+  "name": "Select",
+  "layer": "components",
+  "engine": "native",
+  "version": "2.0.0-draft.1",
+  "status": "Implemented",
+  "description": "原生语义下拉选择模具，保留独立包裹层的几何垂直居中下拉箭头与完整 ARIA 错误关联。",
+  "anatomy": {
+    "component": "select",
+    "parts": ["root", "label", "wrap", "control", "chevron", "help", "error"],
+    "states": ["idle", "invalid", "disabled"]
+  },
+  "internalDeps": [],
+  "npmDeps": {},
+  "files": [
+    "SfSelect.vue",
+    "SfSelect.css",
+    "SfSelect.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": { "status": "passed", "reference": "core/components/SfSelect/SfSelect.vue" },
+    "api": { "status": "passed", "reference": "core/components/SfSelect/SfSelect.spec.ts" },
+    "independentPreview": { "status": "passed", "reference": "workbench/panels/StyleStage.vue" },
+    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+  }
+}

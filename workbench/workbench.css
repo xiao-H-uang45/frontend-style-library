@@ -434,6 +434,32 @@ body {
   gap: 12px;
 }
 
+.wb-form-grid {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wb-checkbox-stack {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wb-checkbox-mixed-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wb-progress-stack {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
 .wb-guard-strip {
   display: flex;
   flex-wrap: wrap;

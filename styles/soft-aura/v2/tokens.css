@@ -107,6 +107,25 @@
   --sf-comp-dialog-surface-filter: blur(16px);
   --sf-comp-dialog-close-bg: rgba(238, 242, 251, 0.90);
   --sf-comp-dialog-close-bg-hover: rgba(224, 232, 248, 0.98);
+  --sf-comp-input-radius: 12px;
+  --sf-comp-input-bg: rgba(255, 255, 255, 0.92);
+  --sf-comp-input-shadow: 0 2px 8px -2px rgba(24, 32, 56, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --sf-comp-input-focus-shadow: 0 0 0 4px rgba(109, 40, 217, 0.14), 0 4px 12px -4px rgba(24, 32, 56, 0.10);
+  --sf-comp-input-error-shadow: 0 0 0 4px rgba(201, 42, 66, 0.12);
+  --sf-comp-checkbox-radius: 6px;
+  --sf-comp-checkbox-checked-shadow: 0 4px 10px -2px rgba(59, 78, 240, 0.42);
+  --sf-comp-progress-height: 8px;
+  --sf-comp-progress-radius: var(--sf-radius-pill);
+  --sf-comp-progress-fill-radius: var(--sf-radius-pill);
+  --sf-comp-progress-fill: linear-gradient(90deg, #0e7490 0%, #2298b8 100%);
+  --sf-comp-progress-shadow: inset 0 1px 2px rgba(24, 32, 56, 0.08);
+  --sf-comp-tabs-list-bg: #eef2fb;
+  --sf-comp-tabs-active-bg: #ffffff;
+  --sf-comp-tabs-active-shadow: 0 4px 12px -4px rgba(24, 32, 56, 0.14), 0 1px 2px rgba(24, 32, 56, 0.06);
+  --sf-comp-timer-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 242, 251, 0.65) 100%);
+  --sf-comp-timer-shadow: 0 10px 28px -10px rgba(24, 32, 56, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --sf-comp-timer-font-size: 3rem;
+  --sf-comp-timer-font-weight: 600;
 }
 
 :where(.sf-theme.sf-theme-soft-aura)[data-sf-accent="coral"],
@@ -118,6 +137,7 @@
   --sf-comp-button-shadow-primary: 0 10px 22px -8px rgba(204, 63, 44, 0.48), 0 2px 6px rgba(204, 63, 44, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.34);
   --sf-comp-button-shadow-primary-hover: 0 14px 28px -8px rgba(204, 63, 44, 0.56), 0 4px 10px rgba(204, 63, 44, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.42);
   --sf-comp-button-shadow-primary-active: 0 4px 12px -4px rgba(204, 63, 44, 0.38);
+  --sf-comp-checkbox-checked-shadow: 0 4px 10px -2px rgba(204, 63, 44, 0.42);
 }
 
 @media (prefers-reduced-motion: reduce) {

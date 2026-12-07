@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "SfInput",
+  "name": "Input",
+  "layer": "components",
+  "engine": "native",
+  "version": "2.0.0-draft.1",
+  "status": "Implemented",
+  "description": "原生语义文本输入模具，支持 v-model、label/help/error 精确 ARIA 关联与多根安全 useId()。",
+  "anatomy": {
+    "component": "input",
+    "parts": ["root", "label", "control", "help", "error"],
+    "states": ["idle", "invalid", "disabled"]
+  },
+  "internalDeps": [],
+  "npmDeps": {},
+  "files": [
+    "SfInput.vue",
+    "SfInput.css",
+    "SfInput.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": { "status": "passed", "reference": "core/components/SfInput/SfInput.vue" },
+    "api": { "status": "passed", "reference": "core/components/SfInput/SfInput.spec.ts" },
+    "independentPreview": { "status": "passed", "reference": "workbench/panels/StyleStage.vue" },
+    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+  }
+}

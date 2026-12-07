@@ -16,24 +16,28 @@ const vueSnippet = computed(() => {
     return `<script setup lang="ts">
 import { ref } from 'vue'
 import './vendor/style-factory/style.css'
-import { SfButton, SfPanel, SfDialog, NightHandheldFrame } from './vendor/style-factory'
+import {
+  SfPanel, SfInput, SfSelect, SfCheckbox, SfProgress, SfDialog,
+  NightHandheldFrame, NightMilestone
+} from './vendor/style-factory'
 
+const note = ref('')
+const mode = ref('read')
+const done = ref(false)
 const open = ref(false)
 <\/script>
 
 <template>
   <div class="${props.themeClass}" data-sf-theme="${props.styleId}">
-    <NightHandheldFrame label="夜读掌机工作区">
-      <SfPanel title="掌机卡槽面板">
-        <SfButton variant="primary" @click="open = true">打开系统弹窗</SfButton>
-        <SfDialog v-model:open="open" title="SYSTEM CHECK" description="确认写入掌机存档？">
-          <p>弹窗自动继承 12px 深色屏框与 3D 实体键帽。</p>
-          <template #footer>
-            <SfButton variant="secondary" @click="open = false">取消</SfButton>
-            <SfButton variant="primary" @click="open = false">确认</SfButton>
-          </template>
-        </SfDialog>
+    <NightHandheldFrame label="夜读打卡掌机">
+      <SfPanel title="今夜阅读卡槽">
+        <SfInput v-model="note" label="章节笔记" />
+        <SfSelect v-model="mode" label="模式" :options="[{ value: 'read', label: '精读' }]" />
+        <SfCheckbox v-model="done" label="标记今日已完成" />
+        <SfProgress label="本周阅读进度" :value="75" />
+        <NightMilestone title="连续第 3 晚打卡" description="文案与统计由业务层传入" />
       </SfPanel>
+      <SfDialog v-model:open="open" title="SAVE LOG" description="确认写入本地存档？" />
     </NightHandheldFrame>
   </div>
 </template>`
@@ -41,46 +45,57 @@ const open = ref(false)
   return `<script setup lang="ts">
 import { ref } from 'vue'
 import './vendor/style-factory/style.css'
-import { SfButton, SfPanel, SfDialog } from './vendor/style-factory'
+import {
+  SfPanel, SfProgress, SfTabs, SfDialog, SfTimerDisplay, SfDateInput
+} from './vendor/style-factory'
 
+const tab = ref('focus')
+const due = ref('2026-12-07')
+const seconds = ref(1500)
+const running = ref(false)
 const open = ref(false)
 <\/script>
 
 <template>
   <div class="${props.themeClass}" data-sf-theme="${props.styleId}"${accentAttr}>
-    <SfPanel title="业务面板">
-      <SfButton variant="primary" @click="open = true">打开确认框</SfButton>
-      <SfDialog v-model:open="open" title="操作确认" description="确认继续当前操作？">
-        <p>弹窗自动穿透当前主题与强调色。</p>
-        <template #footer>
-          <SfButton variant="secondary" @click="open = false">取消</SfButton>
-          <SfButton variant="primary" @click="open = false">确认</SfButton>
-        </template>
-      </SfDialog>
+    <SfPanel title="专注会话工作区">
+      <SfTimerDisplay :remaining-seconds="seconds" :running="running" @start="running = true" @pause="running = false" @reset="seconds = 1500" />
+      <SfProgress label="今日目标进度" :value="68" />
+      <SfDateInput v-model="due" label="计划日期" />
+      <SfTabs v-model="tab" label="视图" :items="[{ value: 'focus', label: '专注' }, { value: 'review', label: '复盘' }]">
+        <template #focus>专注队列</template>
+        <template #review>复盘总结</template>
+      </SfTabs>
+      <SfDialog v-model:open="open" title="操作确认" description="弹窗自动继承主题与强调色。" />
     </SfPanel>
   </div>
 </template>`
 })
 
 const syncCommand = computed(() => {
+  const isHandheld = props.styleId === 'night-handheld'
+  const components = isHandheld
+    ? 'SfPanel,SfInput,SfSelect,SfCheckbox,SfProgress,SfDialog'
+    : 'SfPanel,SfProgress,SfTabs,SfDialog,SfTimerDisplay,SfDateInput'
+  const targetApp = isHandheld ? 'apps/reading-v2' : 'apps/pomodoro-v2'
   const parts = [
     'node factory/sync-consumer.mjs init \\',
     '  --source <path/to/frontend-style-library> \\',
-    '  --target apps/web/src/vendor/style-factory \\',
-    '  --lock apps/web/style-lock.json \\',
+    `  --target ${targetApp}/src/vendor/style-factory \\`,
+    `  --lock ${targetApp}/style-lock.json \\`,
     `  --style ${props.styleId} \\`,
-    '  --components SfButton,SfPanel,SfDialog \\'
+    `  --components ${components} \\`
   ]
-  if (props.styleId === 'night-handheld') {
-    parts.push('  --extensions NightHandheldFrame \\')
+  if (isHandheld) {
+    parts.push('  --extensions NightHandheldFrame,NightMilestone \\')
   }
   if (props.accent) {
     parts.push(`  --accent ${props.accent} \\`)
   }
   parts.push(props.styleId === 'pixel-art' ? '  --with-fonts' : '  --no-fonts')
   parts.push('')
-  parts.push('# 校验只读同步区零篡改与许可完整：')
-  parts.push('node factory/sync-consumer.mjs verify --lock apps/web/style-lock.json --json')
+  parts.push('# 校验只读同步区零篡改与许可完整（含自动展开 internalDeps 如 SfButton）：')
+  parts.push(`node factory/sync-consumer.mjs verify --lock ${targetApp}/style-lock.json --json`)
   return parts.join('\n')
 })
 

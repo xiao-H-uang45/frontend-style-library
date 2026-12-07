@@ -5,25 +5,25 @@
   "summary": {
     "requiredL1Tokens": 75,
     "stylesAudited": 3,
-    "cssFilesAudited": 9,
-    "eligibleCssDeclarations": 276,
-    "tokenizedCssDeclarations": 276,
+    "cssFilesAudited": 17,
+    "eligibleCssDeclarations": 562,
+    "tokenizedCssDeclarations": 562,
     "cssTokenCoverage": 1,
-    "codeFilesScannedForIsolation": 5,
+    "codeFilesScannedForIsolation": 13,
     "isolationViolations": 0,
-    "componentsAudited": 4,
-    "registryHashesVerified": 24,
+    "componentsAudited": 12,
+    "registryHashesVerified": 48,
     "problemCount": 0
   },
   "styles": [
     {
       "id": "night-handheld",
-      "version": "2.0.0-draft.2",
+      "version": "2.0.0-draft.3",
       "status": "Implemented",
       "l1Count": 75,
-      "l2Count": 25,
+      "l2Count": 35,
       "l3Count": 39,
-      "totalTokens": 139,
+      "totalTokens": 149,
       "businessThemes": [],
       "tokensValid": true,
       "contrastPassed": true,
@@ -164,12 +164,12 @@
     },
     {
       "id": "pixel-art",
-      "version": "2.0.0-draft.1",
+      "version": "2.0.0-draft.2",
       "status": "Implemented",
       "l1Count": 75,
-      "l2Count": 6,
+      "l2Count": 20,
       "l3Count": 9,
-      "totalTokens": 90,
+      "totalTokens": 104,
       "businessThemes": [
         "tomato"
       ],
@@ -334,12 +334,12 @@
     },
     {
       "id": "soft-aura",
-      "version": "2.0.0-draft.1",
+      "version": "2.0.0-draft.2",
       "status": "Draft",
       "l1Count": 75,
-      "l2Count": 28,
+      "l2Count": 47,
       "l3Count": 0,
-      "totalTokens": 103,
+      "totalTokens": 122,
       "businessThemes": [
         "coral"
       ],
@@ -617,9 +617,33 @@
       "problems": []
     },
     {
+      "file": "core/components/SfCheckbox/SfCheckbox.css",
+      "eligibleDeclarations": 17,
+      "tokenizedDeclarations": 17,
+      "coverage": 1,
+      "exemptionsCount": 1,
+      "problems": []
+    },
+    {
+      "file": "core/components/SfDateInput/SfDateInput.css",
+      "eligibleDeclarations": 25,
+      "tokenizedDeclarations": 25,
+      "coverage": 1,
+      "exemptionsCount": 3,
+      "problems": []
+    },
+    {
       "file": "core/components/SfDialog/SfDialog.css",
       "eligibleDeclarations": 32,
       "tokenizedDeclarations": 32,
+      "coverage": 1,
+      "exemptionsCount": 3,
+      "problems": []
+    },
+    {
+      "file": "core/components/SfInput/SfInput.css",
+      "eligibleDeclarations": 26,
+      "tokenizedDeclarations": 26,
       "coverage": 1,
       "exemptionsCount": 3,
       "problems": []
@@ -633,9 +657,41 @@
       "problems": []
     },
     {
+      "file": "core/components/SfProgress/SfProgress.css",
+      "eligibleDeclarations": 15,
+      "tokenizedDeclarations": 15,
+      "coverage": 1,
+      "exemptionsCount": 0,
+      "problems": []
+    },
+    {
+      "file": "core/components/SfSelect/SfSelect.css",
+      "eligibleDeclarations": 26,
+      "tokenizedDeclarations": 26,
+      "coverage": 1,
+      "exemptionsCount": 3,
+      "problems": []
+    },
+    {
+      "file": "core/components/SfTabs/SfTabs.css",
+      "eligibleDeclarations": 26,
+      "tokenizedDeclarations": 26,
+      "coverage": 1,
+      "exemptionsCount": 1,
+      "problems": []
+    },
+    {
+      "file": "core/blocks/SfTimerDisplay/SfTimerDisplay.css",
+      "eligibleDeclarations": 19,
+      "tokenizedDeclarations": 19,
+      "coverage": 1,
+      "exemptionsCount": 2,
+      "problems": []
+    },
+    {
       "file": "styles/night-handheld/v2/skin.css",
-      "eligibleDeclarations": 75,
-      "tokenizedDeclarations": 75,
+      "eligibleDeclarations": 114,
+      "tokenizedDeclarations": 114,
       "coverage": 1,
       "exemptionsCount": 11,
       "problems": []
@@ -649,29 +705,53 @@
       "problems": []
     },
     {
-      "file": "styles/pixel-art/v2/skin.css",
-      "eligibleDeclarations": 24,
-      "tokenizedDeclarations": 24,
+      "file": "styles/night-handheld/v2/extensions/NightMilestone/NightMilestone.css",
+      "eligibleDeclarations": 21,
+      "tokenizedDeclarations": 21,
       "coverage": 1,
-      "exemptionsCount": 12,
+      "exemptionsCount": 1,
+      "problems": []
+    },
+    {
+      "file": "styles/pixel-art/v2/skin.css",
+      "eligibleDeclarations": 54,
+      "tokenizedDeclarations": 54,
+      "coverage": 1,
+      "exemptionsCount": 14,
       "problems": []
     },
     {
       "file": "styles/soft-aura/v2/skin.css",
-      "eligibleDeclarations": 48,
-      "tokenizedDeclarations": 48,
+      "eligibleDeclarations": 90,
+      "tokenizedDeclarations": 90,
       "coverage": 1,
-      "exemptionsCount": 9,
+      "exemptionsCount": 10,
       "problems": []
     }
   ],
   "businessIsolation": {
-    "filesScanned": 5,
+    "filesScanned": 13,
     "violations": []
   },
   "anatomyAudit": [
     {
       "id": "SfButton",
+      "layer": "components",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
+      "id": "SfCheckbox",
+      "layer": "components",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
+      "id": "SfDateInput",
       "layer": "components",
       "status": "Implemented",
       "metaValid": true,
@@ -687,6 +767,14 @@
       "hooksValid": true
     },
     {
+      "id": "SfInput",
+      "layer": "components",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
       "id": "SfPanel",
       "layer": "components",
       "status": "Implemented",
@@ -695,7 +783,47 @@
       "hooksValid": true
     },
     {
+      "id": "SfProgress",
+      "layer": "components",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
+      "id": "SfSelect",
+      "layer": "components",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
+      "id": "SfTabs",
+      "layer": "components",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
+      "id": "SfTimerDisplay",
+      "layer": "blocks",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
       "id": "NightHandheldFrame",
+      "layer": "extensions",
+      "status": "Implemented",
+      "metaValid": true,
+      "lifecycleValid": true,
+      "hooksValid": true
+    },
+    {
+      "id": "NightMilestone",
       "layer": "extensions",
       "status": "Implemented",
       "metaValid": true,

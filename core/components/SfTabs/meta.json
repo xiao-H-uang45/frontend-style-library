@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "id": "SfTabs",
+  "name": "Tabs",
+  "layer": "components",
+  "engine": "reka-ui",
+  "version": "2.0.0-draft.1",
+  "status": "Implemented",
+  "description": "基于 Reka UI TabsRoot/List/Trigger/Content 封装的标签页模具，支持自动激活、左右键/Home/End 跳过禁用项导航与回落契约。",
+  "anatomy": {
+    "component": "tabs",
+    "parts": ["root", "list", "trigger", "panel"],
+    "states": ["active", "inactive", "disabled"]
+  },
+  "internalDeps": [],
+  "npmDeps": {
+    "reka-ui": "^2.12.0"
+  },
+  "files": [
+    "SfTabs.vue",
+    "SfTabs.css",
+    "SfTabs.spec.ts",
+    "meta.json"
+  ],
+  "evidence": {
+    "source": { "status": "passed", "reference": "core/components/SfTabs/SfTabs.vue" },
+    "api": { "status": "passed", "reference": "core/components/SfTabs/SfTabs.spec.ts" },
+    "independentPreview": { "status": "passed", "reference": "workbench/panels/StyleStage.vue" },
+    "licenseAudit": { "status": "passed", "reference": "THIRD_PARTY_NOTICES.md" }
+  }
+}

@@ -89,11 +89,11 @@
   box-shadow: var(--sf-shadow-surface);
 }
 
-:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="panel"] [data-sf-part="header"] {
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="panel"] > [data-sf-part="header"] {
   border-bottom: var(--sf-border-width) solid var(--sf-color-border-subtle);
 }
 
-:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="panel"] [data-sf-part="footer"] {
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="panel"] > [data-sf-part="footer"] {
   border-top: var(--sf-border-width) solid var(--sf-color-border-subtle);
 }
 
@@ -111,4 +111,83 @@
 
 :where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="dialog"] [data-sf-part="footer"] {
   border-top: var(--sf-border-width) solid var(--sf-color-border-subtle);
+}
+
+/* --- SfInput & SfDateInput & SfSelect: crisp 2px olive square-corner cream controls --- */
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="input"] [data-sf-part="control"],
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="date-input"] [data-sf-part="control"],
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="select"] [data-sf-part="control"] {
+  border: var(--sf-border-width) solid var(--sf-comp-input-border);
+  border-radius: var(--sf-comp-input-radius);
+  background: var(--sf-comp-input-bg);
+  box-shadow: none;
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="input"] [data-sf-part="control"][aria-invalid="true"],
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="date-input"] [data-sf-part="control"][aria-invalid="true"],
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="select"] [data-sf-part="control"][aria-invalid="true"] {
+  border-color: var(--sf-color-error);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="select"] [data-sf-part="chevron"] {
+  color: var(--sf-color-text);
+}
+
+/* --- SfCheckbox: 2px square olive box + accent checked/indeterminate fill --- */
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="checkbox"] [data-sf-part="control"] {
+  border: var(--sf-border-width) solid var(--sf-color-border);
+  border-radius: var(--sf-comp-checkbox-radius);
+  background: var(--sf-color-surface);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="checkbox"] [data-sf-part="control"]:checked,
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="checkbox"] [data-sf-part="control"]:indeterminate {
+  background: var(--sf-color-accent);
+  border-color: var(--sf-color-accent);
+}
+
+/* --- SfProgress: locked teal #577f78 fill on #e1e9e4 track + 2px olive frame (never polluted by tomato) --- */
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="progress"] [data-sf-part="track"] {
+  height: var(--sf-comp-progress-height);
+  padding: 0;
+  border: var(--sf-border-width) solid var(--sf-comp-progress-border);
+  border-radius: var(--sf-comp-progress-radius);
+  background: var(--sf-color-progress-track);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="progress"] [data-sf-part="fill"] {
+  border-radius: var(--sf-radius-none);
+  background: var(--sf-color-progress);
+}
+
+/* --- SfTabs: crisp square pastoral tabs framed by 2px olive outline --- */
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="tabs"] [data-sf-part="list"] {
+  border-bottom: var(--sf-border-width) solid var(--sf-color-border);
+  padding-bottom: var(--sf-space-2);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="tabs"] [data-sf-part="trigger"] {
+  border-radius: var(--sf-radius-none);
+  border: var(--sf-border-width) solid transparent;
+  color: var(--sf-color-text-muted);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="tabs"] [data-sf-part="trigger"][data-sf-state="active"] {
+  background: var(--sf-comp-tabs-active-bg);
+  border-color: var(--sf-comp-tabs-active-border);
+  color: var(--sf-color-text);
+  box-shadow: var(--sf-shadow-surface);
+}
+
+/* --- SfTimerDisplay: locked blue-slate #4c657b FusionPixel digits + meadow card --- */
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="timer-display"][data-sf-part="root"] {
+  border: var(--sf-border-width) solid var(--sf-comp-timer-border);
+  border-radius: var(--sf-radius-panel);
+  background: var(--sf-comp-timer-bg);
+}
+
+:where(.sf-theme-pixel-art, .sf-theme-meadow, [data-sf-portal-theme="pixel-art"]) [data-sf-component="timer-display"] [data-sf-part="digits"] {
+  font-family: var(--sf-font-display);
+  font-size: var(--sf-comp-timer-font-size);
+  color: var(--sf-color-timer);
 }

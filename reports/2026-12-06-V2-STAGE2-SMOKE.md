@@ -94,7 +94,7 @@
 
 1. **宿主浏览器窗口尺寸限制**：Orca CLI 未提供调整嵌入式浏览器外窗宽度的接口，当前宿主视口为 `1469 × 722`；`Mobile 390px` 核验通过检阅台精确 390px 视口容器完成，**不替代真机手机触控与物理屏幕实测**。
 2. **OS/CDP 级 `prefers-reduced-motion` 仿真限制**：本次核验了三套风格生成样式表中的 `@media (prefers-reduced-motion: reduce)` 注入与检阅台 `reduced-motion` 预览态归零，尚未触发操作系统级辅助功能媒体查询实测。
-3. **人工视觉验收（硬门禁）尚未完成**：`pixel-art`、`night-handheld` 与 `NightHandheldFrame` 保持 `Implemented`，`soft-aura` 保持 `Draft`（`directionConfirmed: false`），均须待用户在桌面与手机浏览器中打开 `dist-v2/workbench-standalone.html` 人工验收。
+3. **人工视觉验收（硬门禁）**：见下方第 4 节 2026-12-07 人工视觉验收记录（Stage 2 放行进入 Stage 3 全量迁移；`soft-aura` 维持 `Draft` 实验对照定位，所有 V2 资产在全量迁移及发行复核完成前仍不自动晋升为 `Verified` / `Stable`）。
 
 ---
 
@@ -105,3 +105,16 @@
 - [night-handheld-dialog-v2.png](screenshots/v2-stage2/night-handheld-dialog-v2.png)：`night-handheld` 升级版 Reka UI `SfDialog` 打开态（12px 深色屏框 + 外圈钴蓝边 + 深色液晶系统标题带亮奶油字 + 3D 立体键帽底栏）
 - [soft-aura-dialog.png](screenshots/v2-stage2/soft-aura-dialog.png)：`soft-aura (Draft)` Reka UI `SfDialog` 打开态（`blur(10px)` 磨砂玻璃遮罩 + `24px` 大圆角半透明玻璃卡片 + 圆形磨砂关闭键 + 全胶囊发光按钮）
 - [mobile-390-long-zh.png](screenshots/v2-stage2/mobile-390-long-zh.png)：`Mobile 390px` 窄屏 + `long-zh` 超长中文压测（含 `NightHandheldFrame` 内屏零横向溢出）
+
+---
+
+## 4. 人工视觉验收记录（2026-12-07 补录）
+
+- **验收日期**：2026-12-07
+- **验收原文**：`验收通过，继续进入 Stage 3 全量迁移既有组件`
+- **对应验收制品**：`dist-v2/workbench-standalone.html`（Stage 2 离线单文件三流派检阅台）
+- **制品 SHA-256**：`da3fa4ebf0d3af598de52a1bf05862c211d1ff6afd75f0a67c36d8c62fac41ec`
+- **验收范围与治理边界**：
+  - 确认 Stage 2 三流派架构冒烟（`SfButton` / `SfPanel` / `SfDialog` + `NightHandheldFrame`）视觉基线通过，放行进入 Stage 3 全量迁移既有剩余 7 件资产、硬件扩展归位、技能收口与全量离线检阅台建设；
+  - `soft-aura` 仍明确保持 `Draft` 实验对照皮肤（`directionConfirmed: false`、`productionReady: false`）；
+  - 本次确认仅覆盖 Stage 2 冒烟范围与进入 Stage 3 的前置闸门，不自动将任何 V2 资产或风格包晋升为 `Verified` 或 `Stable`。

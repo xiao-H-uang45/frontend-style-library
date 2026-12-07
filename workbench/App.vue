@@ -34,21 +34,26 @@ const styleMap: Record<
     id: 'pixel-art',
     meta: registry.styles.find(s => s.id === 'pixel-art')!,
     tokens: pixelArtTokens as TokenDocument,
-    genreHint: '① 复古手账纸贴片 · 4px 方形像素破口 + steps(2) 扁平硬影'
+    genreHint: '① 复古手账纸贴片 · 4px 方形像素破口 + 青绿进度 + 蓝灰计时 + tomato 可选强调'
   },
   'night-handheld': {
     id: 'night-handheld',
     meta: registry.styles.find(s => s.id === 'night-handheld')!,
     tokens: nightHandheldTokens as TokenDocument,
-    genreHint: '② 钴蓝实体掌机外壳（NightHandheldFrame）+ 3D 键帽厚度 + 12px 液晶屏框'
+    genreHint: '② 钴蓝实体掌机壳（Frame + Milestone）+ 3D 键帽 + 2px 夹心橘色进度轨 + 卡带标签'
   },
   'soft-aura': {
     id: 'soft-aura',
     meta: registry.styles.find(s => s.id === 'soft-aura')!,
     tokens: softAuraTokens as TokenDocument,
-    genreHint: '③ 现代柔光大圆角胶囊（999px / 24px）+ 弥散光影 + 毛玻璃 + 弹性缓动'
+    genreHint: '③ 现代柔光大圆角（12px 表单 / 999px 胶囊 / 24px 毛玻璃）+ 渐变进度条 + 弹性缓动'
   }
 }
+
+const allCoreAssets = computed(() => [
+  ...registry.core.components,
+  ...registry.core.blocks
+])
 
 const allExtensions = computed(() =>
   registry.styles.flatMap(style =>
@@ -111,15 +116,15 @@ function selectStyleMode(mode: StyleMode) {
     <header class="wb-header">
       <div class="wb-header__top">
         <div>
-          <h1 class="wb-header__title">Frontend Style Factory V2 · 三流派跨材质组件检阅台</h1>
+          <h1 class="wb-header__title">Frontend Style Factory V2 · Stage 3 全量多风格离线检阅台</h1>
           <p class="wb-header__subtitle">
-            同一份零风格条件分支的 SfButton / SfPanel / SfDialog 模具源码，通过 L1/L2/L3 Tokens + skin.css + 专属外壳扩展呈现三种迥异设计流派
+            全量 10 件零风格条件分支 core 模具（9 Components + 1 Block）+ 2 件 night-handheld 专属硬件扩展，三流派同屏实时对照与离线验收
           </p>
         </div>
         <div class="wb-badge-row">
           <span class="wb-badge">Factory {{ registry.factoryVersion }}</span>
-          <span class="wb-badge">Schema v{{ registry.schemaVersion }}</span>
-          <span class="wb-badge wb-badge--warn">复古双风格最高 Implemented · soft-aura 为 Draft 压测对照</span>
+          <span class="wb-badge">Core {{ registry.core.components.length }}+{{ registry.core.blocks.length }} · Ext {{ allExtensions.length }}</span>
+          <span class="wb-badge wb-badge--warn">复古双风格最高 Implemented · soft-aura 为 Draft 对照</span>
         </div>
       </div>
 
@@ -130,21 +135,21 @@ function selectStyleMode(mode: StyleMode) {
             <strong>① Meadow · 田园像素</strong>
             <span class="wb-badge wb-badge--warn">Implemented</span>
           </div>
-          <p>复古手账纸贴片 · 4px 方形像素破口 + <code>steps(2)</code> 硬影 + <code>tomato</code> 可选强调</p>
+          <p>4px 方形像素破口 + 2px 橄榄方框表单 + 锁定青绿进度 + 锁定蓝灰倒计时 + <code>tomato</code> 强调</p>
         </div>
         <div class="wb-genre-card" role="listitem">
           <div class="wb-genre-card__head">
             <strong>② 夜读掌机 · 实体硬件</strong>
             <span class="wb-badge wb-badge--warn">Implemented</span>
           </div>
-          <p>钴蓝不对称掌机真壳（<code>NightHandheldFrame</code>）+ 3D 实体键帽厚度 + 12px 液晶屏框</p>
+          <p><code>NightHandheldFrame</code> + <code>NightMilestone</code> + 3D 键帽 + 2px 夹心橘色进度轨 + 卡带标签</p>
         </div>
         <div class="wb-genre-card wb-genre-card--draft" role="listitem">
           <div class="wb-genre-card__head">
             <strong>③ Soft Aura · 现代柔光</strong>
             <span class="wb-badge wb-badge--draft">Draft · 压测对照</span>
           </div>
-          <p>大圆角胶囊（999px / 24px）+ 弥散光影 + <code>blur(10px)</code> 毛玻璃 + <code>cubic-bezier</code> 弹性缓动</p>
+          <p>12px 柔光表单 + 8px 渐变细长进度 + 胶囊分段标签 + 24px <code>blur(10px)</code> 毛玻璃弹层</p>
         </div>
       </div>
 
@@ -204,12 +209,7 @@ function selectStyleMode(mode: StyleMode) {
         <!-- Business Accent Switchers -->
         <div v-if="showPixelStage" class="wb-control">
           <label class="wb-control__label" for="wb-pixel-accent-select">pixel-art 业务强调</label>
-          <select
-            id="wb-pixel-accent-select"
-            v-model="pixelAccent"
-            class="wb-select"
-            data-wb-accent-select
-          >
+          <select id="wb-pixel-accent-select" v-model="pixelAccent" class="wb-select" data-wb-accent-select>
             <option value="meadow">meadow（默认田园绿）</option>
             <option value="tomato">tomato（番茄主题强调）</option>
           </select>
@@ -217,25 +217,22 @@ function selectStyleMode(mode: StyleMode) {
 
         <div v-if="showSoftAuraStage" class="wb-control">
           <label class="wb-control__label" for="wb-aura-accent-select">soft-aura 业务强调</label>
-          <select
-            id="wb-aura-accent-select"
-            v-model="softAuraAccent"
-            class="wb-select"
-            data-wb-aura-accent-select
-          >
+          <select id="wb-aura-accent-select" v-model="softAuraAccent" class="wb-select" data-wb-aura-accent-select>
             <option value="aura">aura（默认蔚蓝靛紫）</option>
             <option value="coral">coral（珊瑚橙强调）</option>
           </select>
         </div>
 
-        <!-- Global UI State -->
+        <!-- Global UI State Matrix (7 states) -->
         <div class="wb-control">
           <label class="wb-control__label" for="wb-state-select">全局状态矩阵</label>
           <select id="wb-state-select" v-model="uiState" class="wb-select" data-wb-state-select>
             <option value="normal">normal（常规态）</option>
             <option value="disabled">disabled（禁用态）</option>
-            <option value="loading">loading（加载态）</option>
+            <option value="loading">loading（加载/不确定进度）</option>
+            <option value="error">error（表单错误态）</option>
             <option value="long-zh">long-zh（超长中文压测）</option>
+            <option value="empty">empty（空数据态）</option>
             <option value="reduced-motion">reduced-motion（减弱动效预览）</option>
           </select>
         </div>
@@ -244,40 +241,16 @@ function selectStyleMode(mode: StyleMode) {
         <div class="wb-control">
           <span class="wb-control__label">视口宽度自查</span>
           <div class="wb-seg" role="group" aria-label="视口宽度">
-            <button
-              type="button"
-              class="wb-seg__btn"
-              data-wb-viewport="auto"
-              :aria-pressed="viewport === 'auto'"
-              @click="viewport = 'auto'"
-            >
+            <button type="button" class="wb-seg__btn" data-wb-viewport="auto" :aria-pressed="viewport === 'auto'" @click="viewport = 'auto'">
               Auto
             </button>
-            <button
-              type="button"
-              class="wb-seg__btn"
-              data-wb-viewport="desktop"
-              :aria-pressed="viewport === 'desktop'"
-              @click="viewport = 'desktop'"
-            >
+            <button type="button" class="wb-seg__btn" data-wb-viewport="desktop" :aria-pressed="viewport === 'desktop'" @click="viewport = 'desktop'">
               Desktop 1280px
             </button>
-            <button
-              type="button"
-              class="wb-seg__btn"
-              data-wb-viewport="tablet"
-              :aria-pressed="viewport === 'tablet'"
-              @click="viewport = 'tablet'"
-            >
+            <button type="button" class="wb-seg__btn" data-wb-viewport="tablet" :aria-pressed="viewport === 'tablet'" @click="viewport = 'tablet'">
               Tablet 768px
             </button>
-            <button
-              type="button"
-              class="wb-seg__btn"
-              data-wb-viewport="mobile"
-              :aria-pressed="viewport === 'mobile'"
-              @click="viewport = 'mobile'"
-            >
+            <button type="button" class="wb-seg__btn" data-wb-viewport="mobile" :aria-pressed="viewport === 'mobile'" @click="viewport = 'mobile'">
               Mobile 390px
             </button>
           </div>
@@ -285,14 +258,14 @@ function selectStyleMode(mode: StyleMode) {
       </div>
 
       <p class="wb-note">
-        视口提示：桌面缩窗（1280 / 768 / 390）仅作布局自查；真机触控手感与字体清晰度请使用手机浏览器直接打开本离线单文件 HTML 进行人工验收。<code>soft-aura</code> 明确标记为 <strong>Draft</strong> 跨流派对照皮肤（<code>directionConfirmed: false</code>、<code>productionReady: false</code>）。
+        视口与治理提示：桌面缩窗（1280 / 768 / 390）仅作布局自查；真机触控手感、原生日期弹窗与字体渲染请使用手机浏览器打开本离线单文件 HTML 进行人工验收。所有 Stage 3 新迁入资产与风格包在人工视觉验收前最高登记为 <strong>Implemented</strong>（<code>soft-aura</code> 保持 <strong>Draft</strong>），绝不自动晋升。
       </p>
     </header>
 
     <!-- Panel 1: Interactive Multi-Style Sandbox -->
     <section class="wb-section" aria-labelledby="wb-sandbox-heading">
       <div class="wb-section__head">
-        <h2 id="wb-sandbox-heading" class="wb-section__title">一、三流派交互沙盒（同一份 core Vue 模具零条件分支换肤）</h2>
+        <h2 id="wb-sandbox-heading" class="wb-section__title">一、全量 10+2 件三流派交互沙盒（零条件分支换肤）</h2>
         <span class="wb-section__meta">
           当前模式：{{ styleMode }} · 状态：{{ uiState }} · 视口：{{ viewport }}
         </span>
@@ -339,9 +312,9 @@ function selectStyleMode(mode: StyleMode) {
     <!-- Panel 2: Asset & Lifecycle Registry -->
     <section class="wb-section" aria-labelledby="wb-assets-heading">
       <div class="wb-section__head">
-        <h2 id="wb-assets-heading" class="wb-section__title">二、V2 资产与生命周期清单（源自 v2/registry.json）</h2>
+        <h2 id="wb-assets-heading" class="wb-section__title">二、V2 全量资产与生命周期清单（源自 v2/registry.json）</h2>
         <span class="wb-section__meta">
-          Core 模具 {{ registry.core.components.length }} 件 · 专属扩展 {{ allExtensions.length }} 件 · V2 风格包 {{ registry.styles.length }} 套 · productionReady 均为 false
+          Core Components {{ registry.core.components.length }} 件 · Core Blocks {{ registry.core.blocks.length }} 件 · 专属扩展 {{ allExtensions.length }} 件 · V2 风格包 {{ registry.styles.length }} 套 · productionReady 均为 false
         </span>
       </div>
 
@@ -350,33 +323,33 @@ function selectStyleMode(mode: StyleMode) {
           <thead>
             <tr>
               <th>资产 ID</th>
-              <th>类型 / 引擎</th>
+              <th>层级 / 引擎</th>
               <th>版本</th>
               <th>生命周期</th>
               <th>内部/运行时依赖与说明</th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="comp in registry.core.components" :key="comp.id">
-              <td class="wb-mono"><strong>{{ comp.id }}</strong></td>
+            <tr v-for="asset in allCoreAssets" :key="`${asset.layer}:${asset.id}`">
+              <td class="wb-mono"><strong>{{ asset.id }}</strong></td>
               <td>
-                <span class="wb-badge" :class="{ 'wb-badge--reka': comp.engine === 'reka-ui' }">
-                  {{ comp.engine === 'reka-ui' ? 'Reka UI 无头封装' : 'Native 原生语义' }}
+                <span class="wb-badge" :class="{ 'wb-badge--reka': asset.engine === 'reka-ui' }">
+                  {{ asset.layer === 'blocks' ? 'Core Block · Native' : asset.engine === 'reka-ui' ? 'Core · Reka UI 封装' : 'Core · Native 原生' }}
                 </span>
               </td>
-              <td class="wb-mono">{{ comp.version }}</td>
-              <td><span class="wb-badge wb-badge--warn">{{ comp.status }}</span></td>
+              <td class="wb-mono">{{ asset.version }}</td>
+              <td><span class="wb-badge wb-badge--warn">{{ asset.status }}</span></td>
               <td class="wb-mono">
-                <template v-if="comp.internalDeps.length">internal: {{ comp.internalDeps.join(', ') }}</template>
-                <template v-if="Object.keys(comp.npmDeps).length">
-                  {{ comp.internalDeps.length ? ' · ' : '' }}npm: {{ Object.entries(comp.npmDeps).map(([k, v]) => `${k}@${v}`).join(', ') }}
+                <template v-if="asset.internalDeps.length">internal: {{ asset.internalDeps.join(', ') }}</template>
+                <template v-if="Object.keys(asset.npmDeps).length">
+                  {{ asset.internalDeps.length ? ' · ' : '' }}npm: {{ Object.entries(asset.npmDeps).map(([k, v]) => `${k}@${v}`).join(', ') }}
                 </template>
-                <template v-if="!comp.internalDeps.length && !Object.keys(comp.npmDeps).length">零额外依赖</template>
+                <template v-if="!asset.internalDeps.length && !Object.keys(asset.npmDeps).length">零额外依赖</template>
               </td>
             </tr>
             <tr v-for="ext in allExtensions" :key="`${ext.ownerStyleId}:${ext.id}`">
               <td class="wb-mono"><strong>ext:{{ ext.id }}</strong>（{{ ext.ownerStyleId }}）</td>
-              <td><span class="wb-badge wb-badge--ext">风格专属外壳扩展</span></td>
+              <td><span class="wb-badge wb-badge--ext">风格专属硬件扩展</span></td>
               <td class="wb-mono">{{ ext.version }}</td>
               <td><span class="wb-badge wb-badge--warn">{{ ext.status }}</span></td>
               <td class="wb-mono">归属 {{ ext.ownerStyleId }} · {{ ext.files.length }} 同步文件</td>
@@ -386,10 +359,7 @@ function selectStyleMode(mode: StyleMode) {
               <td><span class="wb-badge">V2 风格包</span></td>
               <td class="wb-mono">{{ style.version }}</td>
               <td>
-                <span
-                  class="wb-badge"
-                  :class="style.status === 'Draft' ? 'wb-badge--draft' : 'wb-badge--warn'"
-                >
+                <span class="wb-badge" :class="style.status === 'Draft' ? 'wb-badge--draft' : 'wb-badge--warn'">
                   {{ style.status }} · directionConfirmed={{ style.directionConfirmed }} · productionReady={{ style.productionReady }}
                 </span>
               </td>
@@ -412,28 +382,13 @@ function selectStyleMode(mode: StyleMode) {
           role="group"
           aria-label="代码与 Token 检视风格"
         >
-          <button
-            type="button"
-            class="wb-seg__btn"
-            :aria-pressed="tokenInspectStyle === 'pixel-art'"
-            @click="tokenInspectStyle = 'pixel-art'"
-          >
+          <button type="button" class="wb-seg__btn" :aria-pressed="tokenInspectStyle === 'pixel-art'" @click="tokenInspectStyle = 'pixel-art'">
             查看 pixel-art
           </button>
-          <button
-            type="button"
-            class="wb-seg__btn"
-            :aria-pressed="tokenInspectStyle === 'night-handheld'"
-            @click="tokenInspectStyle = 'night-handheld'"
-          >
+          <button type="button" class="wb-seg__btn" :aria-pressed="tokenInspectStyle === 'night-handheld'" @click="tokenInspectStyle = 'night-handheld'">
             查看 night-handheld
           </button>
-          <button
-            type="button"
-            class="wb-seg__btn"
-            :aria-pressed="tokenInspectStyle === 'soft-aura'"
-            @click="tokenInspectStyle = 'soft-aura'"
-          >
+          <button type="button" class="wb-seg__btn" :aria-pressed="tokenInspectStyle === 'soft-aura'" @click="tokenInspectStyle = 'soft-aura'">
             查看 soft-aura (Draft)
           </button>
         </div>

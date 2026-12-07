@@ -3,9 +3,9 @@
   "id": "pixel-art",
   "name": "Meadow · 田园像素",
   "variant": "meadow",
-  "version": "2.0.0-draft.1",
+  "version": "2.0.0-draft.2",
   "status": "Implemented",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "directionConfirmed": true,
   "productionReady": false,
   "themeClass": "sf-theme sf-theme-pixel-art",
@@ -32,7 +32,12 @@
   },
   "acceptance": {
     "v1BaselineRef": "v1.0.0",
-    "v2Stage2Note": "Stage 2 Implemented skin covering SfButton/SfPanel/SfDialog; pending human visual acceptance on standalone workbench before Verified/Stable."
+    "v2Stage2Acceptance": {
+      "date": "2026-12-07",
+      "quote": "验收通过，继续进入 Stage 3 全量迁移既有组件",
+      "artifactSha256": "da3fa4ebf0d3af598de52a1bf05862c211d1ff6afd75f0a67c36d8c62fac41ec"
+    },
+    "v2Stage3Note": "Stage 3 Implemented skin covering all 10 core molds (9 components + 1 block); pending full-catalog offline workbench human visual acceptance before Verified/Stable."
   },
   "validation": {}
 }
